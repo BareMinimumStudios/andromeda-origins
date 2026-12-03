@@ -77,7 +77,7 @@ Andromeda includes its own sounds and visual effects. Compatible optional mods c
 | [Incapacitated](https://modrinth.com/mod/incapacitated) | Downed-player revival abilities and the configurable golden-food bypass restriction. |
 | [Afterimages](https://modrinth.com/mod/afterimages) (client) | Optional gold departure silhouettes for Measured Step; not required on the server. |
 | [Figura](https://modrinth.com/mod/figura) | Avatar ability-state hooks and armor visibility support; an avatar must use these hooks to show custom animations. |
-| [Iris Shaders](https://modrinth.com/mod/iris) | Connects the custom night-vision powers to shader brightness. Appearance still depends on the shader pack. |
+| [Iris Shaders](https://modrinth.com/mod/iris) | Renders custom night vision through Apoli’s native shader support. Appearance depends on the shader pack. |
 | [Simply Swords](https://modrinth.com/mod/simply-swords) / [Simply More](https://modrinth.com/mod/simplymore) | Configurable weapon implicit effects and matching tooltips. Simply Swords also supplies optional Dawnquiver visuals and audio for Dawnbreaker. |
 | [Farm & Charm](https://modrinth.com/mod/lets-do-farm-charm), [Candlelight](https://modrinth.com/mod/lets-do-candlelight-farmcharm-compat), [Brewery](https://modrinth.com/mod/lets-do-brewery-farmcharm-compat) | Optional food nutrition and blessing-effect balance. |
 | [Mod Menu](https://modrinth.com/mod/modmenu) (Fabric) | An entry point to the configuration screen. |

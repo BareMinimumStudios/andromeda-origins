@@ -10,6 +10,7 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Update to Overgrown Origins 1.53.0 and Apoli 1.139.0 on Fabric and NeoForge. Update clients and servers together for the new network versions.
 - Update the Gradle wrapper to 9.9.3.
+- Use Apoli’s native shader night vision on Fabric and NeoForge. Remove the redundant Iris compatibility Mixin.
 - Update the project license to The Bare Minimum License v1.1.
 
 ## [1.4.86] - 2026-11-27

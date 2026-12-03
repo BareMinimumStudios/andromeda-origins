@@ -3,8 +3,7 @@
   "package": "andromeda.origins.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "compat.ArmorModelApiRenderMixin",
-    "compat.IrisNightVisionMixin"
+    "compat.ArmorModelApiRenderMixin"
   ],
   "injectors": {
     "defaultRequire": 1
