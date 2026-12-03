@@ -4,8 +4,12 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 ## [Unreleased]
 
+## [1.4.87] - 2026-12-03
+
 ### Changed
 
+- Update to Overgrown Origins 1.53.0 and Apoli 1.139.0 on Fabric and NeoForge. Update clients and servers together for the new network versions.
+- Update the Gradle wrapper to 9.9.3.
 - Update the project license to The Bare Minimum License v1.1.
 
 ## [1.4.86] - 2026-11-27
@@ -36,6 +40,7 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 - Fix `/andromedaorigins_visuals` closing immediately after typed chat submission. The client-only Fzzy menu now opens after chat closes and retains local contour, Afterimages and impact-frame preferences.
 - Restore core ability sound signatures outside the optional-layer limiter. Give Dawnbreaker Transference and Sovereign Gaze clearer cast cues plus target-position impacts that remain audible to distant victims. Preserve sound opt-out independently of particles, including resource-pack sound support.
 
-[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.86%2B1.21.1...overgrown-1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.87%2B1.21.1...overgrown-1.21.1
+[1.4.87]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.86%2B1.21.1...v1.4.87%2B1.21.1
 [1.4.86]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.85%2B1.21.1...v1.4.86%2B1.21.1
 [1.4.85]: https://github.com/BareMinimumStudios/andromeda-origins/releases/tag/v1.4.85%2B1.21.1
