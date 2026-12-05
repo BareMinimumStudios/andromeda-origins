@@ -27,9 +27,5 @@ interface ChooseOriginScreenAccessor {
 
     @Accessor("currentLayerIndex") fun `andromeda$getCurrentLayerIndex`(): Int
 
-    @Accessor("fromOrb") fun `andromeda$isFromOrb`(): Boolean
-
     @Invoker("getCurrentOriginInternal") fun `andromeda$invokeGetCurrentOriginInternal`(): Origin?
-
-    @Invoker("openNextLayerScreen") fun `andromeda$invokeOpenNextLayerScreen`()
 }

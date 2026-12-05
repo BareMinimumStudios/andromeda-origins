@@ -18,6 +18,7 @@ import net.minecraft.world.entity.player.Player
  /** IDs and grouping rules for safe, player-facing configuration.  */
 object AndromedaConfigPolicy {
     val ORIGIN_LAYER: ResourceLocation = ResourceLocation.fromNamespaceAndPath("origins", "origin")
+    private val LAVATURA = ResourceLocation.fromNamespaceAndPath("origins", "lavatura")
     val CONFIG_SUPPRESSION_SOURCE: ResourceLocation = ResourceLocation.fromNamespaceAndPath(AndromedaOrigins.MOD_ID, "config_disabled")
 
     val STANDARD_ORIGINS: MutableList<ResourceLocation> = OriginConfigCatalog.standardIds()
@@ -38,6 +39,7 @@ object AndromedaConfigPolicy {
     }
 
     fun isOriginEnabled(id: ResourceLocation, state: AndromedaConfigState): Boolean {
+        if (id == LAVATURA) return false
         if (AndromedaConfigPolicy.isAndromedaOrigin(id)) return !state.disabledAndromedaOrigins.contains(id)
         if (AndromedaConfigPolicy.isStockOrigin(id)) {
             return state.enableStockOvergrownOrigins && !state.disabledStockOrigins.contains(id)

@@ -6,7 +6,6 @@ import andromeda.origins.mixin.ChooseOriginScreenAccessor
 import dev.overgrown.apoli.client.IconRenderer
 import dev.overgrown.origins.client.screen.ChooseOriginScreen
 import dev.overgrown.origins.client.screen.OriginDisplayScreen
-import dev.overgrown.origins.network.OriginsClientNetwork
 import dev.overgrown.origins.origin.Origin
 import dev.overgrown.origins.origin.OriginLayer
 import java.util.ArrayList
@@ -185,18 +184,8 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
         val index: Int = access.`andromeda$getCurrentOriginIndex`()
         if (layerIndex < 0 || layerIndex >= layers.size || index < 0 || index >= access.`andromeda$getMaxSelection`()) return
 
-        val layer: OriginLayer = layers.get(layerIndex)
-        val originCount: Int = access.`andromeda$getOriginSelection`().size
-        val originId: ResourceLocation?
-        if (index == originCount) {
-            originId = ResourceLocation.fromNamespaceAndPath("origins", "random")
-        } else {
-            val selected: Origin? = access.`andromeda$invokeGetCurrentOriginInternal`()
-            if (selected == null) return
-            originId = selected.id()
-        }
-        OriginsClientNetwork.sendChoose(layer.id(), originId, access.`andromeda$isFromOrb`())
-        access.`andromeda$invokeOpenNextLayerScreen`()
+        val selected = access.`andromeda$invokeGetCurrentOriginInternal`() ?: return
+        (this as Any as ChooseOriginScreen).selection().choose(selected)
     }
 
     @Unique private fun `andromeda$updatePage`() {

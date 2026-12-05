@@ -11,7 +11,9 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 - Use Opoli's native riding-root condition for Faerie mounted controls and foliage concealment, including horses, boats and minecarts.
 - Use Opoli's native petrification shader on Fabric and NeoForge.
 - Restored shift-click cobweb crafting for standard and Champion Arachne using Opoli's power-gated recipe.
-- Update to Overgrown Origins 1.53.0 and Apoli 1.139.0 on Fabric and NeoForge. Update clients and servers together for the new network versions.
+- Update to Overgrown Origins 1.55.0 and Apoli 1.147.0 on Fabric and NeoForge. Update clients and servers together for the new network versions.
+- Adapt primary-layer filtering and custom origin selection to the Origins 1.55 API.
+- Disable Lavatura in the primary origin layer, including when stock Origins are enabled, and suppress its global passenger interaction.
 - Update the Gradle wrapper to 9.9.3.
 - Use Apoli’s native shader night vision on Fabric and NeoForge. Remove the redundant Iris compatibility Mixin.
 - Update the project license to The Bare Minimum License v1.1.
