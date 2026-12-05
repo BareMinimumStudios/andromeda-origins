@@ -14,7 +14,6 @@
     "VeilStepEntityRenderMixin",
     "FaerieJumpInputMixin",
     "FaerieJumpPacketMixin",
-    "PetrificationRendererMixin",
     "DawnbreakerRenderMixin",
     "DawnbreakerHudMixin",
     "DawnquiverHudTimerMixin"

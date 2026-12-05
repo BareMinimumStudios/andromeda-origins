@@ -107,7 +107,9 @@
     "type": "origins:disable_regen"
   },
   "desaturated_vision": {
-    "type": "origins:simple"
+    "type": "origins:shader",
+    "shader": "minecraft:shaders/post/desaturate.json",
+    "toggleable": false
   },
   "prevent_item_use": {
     "type": "origins:prevent_item_use"

@@ -226,7 +226,7 @@
                     "compare_to": 0
                   },
                   {
-                    "type": "andromeda_origins:passenger",
+                    "type": "origins:riding_root",
                     "inverted": true
                   }
                 ]
@@ -290,7 +290,7 @@
                         "compare_to": 0
                       },
                       {
-                        "type": "andromeda_origins:passenger"
+                        "type": "origins:riding_root"
                       }
                     ]
                   }
@@ -575,7 +575,7 @@
           "compare_to": 0
         },
         {
-          "type": "andromeda_origins:passenger",
+          "type": "origins:riding_root",
           "inverted": true
         }
       ]
