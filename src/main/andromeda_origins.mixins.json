@@ -26,8 +26,6 @@
     "UndetectableTargetPredicateMixin",
     "UndetectableSensorMixin",
     "UndetectableMobTargetMixin",
-    "ArachneCraftingTableQuickMoveMixin",
-    "ArachnePlayerCraftingQuickMoveMixin",
     "NereidSubmersionDrowningMixin",
     "AndromedaAirSpeedTransferMixin",
     "OriginLayerConfigMixin",
