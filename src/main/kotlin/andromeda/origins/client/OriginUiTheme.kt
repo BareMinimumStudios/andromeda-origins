@@ -3,67 +3,69 @@ package andromeda.origins.client
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
+import net.minecraft.network.chat.Component
+import net.minecraft.resources.ResourceLocation
 
-
-
-
- /** Shared neutral flat theme for Andromeda's Origin chooser and self-view screens.  */
+/** Celestial theme shared by the Origin chooser and self-view screens. */
 object OriginUiTheme {
-    const val PANEL: Int = -0xe7e7e8
-    const val SIDEBAR: Int = -0xe3e3e4
-    const val BORDER: Int = -0xcacacb
-    const val DIVIDER: Int = -0xcfcfd0
-    const val BUTTON: Int = -0xd5d5d6
-    const val BUTTON_HOVER: Int = -0xc8c8c9
-    const val BUTTON_SELECTED: Int = -0xb9b9ba
-    const val BUTTON_DISABLED: Int = -0xdfdfe0
-    const val BUTTON_BORDER: Int = -0xafafb0
-    const val BUTTON_BORDER_SELECTED: Int = -0x757576
-    const val TEXT: Int = -0xf0f10
-    const val MUTED: Int = -0x555556
-    const val BODY: Int = -0x2f2f30
-    const val SCROLL_TRACK: Int = -0xd9d9da
-    const val SCROLL_THUMB: Int = -0x888889
+    const val PANEL = 0xFF05121F.toInt()
+    const val SIDEBAR = 0xFF0C2339.toInt()
+    const val BORDER = 0xFF1F4B75.toInt()
+    const val DIVIDER = 0xFF284E71.toInt()
+    const val TEXT = 0xFFE6EDF6.toInt()
+    const val MUTED = 0xFF9FB7D3.toInt()
+    const val BODY = TEXT
+    const val GOLD = 0xFFFDD541.toInt()
+    const val PALE_GOLD = 0xFFF5DC94.toInt()
+    const val SCROLL_TRACK = SIDEBAR
+    const val SCROLL_THUMB = PALE_GOLD
+    private const val BUTTON = 0xFF112B44.toInt()
+    private const val BUTTON_HOVER = BORDER
+    private const val BUTTON_SELECTED = 0xFF22496D.toInt()
+    private const val BUTTON_DISABLED = 0xFF101D2B.toInt()
+    private val headingFont = ResourceLocation.parse("andromeda_origins:heading")
 
+    fun heading(text: Component): Component = text.copy().withStyle { it.withFont(headingFont) }
     fun panel(graphics: GuiGraphics, left: Int, top: Int, right: Int, bottom: Int) {
-        graphics.fill(left, top, right, bottom, OriginUiTheme.PANEL)
-        graphics.fill(left, top, right, top + 1, OriginUiTheme.BORDER)
-        graphics.fill(left, bottom - 1, right, bottom, OriginUiTheme.BORDER)
-        graphics.fill(left, top, left + 1, bottom, OriginUiTheme.BORDER)
-        graphics.fill(right - 1, top, right, bottom, OriginUiTheme.BORDER)
+        graphics.fillGradient(left, top, right, bottom, PANEL, SIDEBAR)
+        graphics.fill(left, top, right, top + 1, BORDER)
+        graphics.fill(left, bottom - 1, right, bottom, BORDER)
+        graphics.fill(left, top, left + 1, bottom, BORDER)
+        graphics.fill(right - 1, top, right, bottom, BORDER)
+        for (x in intArrayOf(left + 4, right - 5)) {
+            for (y in intArrayOf(top + 4, bottom - 5)) {
+                graphics.fill(x - 2, y, x + 3, y + 1, PALE_GOLD)
+                graphics.fill(x, y - 2, x + 1, y + 3, PALE_GOLD)
+            }
+        }
     }
 
-    fun flatButton(graphics: GuiGraphics, font: Font, button: Button?,
-    mouseX: Int, mouseY: Int, selected: Boolean) {
+    fun flatButton(graphics: GuiGraphics, font: Font, button: Button?, mouseX: Int, mouseY: Int, selected: Boolean) {
         if (button == null || !button.visible) return
-        val x: Int = button.getX()
-        val y: Int = button.getY()
-        val width: Int = button.getWidth()
-        val height: Int = button.getHeight()
-        val hovered: Boolean = mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
+        val x = button.x
+        val y = button.y
+        val right = x + button.width
+        val bottom = y + button.height
+        val hovered = mouseX in x until right && mouseY in y until bottom
+        val emphasized = button.active && (selected || hovered || button.isFocused)
+        val fill = when {
+            !button.active -> BUTTON_DISABLED
+            selected -> BUTTON_SELECTED
+            emphasized -> BUTTON_HOVER
+            else -> BUTTON
+        }
+        val border = if (emphasized) PALE_GOLD else BORDER
 
-        val fill: Int = if (!button.active)
-        OriginUiTheme.BUTTON_DISABLED
-        else
-        if (selected)
-        OriginUiTheme.BUTTON_SELECTED
-        else
-        if (hovered)
-        OriginUiTheme.BUTTON_HOVER
-        else
-        OriginUiTheme.BUTTON
-        val border: Int = if (selected) OriginUiTheme.BUTTON_BORDER_SELECTED else OriginUiTheme.BUTTON_BORDER
-        val text: Int = if (button.active) OriginUiTheme.TEXT else -0x888889
+        graphics.fill(x, y, right, bottom, fill)
+        graphics.fill(x + 1, y, right - 1, y + 1, border)
+        graphics.fill(x + 1, bottom - 1, right - 1, bottom, border)
+        graphics.fill(x, y + 1, x + 1, bottom - 1, border)
+        graphics.fill(right - 1, y + 1, right, bottom - 1, border)
+        if (selected) graphics.fill(x + 2, y + 3, x + 3, bottom - 3, GOLD)
 
-        graphics.fill(x, y, x + width, y + height, fill)
-        graphics.fill(x, y, x + width, y + 1, border)
-        graphics.fill(x, y + height - 1, x + width, y + height, border)
-        graphics.fill(x, y, x + 1, y + height, border)
-        graphics.fill(x + width - 1, y, x + width, y + height, border)
-
-        if (!button.getMessage().getString().isEmpty()) {
-            graphics.drawCenteredString(font, button.getMessage(),
-            x + width / 2, y + (height - 8) / 2, text)
+        if (button.message.string.isNotEmpty()) {
+            val color = if (!button.active) MUTED else if (emphasized) PALE_GOLD else TEXT
+            graphics.drawCenteredString(font, button.message, (x + right) / 2, y + (button.height - 8) / 2, color)
         }
     }
 }

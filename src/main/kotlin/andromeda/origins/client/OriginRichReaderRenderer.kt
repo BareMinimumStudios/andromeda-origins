@@ -17,7 +17,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.MutableComponent
+import net.minecraft.network.chat.FormattedText
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.player.Player
 
@@ -30,7 +30,7 @@ import net.minecraft.world.entity.player.Player
  * networking, scrolling input and layer flow remain owned by Overgrown's screens/mixins.
  */
 object OriginRichReaderRenderer {
-    private const val LINE_HEIGHT: Int = 11
+    private const val LINE_HEIGHT: Int = 12
 
      /** Renders the current Origin document and returns the maximum valid scroll offset.  */
     fun render(graphics: GuiGraphics, font: Font, origin: Origin?, viewer: Player?,
@@ -44,13 +44,17 @@ object OriginRichReaderRenderer {
 
         val headerY: Int = top + 5
         IconRenderer.render(graphics, origin.icon(), left + 13, headerY + 1)
-        val originName: MutableComponent = origin.name().copy().withStyle(ChatFormatting.BOLD)
-        graphics.drawString(font, originName, left + 37, headerY + 1, OriginUiTheme.TEXT, false)
-        val impactName: Component = Component.translatable("origins.gui.impact." + origin.impact().name.lowercase())
-        val impact: Component = Component.translatable("andromeda_origins.screen.reader.impact", impactName).withStyle(ChatFormatting.GRAY)
-        graphics.drawString(font, impact,
-        max(left + 37, right - 14 - font.width(impact)),
-        headerY + 1, OriginUiTheme.MUTED, false)
+        val originName = OriginUiTheme.heading(origin.name())
+        val nameX = left + 37
+        val impactName = Component.translatable("origins.gui.impact." + origin.impact().name.lowercase())
+        val impact = Component.translatable("andromeda_origins.screen.reader.impact", impactName)
+        val impactX = max(nameX, right - 14 - font.width(impact))
+        val sameLine = nameX + font.width(originName) + 8 <= impactX
+        val maximumNameWidth = if (sameLine) impactX - nameX - 8 else right - 13 - nameX
+        val name = if (font.width(originName) <= maximumNameWidth) originName.visualOrderText
+            else font.split(originName, maximumNameWidth).firstOrNull() ?: originName.visualOrderText
+        graphics.drawString(font, name, nameX, headerY + 1, OriginUiTheme.PALE_GOLD, false)
+        graphics.drawString(font, impact, impactX, headerY + if (sameLine) 1 else 11, OriginUiTheme.MUTED, false)
         graphics.fill(left + 12, headerY + 20, right - 12, headerY + 21, OriginUiTheme.DIVIDER)
 
         val contentLeft: Int = left + 15
@@ -75,11 +79,9 @@ object OriginRichReaderRenderer {
             val power: Power? = ApoliPowers.get(powerId)
             if (power == null || power.hidden()) continue
 
-            val powerName: MutableComponent = Component.literal("• ")
-            .withStyle(ChatFormatting.GRAY)
-            .append(power.displayName(powerId).copy().withStyle(ChatFormatting.BOLD, ChatFormatting.WHITE))
+            val powerName = Component.literal("• ").append(power.displayName(powerId)).withStyle(ChatFormatting.BOLD)
             y = OriginRichReaderRenderer.drawWrapped(graphics, font, powerName, y, contentLeft, textWidth,
-            OriginUiTheme.TEXT, OriginRichReaderRenderer.LINE_HEIGHT)
+            OriginUiTheme.PALE_GOLD, OriginRichReaderRenderer.LINE_HEIGHT)
 
             val badges: MutableList<Badge> = BadgeClientState.get(powerId)
             if (!badges.isEmpty()) {
@@ -95,7 +97,7 @@ object OriginRichReaderRenderer {
             }
 
             y = OriginRichReaderRenderer.drawWrapped(graphics, font, power.displayDescription(powerId), y,
-            contentLeft + 7, textWidth - 7, -0x333334, OriginRichReaderRenderer.LINE_HEIGHT)
+            contentLeft + 7, textWidth - 7, OriginUiTheme.BODY, OriginRichReaderRenderer.LINE_HEIGHT)
             y += 9
         }
 
@@ -172,8 +174,8 @@ object OriginRichReaderRenderer {
     }
 
     private fun drawSection(graphics: GuiGraphics, font: Font, label: Component, y: Int, x: Int, width: Int): Int {
-        val heading: MutableComponent = label.copy().withStyle(ChatFormatting.BOLD, ChatFormatting.WHITE)
-        graphics.drawString(font, heading, x, y, -0x1f1f20, false)
+        val heading = label.copy().withStyle(ChatFormatting.BOLD)
+        graphics.drawString(font, heading, x, y, OriginUiTheme.PALE_GOLD, false)
         val lineX: Int = x + font.width(heading) + 7
         if (lineX < x + width) {
             graphics.fill(lineX, y + 5, x + width, y + 6, OriginUiTheme.DIVIDER)
@@ -181,7 +183,7 @@ object OriginRichReaderRenderer {
         return y + 15
     }
 
-    private fun drawWrapped(graphics: GuiGraphics, font: Font, component: Component, y: Int, x: Int,
+    private fun drawWrapped(graphics: GuiGraphics, font: Font, component: FormattedText, y: Int, x: Int,
     width: Int, fallbackColor: Int, lineHeight: Int): Int {
         var y: Int = y
         for (line in font.split(component, max(40, width))) {

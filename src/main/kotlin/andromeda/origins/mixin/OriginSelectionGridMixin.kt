@@ -229,7 +229,7 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
                 val origin: Origin = origins.get(i)
                 IconRenderer.render(graphics, origin.icon(), x + 7, y + 7)
                 if (origin.hasTag("andromeda_origins:champion")) {
-                    graphics.drawString(this.fontRef(), "C", x + 21, y + 20, -0x333334, false)
+                    graphics.drawString(this.fontRef(), "C", x + 21, y + 20, OriginUiTheme.BODY, false)
                 }
                 if (mouseX >= x && mouseX < x + 30 && mouseY >= y && mouseY < y + 30) hovered = origin.name()
             } else {
@@ -269,9 +269,9 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
         this.`andromeda$panelRight` - 1, this.`andromeda$panelBottom` - 30, OriginUiTheme.DIVIDER)
 
         val title: Component = this.getTitleText().copy().withStyle(ChatFormatting.BOLD)
-        graphics.drawCenteredString(this.fontRef(), title,
+        graphics.drawCenteredString(this.fontRef(), OriginUiTheme.heading(title),
         (this.`andromeda$panelLeft` + this.`andromeda$panelRight`) / 2,
-        this.`andromeda$panelTop` + 8, OriginUiTheme.TEXT)
+        this.`andromeda$panelTop` + 8, OriginUiTheme.PALE_GOLD)
 
         val layer: OriginLayer? = this.getCurrentLayer()
         if (layer != null) {

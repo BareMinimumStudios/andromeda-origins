@@ -4,6 +4,10 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 ## [Unreleased]
 
+### Changed
+
+- Refresh Andromeda’s listing artwork and Origin screens with its navy-and-gold celestial palette. Use Alagard for prominent headings, Cairopixel for banner subtitles, and the default Minecraft font for in-game controls and descriptions.
+
 ## [1.4.88] - 2026-12-06
 
 ### Added

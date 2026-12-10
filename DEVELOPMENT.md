@@ -26,7 +26,7 @@ Modrinth and CurseForge version numbers and display titles use `<mod_version>+<m
 
 Tag releases as `v<mod_version>+1.21.1` after moving the upcoming changes from `[Unreleased]` into a dated version section in `CHANGELOG.md`. Use the applicable Keep a Changelog categories: Added, Changed, Deprecated, Removed, Fixed, or Security. Both workflows validate the section with `python tools/release_notes.py`. Manual publication supports the same destination choices as the other studio mods. No token is stored in the repository.
 
-The root README is the GitHub description. Store descriptions live in `docs/MODRINTH.md` and `docs/CURSEFORGE.md`. Their banner uses the public GitHub URL: push the matching branch and image before copying either description to a store.
+The root README is the GitHub description. Use `docs/STOREFRONT.md` for both Modrinth and CurseForge. The banner uses a public GitHub URL, so push the matching branch and artwork before copying the description to either store.
 
 ## Source packaging
 

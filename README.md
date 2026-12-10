@@ -1,4 +1,4 @@
-![Andromeda Origins — thirteen species, from sea to sky](docs/assets/andromeda-banner.png)
+![Andromeda Origins for Fabric and NeoForge](docs/assets/andromeda-banner.webp)
 
 # Andromeda Origins
 
@@ -12,19 +12,19 @@ Weave traps as an Arachne, track prey as a Fenrkin, or slip through the Veil. Bu
 
 | Origin | Playstyle |
 | --- | --- |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/arachne.png" alt="" width="32" height="32" align="absmiddle"> Arachne | Climb walls, weave traps and move freely through vanilla and Chipped cobwebs |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/faerie.png" alt="" width="32" height="32" align="absmiddle"> Faerie | Small fae mobility, illusions, and concealment |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/fenrkin.png" alt="" width="32" height="32" align="absmiddle"> Fenrkin | Predator tracking, pursuit, and stamina |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/gorgon_eye_2.png" alt="" width="32" height="32" align="absmiddle"> Gorgon | Petrification and speed transference |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/humanity.png" alt="" width="32" height="32" align="absmiddle"> Humanity | Determination and a powerful final stand |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/lichling.png" alt="" width="32" height="32" align="absmiddle"> Lichling | Undead sustain, revival, and withering magic |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/manticore.png" alt="" width="32" height="32" align="absmiddle"> Manticore | Pouncing melee predator and blood-fueled combat |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/nereid.png" alt="" width="32" height="32" align="absmiddle"> Nereid | Heal allies, mark targets with kelp and pull foes under with Submersion |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/satyr.png" alt="" width="32" height="32" align="absmiddle"> Satyr | Momentum, leaps, and wind movement |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/selkie.png" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of underwater breath and protective tides |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/siren.png" alt="" width="32" height="32" align="absmiddle"> Siren | Sonic control, pacification, and Silence |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/veilborn.png" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/wyverian.png" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |
+| <img src="docs/assets/origins/arachne.webp" alt="" width="32" height="32" align="absmiddle"> Arachne | Climb walls, weave traps and move freely through vanilla and Chipped cobwebs |
+| <img src="docs/assets/origins/faerie.webp" alt="" width="32" height="32" align="absmiddle"> Faerie | Small fae mobility, illusions, and concealment |
+| <img src="docs/assets/origins/fenrkin.webp" alt="" width="32" height="32" align="absmiddle"> Fenrkin | Predator tracking, pursuit, and stamina |
+| <img src="docs/assets/origins/gorgon_eye_2.webp" alt="" width="32" height="32" align="absmiddle"> Gorgon | Petrification and speed transference |
+| <img src="docs/assets/origins/humanity.webp" alt="" width="32" height="32" align="absmiddle"> Humanity | Determination and a powerful final stand |
+| <img src="docs/assets/origins/lichling.webp" alt="" width="32" height="32" align="absmiddle"> Lichling | Undead sustain, revival, and withering magic |
+| <img src="docs/assets/origins/manticore.webp" alt="" width="32" height="32" align="absmiddle"> Manticore | Pouncing melee predator and blood-fueled combat |
+| <img src="docs/assets/origins/nereid.webp" alt="" width="32" height="32" align="absmiddle"> Nereid | Heal allies, mark targets with kelp and pull foes under with Submersion |
+| <img src="docs/assets/origins/satyr.webp" alt="" width="32" height="32" align="absmiddle"> Satyr | Momentum, leaps, and wind movement |
+| <img src="docs/assets/origins/selkie.webp" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of underwater breath and protective tides |
+| <img src="docs/assets/origins/siren.webp" alt="" width="32" height="32" align="absmiddle"> Siren | Sonic control, pacification, and Silence |
+| <img src="docs/assets/origins/veilborn.webp" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
+| <img src="docs/assets/origins/wyverian.webp" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |
 
 Dietary Origins can eat any food. Off-diet food restores **25% of its normal hunger and saturation**, with hunger rounded down. Diet-exempt foods and drinks keep their exemptions.
 
@@ -88,9 +88,11 @@ Choose versions for your loader. Install gameplay integrations and shared effect
 
 ## More information
 
-- [Modrinth description](docs/MODRINTH.md) · [CurseForge description](docs/CURSEFORGE.md)
+- [Shared Modrinth and CurseForge description](docs/STOREFRONT.md)
 - [Build and publish](DEVELOPMENT.md)
 - [Gameplay, controls and configuration](docs/GAMEPLAY.md)
 - [Compatibility](COMPATIBILITY.md) · [Customize ability effects and sounds](ENHANCED_FX.md) · [Release history](CHANGELOG.md)
 
 Andromeda's code and artwork use [The Bare Minimum License v1.1](LICENSE). Bundled third-party components retain their own licenses.
+
+Artwork typography uses Alagard by Hewett Tsoi and Cairopixel by GGBotNet. [Font credits](docs/ARTWORK.md).

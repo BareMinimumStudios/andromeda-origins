@@ -1,14 +1,14 @@
 <p align="center" style="text-align: center;">
-<img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/andromeda-banner.png" alt="Andromeda Origins — thirteen species, from sea to sky" width="1080">
+<img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/andromeda-banner.webp" alt="Andromeda Origins for Fabric and NeoForge" width="1080">
 </p>
 
 <p align="center" style="text-align: center;">
-<a href="https://modrinth.com/mod/andromeda-origins"><img src="https://img.shields.io/badge/Modrinth-111D35?logo=modrinth&amp;logoColor=F6D36E&amp;style=for-the-badge" alt="Modrinth" height="28"></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/andromeda-origins"><img src="https://img.shields.io/badge/CurseForge-302439?logo=curseforge&amp;logoColor=F8E4AD&amp;style=for-the-badge" alt="CurseForge" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins"><img src="https://img.shields.io/badge/Source-14182E?logo=github&amp;logoColor=C8D5F3&amp;style=for-the-badge" alt="GitHub source" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins/issues"><img src="https://img.shields.io/github/issues/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=14182E&amp;color=302439" alt="Report an issue" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins/forks"><img src="https://img.shields.io/github/forks/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=14182E&amp;color=302439" alt="Forks" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins/stargazers"><img src="https://img.shields.io/github/stars/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=14182E&amp;color=302439" alt="Stars" height="28"></a>
+<a href="https://modrinth.com/mod/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/modrinth.webp" alt="Modrinth" height="28"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/curseforge.webp" alt="CurseForge" height="28"></a>
+<a href="https://github.com/BareMinimumStudios/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/source.webp" alt="GitHub source" height="28"></a>
+<a href="https://github.com/BareMinimumStudios/andromeda-origins/issues"><img src="https://img.shields.io/github/issues/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Report an issue" height="28"></a>
+<a href="https://github.com/BareMinimumStudios/andromeda-origins/forks"><img src="https://img.shields.io/github/forks/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Forks" height="28"></a>
+<a href="https://github.com/BareMinimumStudios/andromeda-origins/stargazers"><img src="https://img.shields.io/github/stars/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Stars" height="28"></a>
 </p>
 
 # Andromeda Origins
@@ -23,19 +23,19 @@ Weave traps as an Arachne, track prey as a Fenrkin, or slip through the Veil. Bu
 
 | Origin | Playstyle |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/arachne.png" alt="" width="32" height="32" align="absmiddle"> Arachne | Climb walls, weave traps and move freely through vanilla and Chipped cobwebs |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/faerie.png" alt="" width="32" height="32" align="absmiddle"> Faerie | Small fae mobility, illusions, and concealment |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/fenrkin.png" alt="" width="32" height="32" align="absmiddle"> Fenrkin | Predator tracking, pursuit, and stamina |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/gorgon_eye_2.png" alt="" width="32" height="32" align="absmiddle"> Gorgon | Petrification and speed transference |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/humanity.png" alt="" width="32" height="32" align="absmiddle"> Humanity | Determination and a powerful final stand |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/lichling.png" alt="" width="32" height="32" align="absmiddle"> Lichling | Undead sustain, revival, and withering magic |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/manticore.png" alt="" width="32" height="32" align="absmiddle"> Manticore | Pouncing melee predator and blood-fueled combat |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/nereid.png" alt="" width="32" height="32" align="absmiddle"> Nereid | Heal allies, mark targets with kelp and pull foes under with Submersion |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/satyr.png" alt="" width="32" height="32" align="absmiddle"> Satyr | Momentum, leaps, and wind movement |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/selkie.png" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of underwater breath and protective tides |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/siren.png" alt="" width="32" height="32" align="absmiddle"> Siren | Sonic control, pacification, and Silence |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/veilborn.png" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/src/main/resources/assets/andromeda_origins/textures/item/origin_icon/wyverian.png" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/arachne.webp" alt="" width="32" height="32" align="absmiddle"> Arachne | Climb walls, weave traps and move freely through vanilla and Chipped cobwebs |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/faerie.webp" alt="" width="32" height="32" align="absmiddle"> Faerie | Small fae mobility, illusions, and concealment |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/fenrkin.webp" alt="" width="32" height="32" align="absmiddle"> Fenrkin | Predator tracking, pursuit, and stamina |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/gorgon_eye_2.webp" alt="" width="32" height="32" align="absmiddle"> Gorgon | Petrification and speed transference |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/humanity.webp" alt="" width="32" height="32" align="absmiddle"> Humanity | Determination and a powerful final stand |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/lichling.webp" alt="" width="32" height="32" align="absmiddle"> Lichling | Undead sustain, revival, and withering magic |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/manticore.webp" alt="" width="32" height="32" align="absmiddle"> Manticore | Pouncing melee predator and blood-fueled combat |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/nereid.webp" alt="" width="32" height="32" align="absmiddle"> Nereid | Heal allies, mark targets with kelp and pull foes under with Submersion |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/satyr.webp" alt="" width="32" height="32" align="absmiddle"> Satyr | Momentum, leaps, and wind movement |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/selkie.webp" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of underwater breath and protective tides |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/siren.webp" alt="" width="32" height="32" align="absmiddle"> Siren | Sonic control, pacification, and Silence |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/veilborn.webp" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
+| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/wyverian.webp" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |
 
 Dietary Origins can eat any food. Off-diet food restores **25% of its normal hunger and saturation**, with hunger rounded down. Diet-exempt foods and drinks keep their exemptions.
 
@@ -104,6 +104,8 @@ Choose versions for your loader. Install gameplay integrations and shared effect
 
 Andromeda's code and artwork use [The Bare Minimum License v1.1](https://github.com/BareMinimumStudios/andromeda-origins/blob/overgrown-1.21.1/LICENSE). Bundled third-party components retain their own licenses.
 
+
+Artwork typography uses Alagard by Hewett Tsoi and Cairopixel by GGBotNet. [Font credits](https://github.com/BareMinimumStudios/andromeda-origins/blob/overgrown-1.21.1/docs/ARTWORK.md).
 
 ## Sponsor
 

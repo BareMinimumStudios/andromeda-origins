@@ -1,10 +1,10 @@
-![Andromeda — Follow the stars. Write your story.](https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/andromeda-modpack-banner.png)
+![Andromeda. Medieval fantasy roleplay for ages 17+.](https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/andromeda-modpack-banner.webp)
 
 **A medieval fantasy world. A story shaped by the people who call it home.**
 
 Build a village beneath unfamiliar stars. Carry a letter across a rival's border. Open a shop, swear an oath, or uncover something your character was never meant to find.
 
-Andromeda is a **16+ roleplay and civilization modpack** built for the Andromeda community. Mythology, celestial themes, and hidden lore set the scene; your characters, settlements, and choices give it a history.
+Andromeda is a **17+ roleplay and civilization modpack** built for the Andromeda community. Mythology, celestial themes, and hidden lore set the scene; your characters, settlements, and choices give it a history.
 
 ## Find your place
 
@@ -24,10 +24,12 @@ The pack is designed around the **Andromeda multiplayer community and server exp
 
 ## Before you arrive
 
-Our community is **16+**. Read the server rules, joining and application details, guides, and origin information before creating your character.
+Our community is **17+**. Read the server rules, joining and application details, guides, and origin information before creating your character.
 
 [Join the Andromeda community](https://discord.gg/pcRw79hwey)
 
 ## Our sponsor
 
 [![BisectHosting — support Bare Minimum Studios](https://www.bisecthosting.com/partners/custom-banners/db76a74a-a111-4660-98b7-5a75c15a5951.png)](https://bisecthosting.com/bareminimum)
+
+Artwork typography uses Alagard by Hewett Tsoi and Cairopixel by GGBotNet. [Font credits](https://github.com/BareMinimumStudios/andromeda-origins/blob/overgrown-1.21.1/docs/ARTWORK.md).

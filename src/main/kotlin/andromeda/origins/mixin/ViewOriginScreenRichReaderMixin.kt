@@ -172,7 +172,7 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
         graphics.fill(left + 1, bottom, right - 1, bottom + 1, OriginUiTheme.DIVIDER)
 
         val screenTitle: Component = Component.translatable("andromeda_origins.screen.view_origin.title").withStyle(ChatFormatting.BOLD)
-        graphics.drawCenteredString(this.fontRef(), screenTitle, (left + right) / 2, top + 8, OriginUiTheme.TEXT)
+        graphics.drawCenteredString(this.fontRef(), OriginUiTheme.heading(screenTitle), (left + right) / 2, top + 8, OriginUiTheme.PALE_GOLD)
 
         val origin: Origin? = this.getCurrentOrigin()
         val layer: OriginLayer? = this.getCurrentLayer()
