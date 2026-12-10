@@ -30,14 +30,14 @@ import net.minecraft.world.entity.LivingEntity
  * A command tag mirrors the active state while the runtime maps drive per-tick effects.
  */
 object MortalResolveManager {
-    const val ACTIVE_TAG: String = "andromeda_mortal_resolve"
-    const val CHAMPION_ACTIVE_TAG: String = "andromeda_champion_mortal_resolve"
+    private const val ACTIVE_TAG: String = "andromeda_mortal_resolve"
+    private const val CHAMPION_ACTIVE_TAG: String = "andromeda_champion_mortal_resolve"
     private const val FINAL_DEATH_PENDING_TAG: String = "andromeda_mortal_resolve_restore_incap"
     val DURATION_TICKS: Int = 20 * 60
 
-    val ACTIVE: MutableMap<UUID, Int> = HashMap<UUID, Int>()
-    val CHAMPION_ACTIVE: MutableMap<UUID, Int> = HashMap<UUID, Int>()
-    val FINAL_DEATH_PENDING: MutableSet<UUID> = HashSet<UUID>()
+    private val ACTIVE: MutableMap<UUID, Int> = HashMap<UUID, Int>()
+    private val CHAMPION_ACTIVE: MutableMap<UUID, Int> = HashMap<UUID, Int>()
+    private val FINAL_DEATH_PENDING: MutableSet<UUID> = HashSet<UUID>()
 
     private const val DEADLINE_KEY: String = "andromeda_mortal_resolve_deadline"
     private const val CHAMPION_DEADLINE_KEY: String = "andromeda_champion_mortal_resolve_deadline"
@@ -46,16 +46,16 @@ object MortalResolveManager {
         try {
             val value: String? = OriginStorage.value(player, key)
             if (value == null) return 0
-            return max(0L, min(MortalResolveManager.DURATION_TICKS.toLong(), value.toLong() - player.server.overworld().getGameTime())).toInt()
+            return max(0L, min(DURATION_TICKS.toLong(), value.toLong() - player.server.overworld().getGameTime())).toInt()
         }catch (exception: NumberFormatException) {
             return 0
         }
     }
 
     fun register() {
-        Platform.serverStopped(Consumer callback@ { server: MinecraftServer -> MortalResolveManager.ACTIVE.clear()
-        MortalResolveManager.CHAMPION_ACTIVE.clear()
-        MortalResolveManager.FINAL_DEATH_PENDING.clear()
+        Platform.serverStopped(Consumer callback@ { server: MinecraftServer -> ACTIVE.clear()
+        CHAMPION_ACTIVE.clear()
+        FINAL_DEATH_PENDING.clear()
 
         })
         Platform.disconnect { handler, _ ->
@@ -68,7 +68,7 @@ object MortalResolveManager {
         Platform.serverTick(Consumer callback@ { server: MinecraftServer ->
             // Only active final-stand entries are visited here. Restart recovery is handled by the
             // player-join event below, avoiding an all-online-player scan every server tick.
-        val iterator: MutableIterator<MutableMap.MutableEntry<UUID, Int>> = MortalResolveManager.ACTIVE.entries.iterator()
+        val iterator: MutableIterator<MutableMap.MutableEntry<UUID, Int>> = ACTIVE.entries.iterator()
         while (iterator.hasNext()) {
             val entry: MutableMap.MutableEntry<UUID, Int> = iterator.next()
             val player: ServerPlayer? = server.getPlayerList().getPlayer(entry.key)
@@ -85,13 +85,13 @@ object MortalResolveManager {
                 // The respawn callback below also clears the mirrored command tag.
             if (!player.isAlive()) {
                 OriginStorage.clear(player, DEADLINE_KEY)
-                player.removeTag(MortalResolveManager.ACTIVE_TAG)
+                player.removeTag(ACTIVE_TAG)
                 FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
                 iterator.remove()
                 continue
             }
 
-            if (!player.getTags().contains(MortalResolveManager.ACTIVE_TAG)) {
+            if (!player.getTags().contains(ACTIVE_TAG)) {
                 OriginStorage.clear(player, DEADLINE_KEY)
                 MortalResolveEffects.stopHeartbeat(player)
                 FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
@@ -101,7 +101,7 @@ object MortalResolveManager {
 
                             // Let the initial burst breathe for a moment, then leave a sparse upward trail
                 // for the first 1.5 seconds. Five-tick spacing keeps this cosmetic effect cheap.
-            val elapsed: Int = MortalResolveManager.DURATION_TICKS - remaining
+            val elapsed: Int = DURATION_TICKS - remaining
             if (elapsed >= 5 && elapsed <= 30 && elapsed % 5 == 0) {
                 MortalResolveEffects.playAfterglow(player)
             }
@@ -124,8 +124,8 @@ object MortalResolveManager {
             if (remaining <= 1) {
                 iterator.remove()
                 OriginStorage.clear(player, DEADLINE_KEY)
-                MortalResolveManager.FINAL_DEATH_PENDING.add(player.getUUID())
-                player.addTag(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
+                FINAL_DEATH_PENDING.add(player.getUUID())
+                player.addTag(FINAL_DEATH_PENDING_TAG)
                                     // Keep ACTIVE_TAG present until the death attempt has been evaluated.
                     // Indomitable and other standard-Human finality guards key off this tag;
                     // removing it before player.kill() reopened prevent-death for one call.
@@ -164,26 +164,26 @@ object MortalResolveManager {
          if (entity !is ServerPlayer) {
             return@callback true
         }
-        if (entity.getTags().contains(MortalResolveManager.ACTIVE_TAG)) {
+        if (entity.getTags().contains(ACTIVE_TAG)) {
             MortalResolveEffects.stopHeartbeat(entity)
-            MortalResolveManager.FINAL_DEATH_PENDING.add(entity.getUUID())
-            entity.addTag(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
+            FINAL_DEATH_PENDING.add(entity.getUUID())
+            entity.addTag(FINAL_DEATH_PENDING_TAG)
             IncapacitatedCompat.prepareMortalResolveDeath(entity)
         }
-        if (entity.getTags().contains(MortalResolveManager.CHAMPION_ACTIVE_TAG)) {
-            MortalResolveManager.stopChampion(entity)
+        if (entity.getTags().contains(CHAMPION_ACTIVE_TAG)) {
+            stopChampion(entity)
         }
         true
         })
 
-        Platform.respawn(RespawnCallback callback@ { oldPlayer: ServerPlayer, newPlayer: ServerPlayer, alive: Boolean -> val mortalResolveDeath: Boolean = MortalResolveManager.FINAL_DEATH_PENDING.remove(oldPlayer.getUUID())
-        || oldPlayer.getTags().contains(MortalResolveManager.ACTIVE_TAG)
-        || oldPlayer.getTags().contains(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
-        || newPlayer.getTags().contains(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
-        oldPlayer.removeTag(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
-        newPlayer.removeTag(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
-        MortalResolveManager.stop(newPlayer)
-        MortalResolveManager.stopChampion(newPlayer)
+        Platform.respawn(RespawnCallback callback@ { oldPlayer: ServerPlayer, newPlayer: ServerPlayer, alive: Boolean -> val mortalResolveDeath: Boolean = FINAL_DEATH_PENDING.remove(oldPlayer.getUUID())
+        || oldPlayer.getTags().contains(ACTIVE_TAG)
+        || oldPlayer.getTags().contains(FINAL_DEATH_PENDING_TAG)
+        || newPlayer.getTags().contains(FINAL_DEATH_PENDING_TAG)
+        oldPlayer.removeTag(FINAL_DEATH_PENDING_TAG)
+        newPlayer.removeTag(FINAL_DEATH_PENDING_TAG)
+        stop(newPlayer)
+        stopChampion(newPlayer)
         if (mortalResolveDeath) {
             IncapacitatedCompat.restorePostMortalResolveState(newPlayer)
         } else {
@@ -195,27 +195,27 @@ object MortalResolveManager {
                 // Normalize Incapacitated's unlimited-down sentinel when the server play handler is ready. Using the long-lived
         // networking join event keeps this compatible with the project's Fabric API baseline.
         Platform.join(JoinCallback callback@ { handler: ServerGamePacketListenerImpl, sender: Any?, server: MinecraftServer -> val player: ServerPlayer = handler.getPlayer()
-        if (player.getTags().contains(MortalResolveManager.FINAL_DEATH_PENDING_TAG)) {
-            player.removeTag(MortalResolveManager.FINAL_DEATH_PENDING_TAG)
-            MortalResolveManager.stop(player)
+        if (player.getTags().contains(FINAL_DEATH_PENDING_TAG)) {
+            player.removeTag(FINAL_DEATH_PENDING_TAG)
+            stop(player)
             IncapacitatedCompat.restorePostMortalResolveState(player)
             return@callback
         }
 
                     // Command tags survive a normal server restart while the in-memory timer maps do not.
             // Re-arm only this joining player instead of scanning every online player every tick.
-        if (player.getTags().contains(MortalResolveManager.ACTIVE_TAG) && !MortalResolveManager.ACTIVE.containsKey(player.getUUID())) {
-            MortalResolveManager.ACTIVE.put(player.getUUID(), MortalResolveManager.remaining(player, MortalResolveManager.DEADLINE_KEY))
+        if (player.getTags().contains(ACTIVE_TAG) && !ACTIVE.containsKey(player.getUUID())) {
+            ACTIVE.put(player.getUUID(), remaining(player, DEADLINE_KEY))
         }
-        if (player.getTags().contains(MortalResolveManager.CHAMPION_ACTIVE_TAG)
-        && !MortalResolveManager.CHAMPION_ACTIVE.containsKey(player.getUUID())) {
-            MortalResolveManager.CHAMPION_ACTIVE.put(player.getUUID(), MortalResolveManager.remaining(player, MortalResolveManager.CHAMPION_DEADLINE_KEY))
+        if (player.getTags().contains(CHAMPION_ACTIVE_TAG)
+        && !CHAMPION_ACTIVE.containsKey(player.getUUID())) {
+            CHAMPION_ACTIVE.put(player.getUUID(), remaining(player, CHAMPION_DEADLINE_KEY))
         }
 
         ChampionHumanOath.showStage(player, if (isChampionActive(player)) ChampionHumanOath.stage(player) else 0)
-        if (!MortalResolveManager.isActive(player)) {
+        if (!isActive(player)) {
             IncapacitatedCompat.repairUnlimitedDownCounter(player)
-            if (!MortalResolveManager.isChampionActive(player)) {
+            if (!isChampionActive(player)) {
                 FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
             }
         }
@@ -224,25 +224,25 @@ object MortalResolveManager {
     }
 
     fun isActive(player: ServerPlayer): Boolean {
-        return MortalResolveManager.ACTIVE.containsKey(player.getUUID()) || player.getTags().contains(MortalResolveManager.ACTIVE_TAG)
+        return ACTIVE.containsKey(player.getUUID()) || player.getTags().contains(ACTIVE_TAG)
     }
 
     fun start(player: ServerPlayer) {
-        OriginStorage.storeValue(player, MortalResolveManager.DEADLINE_KEY, (player.server.overworld().getGameTime() + MortalResolveManager.DURATION_TICKS).toString())
-        MortalResolveManager.ACTIVE.put(player.getUUID(), MortalResolveManager.DURATION_TICKS)
-        player.addTag(MortalResolveManager.ACTIVE_TAG)
+        OriginStorage.storeValue(player, DEADLINE_KEY, (player.server.overworld().getGameTime() + DURATION_TICKS).toString())
+        ACTIVE.put(player.getUUID(), DURATION_TICKS)
+        player.addTag(ACTIVE_TAG)
         FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 1)
     }
 
     fun isChampionActive(player: ServerPlayer): Boolean {
-        return MortalResolveManager.CHAMPION_ACTIVE.containsKey(player.getUUID())
-        || player.getTags().contains(MortalResolveManager.CHAMPION_ACTIVE_TAG)
+        return CHAMPION_ACTIVE.containsKey(player.getUUID())
+        || player.getTags().contains(CHAMPION_ACTIVE_TAG)
     }
 
     fun startChampion(player: ServerPlayer) {
-        OriginStorage.storeValue(player, MortalResolveManager.CHAMPION_DEADLINE_KEY, (player.server.overworld().getGameTime() + MortalResolveManager.DURATION_TICKS).toString())
-        MortalResolveManager.CHAMPION_ACTIVE.put(player.getUUID(), MortalResolveManager.DURATION_TICKS)
-        player.addTag(MortalResolveManager.CHAMPION_ACTIVE_TAG)
+        OriginStorage.storeValue(player, CHAMPION_DEADLINE_KEY, (player.server.overworld().getGameTime() + DURATION_TICKS).toString())
+        CHAMPION_ACTIVE.put(player.getUUID(), DURATION_TICKS)
+        player.addTag(CHAMPION_ACTIVE_TAG)
         FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 1)
     }
 
@@ -260,12 +260,12 @@ object MortalResolveManager {
     }
 
     fun stop(player: ServerPlayer) {
-        if (MortalResolveManager.ACTIVE.containsKey(player.getUUID()) || player.getTags().contains(MortalResolveManager.ACTIVE_TAG)) {
+        if (ACTIVE.containsKey(player.getUUID()) || player.getTags().contains(ACTIVE_TAG)) {
             MortalResolveEffects.stopHeartbeat(player)
         }
-        OriginStorage.clear(player, MortalResolveManager.DEADLINE_KEY)
-        MortalResolveManager.ACTIVE.remove(player.getUUID())
-        player.removeTag(MortalResolveManager.ACTIVE_TAG)
+        OriginStorage.clear(player, DEADLINE_KEY)
+        ACTIVE.remove(player.getUUID())
+        player.removeTag(ACTIVE_TAG)
         FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
     }
 }

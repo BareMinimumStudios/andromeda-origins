@@ -8,6 +8,13 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Refresh Andromeda’s listing artwork and Origin screens with its navy-and-gold celestial palette. Use Alagard for prominent headings, Cairopixel for banner subtitles, and the default Minecraft font for in-game controls and descriptions.
 
+- Update the Gradle wrapper to 9.9.4 and the MixinMCP decompilation plugin to 1.7.1.
+- Keep Mortal Resolve state private, simplify Dawnquiver’s client player lookup, and refresh gameplay and artwork documentation.
+
+### Removed
+
+- Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
+
 ## [1.4.88] - 2026-12-06
 
 ### Added

@@ -8,7 +8,7 @@ Gameplay configuration is registered through **Fzzy Config 0.7.7+1.21** and stor
 config/andromeda_origins/gameplay.toml
 ```
 
-Fzzy Config was introduced in `.18` and remains a required dependency. It provides validation, search, nested categories, permission-aware synced editing, restore/default controls, and automatic Mod Menu integration. The old `.17` file `config/andromeda_origins.json` is no longer read and may be deleted after upgrading.
+Fzzy Config provides validation, search, permission-aware synced editing, restore controls, and Mod Menu integration.
 
 The config can be opened from the **Config** button for Andromeda Origins in Mod Menu, or with:
 
@@ -59,7 +59,7 @@ Diet tags still determine which modded foods are preferred. `origins:ignore_diet
 | Manticore | Ravenous Lunge | Beast of Blood | Heavy predator melee, pounce, Unstoppable state |
 | Nereid | Convalescing Aura | Submersion | Aquatic support, marked-ally hydration, sinking and drowning control |
 | Satyr | Rush / Swift Leap / Satyr's Landing | Vigil Perception | Momentum-driven mobility and wind/gust movement |
-| Selkie | Coastal Phalanx / Surging Tides | Sealskin Bastion | Aquatic mobility, wetness management, defensive support |
+| Selkie | Coastal Phalanx / Surging Tides | Sealskin Bastion | Fast swimming, five minutes of underwater breath that refills when surfacing, defensive support |
 | Siren | Infatuation Tempo | Shrieking Wail | Pacification/Silence and sonic crowd control |
 | Veilborn | Veil Step / Veil Transposition | Auroral Mirage | 9-heart veil skirmisher; rapid Veil repositioning, position swapping, Undetectable burst |
 | Wyverian | Ember Flames | Gusts of Freedom / Hover | Fire, Ember resource, elytra-style aerial mobility |

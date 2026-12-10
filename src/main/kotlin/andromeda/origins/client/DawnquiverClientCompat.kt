@@ -63,7 +63,8 @@ object DawnquiverClientCompat {
     private fun update(client: Minecraft) {
         val level = client.level
         if (world !== level) { ghosts.values.forEach { it.entity.discard() }; ghosts.clear(); world = level }
-        if (level == null || client.player == null || !Platform.isModLoaded("simplyswords")) return
+        val player = client.player ?: return
+        if (level == null || !Platform.isModLoaded("simplyswords")) return
         if (!attempted) {
             attempted = true
             try { visualApi = VisualApi() } catch (error: ReflectiveOperationException) { logger.warn("Dawnquiver bow renderer API unavailable", error) }
@@ -76,7 +77,7 @@ object DawnquiverClientCompat {
             val c = PowerContainer.of(owner) ?: continue
             if (!owner.isAlive || owner.isSpectator || !c.hasPower(bow) || c.isSuppressed(bow) ||
                 !c.hasPower(radiance) || c.isSuppressed(radiance) || PowerResources.read(c, light).orElse(0.0) <= 0 ||
-                owner.isInvisibleTo(client.player) || VeilStepVisuals.replaceLivingRender(owner) || client.player!!.distanceToSqr(owner) > 48.0 * 48.0) continue
+                owner.isInvisibleTo(player) || VeilStepVisuals.replaceLivingRender(owner) || player.distanceToSqr(owner) > 48.0 * 48.0) continue
             val draw = value(owner, "draw")
             val fade = value(owner, "afterglow")
             if (draw <= 0 && fade <= 0) continue

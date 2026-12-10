@@ -10,7 +10,7 @@ import groovy.json.JsonSlurper
 plugins {
     kotlin("jvm") version "2.2.21"
     id("earth.terrarium.cloche") version "0.18.10"
-    id("dev.mixinmcp.decompile") version "1.5.0"
+    id("dev.mixinmcp.decompile") version "1.7.1"
     `maven-publish`
 }
 version = providers.gradleProperty("mod_version").get()

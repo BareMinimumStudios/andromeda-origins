@@ -1,4 +1,8 @@
-# .37 validation — 2026-10-10
+# Historical validation
+
+These checks record the releases named below. See [Development](../DEVELOPMENT.md#test) for current validation instructions.
+
+## .37 validation — 2026-10-10
 
 ## 1.4.77 ability audit — 2026-10-11
 
