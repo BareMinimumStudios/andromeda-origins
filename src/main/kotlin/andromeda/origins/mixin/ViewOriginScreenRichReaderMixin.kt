@@ -16,7 +16,6 @@ import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.client.gui.components.Button
-import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.network.chat.Component
 import net.minecraft.util.Tuple
 import org.spongepowered.asm.mixin.Mixin
@@ -26,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 
 
- /**
+/**
  * Flat centered O-key Origin viewer using the same visual language as Andromeda's chooser.
  * Overgrown still owns current-origin state, layer data, swapping and selection networking; this
  * mixin rebuilds only the controls/presentation so it does not depend on translated button labels.
@@ -58,19 +57,18 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
         val access: ViewOriginScreenAccessor = this as Any as ViewOriginScreenAccessor
         val originLayers: ArrayList<Tuple<OriginLayer, Origin>> = access.`andromeda$getOriginLayers`()
 
-                // Replace the stock controls after Overgrown has initialized its state. This avoids finding
+        // Replace the stock controls after Overgrown has initialized its state. This avoids finding
         // buttons by localized text, dimensions or one-letter labels.
         this.clearWidgets()
 
-        val panelWidth: Int = min(660, max(240, this.width - 28))
+        val panelWidth: Int = min(660, this.width - 16)
         this.`andromeda$panelLeft` = (this.width - panelWidth) / 2
         this.`andromeda$panelRight` = this.`andromeda$panelLeft` + panelWidth
         this.`andromeda$panelTop` = max(8, min(14, this.height / 18))
-        this.`andromeda$panelBottom` = max(this.`andromeda$panelTop` + 145, this.height - 8)
-        this.`andromeda$panelBottom` = min(this.height - 6, this.`andromeda$panelBottom`)
+        this.`andromeda$panelBottom` = this.height - 8
 
         if (!originLayers.isEmpty()) {
-            this.`andromeda$chooseButton` = this.addRenderableWidget<Button>(Button.builder(
+            this.`andromeda$chooseButton` = this.addWidget<Button>(Button.builder(
             Component.translatable("origins.gui.choose"), Button.OnPress callback@ { b: Button -> val current: Int = access.`andromeda$getCurrentLayerIndex`()
             if (current < 0 || current >= originLayers.size) return@callback
             val list: ArrayList<OriginLayer> = ArrayList<OriginLayer>()
@@ -81,7 +79,7 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
             access.`andromeda$setChooseOriginButton`(this.`andromeda$chooseButton`)
 
             if (originLayers.size > 1) {
-                this.`andromeda$previousButton` = this.addRenderableWidget<Button>(Button.builder(Component.literal("<"), Button.OnPress callback@ { b: Button -> val current: Int = (access.`andromeda$getCurrentLayerIndex`() - 1 + originLayers.size) % originLayers.size
+                this.`andromeda$previousButton` = this.addWidget<Button>(Button.builder(Component.literal("<"), Button.OnPress callback@ { b: Button -> val current: Int = (access.`andromeda$getCurrentLayerIndex`() - 1 + originLayers.size) % originLayers.size
                 access.`andromeda$setCurrentLayerIndex`(current)
                 val value: Tuple<OriginLayer, Origin> = originLayers.get(current)
                 this.showOrigin(value.getB(), value.getA(), false)
@@ -89,7 +87,7 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
                 access.`andromeda$invokeRefreshSwapButton`()
 
                 }).bounds(0, 0, 20, 20).build())
-                this.`andromeda$nextButton` = this.addRenderableWidget<Button>(Button.builder(Component.literal(">"), Button.OnPress callback@ { b: Button -> val current: Int = (access.`andromeda$getCurrentLayerIndex`() + 1) % originLayers.size
+                this.`andromeda$nextButton` = this.addWidget<Button>(Button.builder(Component.literal(">"), Button.OnPress callback@ { b: Button -> val current: Int = (access.`andromeda$getCurrentLayerIndex`() + 1) % originLayers.size
                 access.`andromeda$setCurrentLayerIndex`(current)
                 val value: Tuple<OriginLayer, Origin> = originLayers.get(current)
                 this.showOrigin(value.getB(), value.getA(), false)
@@ -102,17 +100,16 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
             this.`andromeda$chooseButton` = null
         }
 
-        this.`andromeda$closeButton` = this.addRenderableWidget<Button>(Button.builder(
+        this.`andromeda$closeButton` = this.addWidget<Button>(Button.builder(
         Component.translatable("origins.gui.close"), Button.OnPress callback@ { b: Button -> Minecraft.getInstance().setScreen(null)})
         .bounds(0, 0, 100, 20).build())
 
-        this.`andromeda$swapButton` = this.addRenderableWidget<Button>(Button.builder(Component.literal("S"), Button.OnPress callback@ { b: Button -> val current: Int = access.`andromeda$getCurrentLayerIndex`()
+        this.`andromeda$swapButton` = this.addWidget<Button>(Button.builder(Component.literal("S"), Button.OnPress callback@ { b: Button -> val current: Int = access.`andromeda$getCurrentLayerIndex`()
         if (current >= 0 && current < originLayers.size) {
             Minecraft.getInstance().setScreen(SwapOriginScreen(originLayers.get(current).getA().id()))
         }
 
         }).bounds(0, 0, 20, 20).build())
-        this.`andromeda$swapButton`!!.setTooltip(Tooltip.create(Component.translatable("origins.gui.swap_origin.button")))
         access.`andromeda$setSwapButton`(this.`andromeda$swapButton`)
 
         if (this.`andromeda$chooseButton` != null) access.`andromeda$invokeRefreshChooseButton`()
@@ -159,6 +156,10 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
         OriginUiTheme.flatButton(graphics, this.fontRef(), this.`andromeda$previousButton`, mouseX, mouseY, false)
         OriginUiTheme.flatButton(graphics, this.fontRef(), this.`andromeda$nextButton`, mouseX, mouseY, false)
         OriginUiTheme.flatButton(graphics, this.fontRef(), this.`andromeda$swapButton`, mouseX, mouseY, false)
+        val swap = this.`andromeda$swapButton`
+        if (swap != null && swap.visible && (swap.isMouseOver(mouseX.toDouble(), mouseY.toDouble()) || swap.isFocused)) {
+            graphics.renderTooltip(this.fontRef(), Component.translatable("origins.gui.swap_origin.button"), mouseX, mouseY)
+        }
     }
 
     @Unique private fun `andromeda$renderRichDetails`(graphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
@@ -172,20 +173,20 @@ abstract class ViewOriginScreenRichReaderMixin protected constructor(title: Comp
         graphics.fill(left + 1, bottom, right - 1, bottom + 1, OriginUiTheme.DIVIDER)
 
         val screenTitle: Component = Component.translatable("andromeda_origins.screen.view_origin.title").withStyle(ChatFormatting.BOLD)
-        graphics.drawCenteredString(this.fontRef(), OriginUiTheme.heading(screenTitle), (left + right) / 2, top + 8, OriginUiTheme.PALE_GOLD)
+        OriginUiTheme.centeredLabel(graphics, this.fontRef(), OriginUiTheme.heading(screenTitle), left + 12, right - 12, top + 8, OriginUiTheme.PALE_GOLD)
 
         val origin: Origin? = this.getCurrentOrigin()
         val layer: OriginLayer? = this.getCurrentLayer()
         if (origin == null) {
             val empty: Component = Component.translatable("origins.gui.view_origin.empty").withStyle(ChatFormatting.GRAY)
-            graphics.drawCenteredString(this.fontRef(), empty, (left + right) / 2,
-            top + max(45, (bottom - top) / 2), -0x373738)
+            OriginUiTheme.centeredLabel(graphics, this.fontRef(), empty, left + 12, right - 12,
+            top + (bottom - top) / 2, OriginUiTheme.MUTED)
             this.setMaxScroll(0)
             return
         }
 
         if (layer != null) {
-            graphics.drawCenteredString(this.fontRef(), layer.name(), (left + right) / 2, top + 21,
+            OriginUiTheme.centeredLabel(graphics, this.fontRef(), layer.name(), left + 12, right - 12, top + 21,
             OriginUiTheme.MUTED)
         }
 

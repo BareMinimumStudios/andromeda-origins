@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.tags.DamageTypeTags
 import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.LivingEntity
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.Vec3
 import org.joml.Vector3f
 import java.util.UUID
@@ -24,6 +25,7 @@ import kotlin.math.sin
 internal object ChampionVeilborn {
     val power = ResourceLocation.parse("andromeda_origins:champion/veilborn_refinements")
     val returnLock = ResourceLocation.parse("andromeda_origins:champion/veilborn_refinements_return_lock")
+    private val dispatchLock = ResourceLocation.parse("andromeda_origins:champion/veilborn_refinements_dispatch_lock")
     private val origin = ResourceLocation.parse("andromeda_origins:champion_veilborn")
     private const val GUARD_READY = "andromeda_veil_guard_ready"
     private const val REFLECTION_READY = "andromeda_veil_reflection_ready"
@@ -32,10 +34,14 @@ internal object ChampionVeilborn {
     private val violet = DustParticleOptions(Vector3f(.47f, .23f, .79f), .65f)
     private val pale = DustParticleOptions(Vector3f(.79f, .63f, 1f), .48f)
 
-    fun enabled(player: ServerPlayer): Boolean {
+    fun enabled(player: Player): Boolean {
         if (!OriginView.chosen(player).containsValue(origin)) return false
         val container = PowerContainer.of(player) ?: return false
         return container.hasPower(power) && !container.isSuppressed(power)
+    }
+
+    fun lockSneakingInput(container: PowerContainer) {
+        if (container.hasPower(dispatchLock)) PowerResources.write(container, dispatchLock, 3.0)
     }
 
     private fun tick(player: ServerPlayer) = player.server.overworld().gameTime

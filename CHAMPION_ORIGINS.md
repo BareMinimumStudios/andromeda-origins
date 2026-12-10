@@ -1,6 +1,6 @@
 # Champion Origins
 
-**Current source: `1.4.75-overgrown.31`.** Champion variants are administrative versions of all 13 standard Andromeda Origins. They retain identity-defining strengths and active abilities while removing racial weaknesses/self-debuffs. Player-facing ability cooldowns recover at twice the standard rate while charge times, resource costs, and internal mechanical cadence remain unchanged. Champion Veilborn Auroral Mirage is a deliberate exception with a fixed 5-second cooldown.
+Champion variants are administrative versions of all 13 standard Andromeda Origins. They retain identity-defining strengths and active abilities while removing racial weaknesses/self-debuffs. Player-facing ability cooldowns recover at twice the standard rate while charge times, resource costs, and internal mechanical cadence remain unchanged. Champion Veilborn Auroral Mirage is a deliberate exception with a fixed 5-second cooldown.
 
 ## Selection behavior
 
@@ -60,9 +60,11 @@ Champions generally remove:
 | Champion Veilborn | `andromeda_origins:champion_veilborn` | No health, armor-weight, shield, water-weakness, or Veil Step self-Reality-Shatter penalties. Entering/leaving Auroral Mirage applies a 5-second Darkness burst to nearby entities within 8 blocks; Auroral Mirage itself has a fixed 5-second cooldown. |
 | Champion Wyverian | `andromeda_origins:champion_wyverian` | No movement, Wet/cramped, propulsion, diet, or underwater breath lockout penalties. Gusts of Freedom retains the normal projectile-damage reduction. Champion-only exception: Ember Ray / Ember Pyroclast are replaced by **Dragon's Breath / Dragon Charge**, using draconic presentation and magic damage while retaining the same core range, charge, resource, and impact structure. |
 
-## v1.4.45 Veilborn note
+## Champion Veilborn
 
-The standard Veilborn rebalance does not reduce Champion Veilborn. Champion Veilborn already removes the standard health penalty, armor-weight slowdown, water weakness, shield restriction, and Veil Step self-Reality-Shatter. Shared Undetectable improvements still apply to Auroral Mirage: mob AI cannot target the Champion while Undetectable, normal held-item rendering is hidden, and vanilla fire/status-effect/step traces are suppressed. Champion Veilborn use the same Veil Step traversal and Shimmer evasion as Standard Veilborn, but retain the Champion rule that Veil Step does not self-apply Reality Shatter on exit.
+Champion Veilborn travel at approximately 24 blocks per second while in the Veil and remain immune to Veil Step’s exit self-debuff.
+
+Their entry point stays marked for 10 seconds after emerging. Sneak + Primary returns them there once if the destination is clear, and a successful return arms Shimmer Guard. The next eligible hit within one second is evaded if Guard is ready. Looking at a valid target gives Veil Transposition priority. Look away from targets to use the entry mark.
 
 ## AoE self-hit protection
 

@@ -25,7 +25,7 @@ object VeilStepClient {
             val abilities: Abilities = player.getAbilities()
             abilities.mayfly = true
             abilities.flying = true
-            abilities.setFlyingSpeed(VeilStepManager.VEIL_FLY_SPEED)
+            abilities.setFlyingSpeed(VeilStepManager.flightSpeed(player))
             player.setSprinting(false)
             player.resetFallDistance()
         } else if (VeilStepClient.wasActive) {

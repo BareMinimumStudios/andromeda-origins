@@ -309,6 +309,49 @@
               "resource": "andromeda_origins:champion/veilborn_refinements_return_lock",
               "comparison": "==",
               "compare_to": 0
+            },
+            {
+              "type": "origins:raycast",
+              "distance": 32,
+              "block": false,
+              "entity": true,
+              "shape_type": "collider",
+              "fluid_handling": "none",
+              "match_bientity_condition": {
+                "type": "origins:and",
+                "conditions": [
+                  {
+                    "type": "origins:can_see"
+                  },
+                  {
+                    "type": "origins:target_condition",
+                    "condition": {
+                      "type": "origins:and",
+                      "conditions": [
+                        {
+                          "type": "origins:living"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "origins:or",
+          "conditions": [
+            {
+              "type": "origins:power",
+              "power": "andromeda_origins:champion/veilborn_refinements_dispatch_lock",
+              "inverted": true
+            },
+            {
+              "type": "origins:resource",
+              "resource": "andromeda_origins:champion/veilborn_refinements_dispatch_lock",
+              "comparison": "==",
+              "compare_to": 0
             }
           ]
         }
@@ -335,12 +378,12 @@
     {
       "type": "origins:tooltip",
       "sprite": "origins:textures/gui/community/silent/badge/colors/purple.png",
-      "text": "Â§5Â§lReality Shatter:Â§rÂ§f Darkness and âˆ’30% movement/swim speed. Veil Step applies it for 5 seconds after a standard Veilborn emerges and for 5 seconds to living entities crossed in the Veil.",
+      "text": "§5§lReality Shatter:§r§f Darkness and −30% movement/swim speed. Veil Step applies it for 5 seconds after a standard Veilborn emerges and for 5 seconds to living entities crossed in the Veil.",
       "fallback": "andromeda_origins:textures/gui/badge/fallback.png"
     }
   ],
   "name": "Veil Step & Veil Transposition",
-  "description": "Press your Primary Ability key while not sneaking to enter the Veil for up to 5 seconds. While Veiled, you remain visible to other players as a shadow-cloud-wreathed form, are immune to ordinary damage and knockback, ignore entity collision, and use smooth free three-dimensional flight at approximately 15 blocks per second. Solid terrain remains impassable, and there is no travel-distance cap. Other players see you as a drifting shadow-cloud instead of your model and equipment, even while hovering. On your own client, living entities are perceived as drifting shadow-cloud echoes instead of their normal models. Press Primary again to emerge early. Passing through a living entity tears reality at the crossing point and applies Reality Shatter for 5 seconds; each entity can be torn once per Veil Step. Standard Veilborn suffer Reality Shatter for 5 seconds after emerging. Veil Step has an 8-second cooldown.\n \nSneak + Primary uses Veil Transposition to swap places with a living target within 32 blocks and apply Reality Shatter to them.\n \nÂ§eÂ§lBase Cooldown:Â§r 8 seconds (Veil Step); 30 seconds (Veil Transposition).",
+  "description": "Press your Primary Ability key while not sneaking to enter the Veil for up to 5 seconds. While Veiled, you remain visible to other players as a shadow-cloud-wreathed form, are immune to ordinary damage and knockback, ignore entity collision, and use smooth free three-dimensional flight at approximately 15 blocks per second for standard Veilborn. Solid terrain remains impassable, and there is no travel-distance cap. Other players see you as a drifting shadow-cloud instead of your model and equipment, even while hovering. On your own client, living entities are perceived as drifting shadow-cloud echoes instead of their normal models. Press Primary again to emerge early. Passing through a living entity tears reality at the crossing point and applies Reality Shatter for 5 seconds; each entity can be torn once per Veil Step. Standard Veilborn suffer Reality Shatter for 5 seconds after emerging. Veil Step has an 8-second cooldown.\n \nSneak + Primary uses Veil Transposition to swap places with a living target within 32 blocks and apply Reality Shatter to them.\n \n§e§lBase Cooldown:§r 8 seconds (Veil Step); 30 seconds (Veil Transposition).",
   "veil_step_cooldown": {
     "type": "origins:cooldown",
     "cooldown": 160,

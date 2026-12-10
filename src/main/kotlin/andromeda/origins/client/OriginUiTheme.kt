@@ -26,8 +26,18 @@ object OriginUiTheme {
     private val headingFont = ResourceLocation.parse("andromeda_origins:heading")
 
     fun heading(text: Component): Component = text.copy().withStyle { it.withFont(headingFont) }
-    fun panel(graphics: GuiGraphics, left: Int, top: Int, right: Int, bottom: Int) {
+    fun centeredLabel(graphics: GuiGraphics, font: Font, text: Component, left: Int, right: Int, y: Int, color: Int) {
+        if (right <= left) return
+        val line = font.split(text, right - left).firstOrNull() ?: return
+        graphics.drawString(font, line, (left + right - font.width(line)) / 2, y, color, false)
+    }
+
+    fun panel(graphics: GuiGraphics, left: Int, top: Int, right: Int, bottom: Int, sidebarRight: Int? = null) {
         graphics.fillGradient(left, top, right, bottom, PANEL, SIDEBAR)
+        if (sidebarRight != null) {
+            graphics.fill(left + 1, top + 1, sidebarRight, bottom - 1, SIDEBAR)
+            graphics.fill(sidebarRight, top + 1, sidebarRight + 1, bottom - 1, DIVIDER)
+        }
         graphics.fill(left, top, right, top + 1, BORDER)
         graphics.fill(left, bottom - 1, right, bottom, BORDER)
         graphics.fill(left, top, left + 1, bottom, BORDER)
@@ -65,7 +75,7 @@ object OriginUiTheme {
 
         if (button.message.string.isNotEmpty()) {
             val color = if (!button.active) MUTED else if (emphasized) PALE_GOLD else TEXT
-            graphics.drawCenteredString(font, button.message, (x + right) / 2, y + (button.height - 8) / 2, color)
+            centeredLabel(graphics, font, button.message, x + 4, right - 4, y + (button.height - font.lineHeight) / 2, color)
         }
     }
 }

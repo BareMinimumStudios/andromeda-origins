@@ -26,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.Inject
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo
 
 
- /**
+/**
  * Andromeda's centered flat Origin chooser. Overgrown still owns Origin construction,
  * availability, selection packets, layer flow and the actual Select action; this mixin replaces
  * only presentation/navigation. Random remains disabled on Andromeda's primary layer, but is
@@ -87,14 +87,14 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
         if (layerIndex < 0 || layerIndex >= layers.size) return
         val currentLayer: OriginLayer = layers.get(layerIndex)
 
-                // Andromeda's primary layer intentionally uses the concrete roster. Independent addon
+        // Andromeda's primary layer intentionally uses the concrete roster. Independent addon
         // layers retain Overgrown's Random entry when their own layer enables it.
         val primaryLayer: Boolean = currentLayer.id() == ResourceLocation.fromNamespaceAndPath("origins", "origin")
         val keepRandom: Boolean = !primaryLayer && upstreamMaxSelection > originCount
         val displayCount: Int = originCount + (if (keepRandom) 1 else 0)
         access.`andromeda$setMaxSelection`(displayCount)
 
-                // The stock screen has finished constructing its controls. Remove those controls and build
+        // The stock screen has finished constructing its controls. Remove those controls and build
         // ours structurally rather than identifying buttons by translated text or dimensions.
         this.clearWidgets()
         if (displayCount <= 0) return
@@ -102,12 +102,11 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
             access.`andromeda$setCurrentOriginIndex`(0)
         }
 
-        val panelWidth: Int = min(760, max(280, this.width - 24))
+        val panelWidth: Int = min(760, this.width - 16)
         this.`andromeda$panelLeft` = (this.width - panelWidth) / 2
         this.`andromeda$panelRight` = this.`andromeda$panelLeft` + panelWidth
         this.`andromeda$panelTop` = max(8, min(14, this.height / 18))
-        this.`andromeda$panelBottom` = max(this.`andromeda$panelTop` + 150, this.height - 9)
-        this.`andromeda$panelBottom` = min(this.height - 6, this.`andromeda$panelBottom`)
+        this.`andromeda$panelBottom` = this.height - 9
 
         val sidebarWidth: Int = if (panelWidth >= 500) 154 else if (panelWidth >= 390) 118 else 84
         this.`andromeda$sidebarRight` = this.`andromeda$panelLeft` + sidebarWidth
@@ -116,7 +115,7 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
         this.`andromeda$detailRight` = this.`andromeda$panelRight`
         this.`andromeda$detailBottom` = this.`andromeda$panelBottom` - 31
 
-        this.`andromeda$selectButton` = this.addRenderableWidget<Button>(Button.builder(
+        this.`andromeda$selectButton` = this.addWidget<Button>(Button.builder(
         Component.translatable("origins.gui.select"), Button.OnPress { b: Button -> `andromeda$confirmSelection`()})
         .bounds((this.`andromeda$detailLeft` + this.`andromeda$detailRight`) / 2 - 50,
         this.`andromeda$panelBottom` - 25, 100, 20)
@@ -145,16 +144,16 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
             val button: Button = Button.builder(Component.empty(), Button.OnPress { b: Button -> `andromeda$select`(selectionIndex)})
             .bounds(0, 0, tile, tile)
             .build()
-            this.`andromeda$originButtons`.add(this.addRenderableWidget<Button>(button))
+            this.`andromeda$originButtons`.add(this.addWidget<Button>(button))
         }
 
         if (this.`andromeda$pages` > 1) {
             val navY: Int = this.`andromeda$panelBottom` - 25
-            this.`andromeda$prevPage` = this.addRenderableWidget<Button>(Button.builder(Component.literal("<"), Button.OnPress { b: Button -> this.`andromeda$page` = (this.`andromeda$page` - 1 + this.`andromeda$pages`) % this.`andromeda$pages`
+            this.`andromeda$prevPage` = this.addWidget<Button>(Button.builder(Component.literal("<"), Button.OnPress { b: Button -> this.`andromeda$page` = (this.`andromeda$page` - 1 + this.`andromeda$pages`) % this.`andromeda$pages`
             `andromeda$updatePage`()
 
             }).bounds(this.`andromeda$panelLeft` + 10, navY, 22, 20).build())
-            this.`andromeda$nextPage` = this.addRenderableWidget<Button>(Button.builder(Component.literal(">"), Button.OnPress { b: Button -> this.`andromeda$page` = (this.`andromeda$page` + 1) % this.`andromeda$pages`
+            this.`andromeda$nextPage` = this.addWidget<Button>(Button.builder(Component.literal(">"), Button.OnPress { b: Button -> this.`andromeda$page` = (this.`andromeda$page` + 1) % this.`andromeda$pages`
             `andromeda$updatePage`()
 
             }).bounds(this.`andromeda$sidebarRight` - 32, navY, 22, 20).build())
@@ -259,24 +258,22 @@ abstract class OriginSelectionGridMixin protected constructor(title: Component, 
         if (this.`andromeda$panelRight` <= this.`andromeda$panelLeft`
         || this.`andromeda$panelBottom` <= this.`andromeda$panelTop`) return
 
-        OriginUiTheme.panel(graphics, this.`andromeda$panelLeft`, this.`andromeda$panelTop`,
-        this.`andromeda$panelRight`, this.`andromeda$panelBottom`)
-        graphics.fill(this.`andromeda$panelLeft` + 1, this.`andromeda$panelTop` + 1,
-        this.`andromeda$sidebarRight`, this.`andromeda$panelBottom` - 1, OriginUiTheme.SIDEBAR)
-        graphics.fill(this.`andromeda$sidebarRight`, this.`andromeda$panelTop` + 1,
-        this.`andromeda$sidebarRight` + 1, this.`andromeda$panelBottom` - 1, OriginUiTheme.DIVIDER)
+        OriginUiTheme.panel(
+            graphics, this.`andromeda$panelLeft`, this.`andromeda$panelTop`, this.`andromeda$panelRight`,
+            this.`andromeda$panelBottom`, this.`andromeda$sidebarRight`,
+        )
         graphics.fill(this.`andromeda$detailLeft`, this.`andromeda$panelBottom` - 31,
         this.`andromeda$panelRight` - 1, this.`andromeda$panelBottom` - 30, OriginUiTheme.DIVIDER)
 
         val title: Component = this.getTitleText().copy().withStyle(ChatFormatting.BOLD)
-        graphics.drawCenteredString(this.fontRef(), OriginUiTheme.heading(title),
-        (this.`andromeda$panelLeft` + this.`andromeda$panelRight`) / 2,
+        OriginUiTheme.centeredLabel(graphics, this.fontRef(), OriginUiTheme.heading(title),
+        this.`andromeda$panelLeft` + 12, this.`andromeda$panelRight` - 12,
         this.`andromeda$panelTop` + 8, OriginUiTheme.PALE_GOLD)
 
         val layer: OriginLayer? = this.getCurrentLayer()
         if (layer != null) {
-            graphics.drawCenteredString(this.fontRef(), layer.name(),
-            (this.`andromeda$panelLeft` + this.`andromeda$sidebarRight`) / 2,
+            OriginUiTheme.centeredLabel(graphics, this.fontRef(), layer.name(),
+            this.`andromeda$panelLeft` + 6, this.`andromeda$sidebarRight` - 6,
             this.`andromeda$detailTop` + 6, OriginUiTheme.MUTED)
         }
 

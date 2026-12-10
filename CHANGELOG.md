@@ -15,6 +15,16 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
 
+## [1.4.89] - 2026-12-10
+
+### Changed
+
+- Champion Veilborn travel at approximately 24 blocks per second in Veil Step. Their entry mark remains for 10 seconds after emerging. Sneak + Primary prioritizes Veil Transposition when aimed at a valid target. Otherwise it recalls them to the mark once and arms Shimmer Guard.
+
+### Fixed
+
+- Keep long Origin and layer names within the chooser and reader panels. Correct narrow text wrapping, duplicate button labels, and scrollbar bounds. Repair garbled characters in Veilborn’s Reality Shatter tooltip and cooldown label.
+
 ## [1.4.88] - 2026-12-06
 
 ### Added

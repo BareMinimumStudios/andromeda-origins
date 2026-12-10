@@ -21,8 +21,14 @@ def walk(value):
         for child in value:yield from walk(child)
 data = {}
 for path in RES.rglob('*.json'):
-    try:data[path] = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
-    except (ValueError, UnicodeError) as error: errors.append(f'{path.relative_to(ROOT)}: {error}')
+    try:
+        document = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
+        decoded = json.dumps(document, ensure_ascii=False)
+        check(not any(marker in decoded for marker in ('\u00c2\u00a7', '\u00e2\u02c6\u2019', '\ufffd')),
+              f'{path.relative_to(ROOT)}: garbled text encoding')
+        data[path] = document
+    except (ValueError, UnicodeError) as error:
+        errors.append(f'{path.relative_to(ROOT)}: {error}')
 powers_dir = RES / 'data/andromeda_origins/powers'
 powers = {f'andromeda_origins:{p.relative_to(powers_dir).as_posix()[:-5]}':v for p,v in data.items() if p.is_relative_to(powers_dir)}
 origins = [(p,v) for p,v in data.items() if p.is_relative_to(RES/'data/andromeda_origins/origins')]

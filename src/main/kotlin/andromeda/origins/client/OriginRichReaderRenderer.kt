@@ -1,7 +1,5 @@
 package andromeda.origins.client
 
-import andromeda.origins.client.OriginUiTheme
-import andromeda.origins.client.RecipeBadgeTooltip
 import com.mojang.blaze3d.systems.RenderSystem
 import dev.overgrown.apoli.client.IconRenderer
 import dev.overgrown.apoli.power.ApoliPowers
@@ -22,7 +20,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.player.Player
 
 
- /**
+/**
  * Shared rich-text Origin document renderer used by both the chooser and the O-key self viewer.
  *
  *
@@ -35,7 +33,7 @@ object OriginRichReaderRenderer {
      /** Renders the current Origin document and returns the maximum valid scroll offset.  */
     fun render(graphics: GuiGraphics, font: Font, origin: Origin?, viewer: Player?,
     bounds: OriginRichReaderRenderer.Bounds, scrollPos: Int, mouseX: Int, mouseY: Int, partialTick: Float): Int {
-        if (origin == null || bounds.width() <= 0 || bounds.height() <= 0) return 0
+        if (origin == null || bounds.width() < 60 || bounds.height() < 48) return 0
 
         val left: Int = bounds.left
         val top: Int = bounds.top
@@ -48,32 +46,41 @@ object OriginRichReaderRenderer {
         val nameX = left + 37
         val impactName = Component.translatable("origins.gui.impact." + origin.impact().name.lowercase())
         val impact = Component.translatable("andromeda_origins.screen.reader.impact", impactName)
-        val impactX = max(nameX, right - 14 - font.width(impact))
-        val sameLine = nameX + font.width(originName) + 8 <= impactX
-        val maximumNameWidth = if (sameLine) impactX - nameX - 8 else right - 13 - nameX
-        val name = if (font.width(originName) <= maximumNameWidth) originName.visualOrderText
-            else font.split(originName, maximumNameWidth).firstOrNull() ?: originName.visualOrderText
-        graphics.drawString(font, name, nameX, headerY + 1, OriginUiTheme.PALE_GOLD, false)
-        graphics.drawString(font, impact, impactX, headerY + if (sameLine) 1 else 11, OriginUiTheme.MUTED, false)
-        graphics.fill(left + 12, headerY + 20, right - 12, headerY + 21, OriginUiTheme.DIVIDER)
+        val impactWidth = font.width(impact)
+        val headerRight = right - 13
+        val sameLine = nameX + font.width(originName) + 8 + impactWidth <= headerRight
+        val nameLines = if (bounds.height() >= 66) 2 else 1
+        val names = font.split(originName, headerRight - nameX).take(nameLines)
+        for ((index, line) in names.withIndex()) {
+            graphics.drawString(font, line, nameX, headerY + 1 + index * LINE_HEIGHT, OriginUiTheme.PALE_GOLD, false)
+        }
+        val impactY = headerY + 1 + if (sameLine) 0 else names.size * LINE_HEIGHT
+        val impactLine = font.split(impact, headerRight - nameX).firstOrNull()
+        if (impactLine != null) {
+            graphics.drawString(font, impactLine, headerRight - font.width(impactLine), impactY, OriginUiTheme.MUTED, false)
+        }
+        val dividerY = max(headerY + 20, impactY + LINE_HEIGHT)
+        graphics.fill(left + 12, dividerY, right - 12, dividerY + 1, OriginUiTheme.DIVIDER)
 
-        val contentLeft: Int = left + 15
-        val contentRight: Int = right - 16
-        val contentTop: Int = headerY + 29
-        val contentBottom: Int = bottom - 8
-        val textWidth: Int = max(90, contentRight - contentLeft - 8)
+        val contentLeft = left + 15
+        val contentRight = right - 16
+        val contentTop = dividerY + 8
+        val contentBottom = bottom - 8
+        val textWidth = contentRight - contentLeft - 4
+        if (textWidth < 12 || contentBottom <= contentTop) return 0
+        val visibleLines = contentTop..(contentBottom - font.lineHeight)
         var y: Int = contentTop - scrollPos
         var hoveredBadge: Badge? = null
         var hoveredBadgePowerId: ResourceLocation? = null
 
         graphics.enableScissor(contentLeft - 2, contentTop, contentRight + 2, contentBottom)
 
-        y = OriginRichReaderRenderer.drawSection(graphics, font, Component.translatable("andromeda_origins.screen.reader.overview"), y, contentLeft, textWidth)
+        y = OriginRichReaderRenderer.drawSection(graphics, font, Component.translatable("andromeda_origins.screen.reader.overview"), y, contentLeft, textWidth, visibleLines)
         y = OriginRichReaderRenderer.drawWrapped(graphics, font, origin.description(), y, contentLeft + 2,
-        textWidth - 4, OriginUiTheme.BODY, OriginRichReaderRenderer.LINE_HEIGHT)
+        textWidth - 4, OriginUiTheme.BODY, OriginRichReaderRenderer.LINE_HEIGHT, visibleLines)
         y += 10
 
-        y = OriginRichReaderRenderer.drawSection(graphics, font, Component.translatable("andromeda_origins.screen.reader.powers_traits"), y, contentLeft, textWidth)
+        y = OriginRichReaderRenderer.drawSection(graphics, font, Component.translatable("andromeda_origins.screen.reader.powers_traits"), y, contentLeft, textWidth, visibleLines)
         val shownPowers: MutableList<ResourceLocation> = if (viewer != null) origin.powersFor(viewer) else origin.powers()
         for (powerId in shownPowers) {
             val power: Power? = ApoliPowers.get(powerId)
@@ -81,7 +88,7 @@ object OriginRichReaderRenderer {
 
             val powerName = Component.literal("• ").append(power.displayName(powerId)).withStyle(ChatFormatting.BOLD)
             y = OriginRichReaderRenderer.drawWrapped(graphics, font, powerName, y, contentLeft, textWidth,
-            OriginUiTheme.PALE_GOLD, OriginRichReaderRenderer.LINE_HEIGHT)
+            OriginUiTheme.PALE_GOLD, OriginRichReaderRenderer.LINE_HEIGHT, visibleLines)
 
             val badges: MutableList<Badge> = BadgeClientState.get(powerId)
             if (!badges.isEmpty()) {
@@ -97,7 +104,7 @@ object OriginRichReaderRenderer {
             }
 
             y = OriginRichReaderRenderer.drawWrapped(graphics, font, power.displayDescription(powerId), y,
-            contentLeft + 7, textWidth - 7, OriginUiTheme.BODY, OriginRichReaderRenderer.LINE_HEIGHT)
+            contentLeft + 7, textWidth - 7, OriginUiTheme.BODY, OriginRichReaderRenderer.LINE_HEIGHT, visibleLines)
             y += 9
         }
 
@@ -109,7 +116,7 @@ object OriginRichReaderRenderer {
         OriginRichReaderRenderer.renderScrollbar(graphics, right, contentTop, contentBottom, scrollPos, maxScroll, fullHeight, viewport)
 
         if (hoveredBadge != null && hoveredBadge.hasTooltip()) {
-            val widthLimit: Int = max(120, bounds.right - mouseX - 18)
+            val widthLimit = min(240, max(60, Minecraft.getInstance().window.guiScaledWidth - 24))
             RenderSystem.enableBlend()
             RenderSystem.defaultBlendFunc()
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f)
@@ -136,7 +143,7 @@ object OriginRichReaderRenderer {
                 x = startX
                 rowY += step
             }
-            if (rowY >= clipTop - size && rowY <= clipBottom + size) {
+            if (rowY >= clipTop && rowY + size <= clipBottom) {
                 val sprite: ResourceLocation = OriginRichReaderRenderer.resolveBadgeSprite(badge)
                 val spriteSize: Int = OriginRichReaderRenderer.badgeSpriteSize(sprite)
                 RenderSystem.enableBlend()
@@ -173,21 +180,27 @@ object OriginRichReaderRenderer {
         return BadgeClientState.spriteSize(sprite)
     }
 
-    private fun drawSection(graphics: GuiGraphics, font: Font, label: Component, y: Int, x: Int, width: Int): Int {
+    private fun drawSection(graphics: GuiGraphics, font: Font, label: Component, y: Int, x: Int, width: Int, visibleLines: IntRange): Int {
         val heading = label.copy().withStyle(ChatFormatting.BOLD)
-        graphics.drawString(font, heading, x, y, OriginUiTheme.PALE_GOLD, false)
-        val lineX: Int = x + font.width(heading) + 7
-        if (lineX < x + width) {
-            graphics.fill(lineX, y + 5, x + width, y + 6, OriginUiTheme.DIVIDER)
+        val lines = font.split(heading, width)
+        if (lines.isEmpty()) return y
+        for ((index, line) in lines.withIndex()) {
+            val lineY = y + index * LINE_HEIGHT
+            if (lineY in visibleLines) graphics.drawString(font, line, x, lineY, OriginUiTheme.PALE_GOLD, false)
         }
-        return y + 15
+        val lineX = x + font.width(lines.last()) + 7
+        val lineY = y + (lines.size - 1) * LINE_HEIGHT + 5
+        if (lineX < x + width && lineY - 5 in visibleLines) {
+            graphics.fill(lineX, lineY, x + width, lineY + 1, OriginUiTheme.DIVIDER)
+        }
+        return y + (lines.size - 1) * LINE_HEIGHT + 15
     }
 
     private fun drawWrapped(graphics: GuiGraphics, font: Font, component: FormattedText, y: Int, x: Int,
-    width: Int, fallbackColor: Int, lineHeight: Int): Int {
+    width: Int, fallbackColor: Int, lineHeight: Int, visibleLines: IntRange): Int {
         var y: Int = y
-        for (line in font.split(component, max(40, width))) {
-            graphics.drawString(font, line, x, y, fallbackColor, false)
+        for (line in font.split(component, max(1, width))) {
+            if (y in visibleLines) graphics.drawString(font, line, x, y, fallbackColor, false)
             y += lineHeight
         }
         return y
@@ -199,10 +212,10 @@ object OriginRichReaderRenderer {
         val trackX: Int = right - 8
         graphics.fill(trackX, trackTop, trackX + 3, trackBottom, OriginUiTheme.SCROLL_TRACK)
         val trackHeight: Int = trackBottom - trackTop
-        val thumbHeight: Int = max(18,
+        val thumbHeight: Int = max(min(18, trackHeight),
         ((viewport / max(viewport, fullHeight).toFloat()) * trackHeight).toInt())
-        val travel: Int = max(1, trackHeight - thumbHeight)
-        val thumbY: Int = trackTop + ((scrollPos / maxScroll.toFloat()) * travel).toInt()
+        val travel = trackHeight - thumbHeight
+        val thumbY: Int = trackTop + ((scrollPos.coerceIn(0, maxScroll) / maxScroll.toFloat()) * travel).toInt()
         graphics.fill(trackX - 1, thumbY, trackX + 4, thumbY + thumbHeight, OriginUiTheme.SCROLL_THUMB)
     }
 

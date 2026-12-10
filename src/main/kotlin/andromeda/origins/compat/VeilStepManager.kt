@@ -1,9 +1,6 @@
 package andromeda.origins.compat
 
 import andromeda.origins.AndromedaOrigins
-import andromeda.origins.compat.AndromedaOriginTags
-import andromeda.origins.compat.EnhancedFxCompat
-import andromeda.origins.platform.JoinCallback
 import andromeda.origins.platform.Platform
 import dev.overgrown.apoli.power.PowerContainer
 import dev.overgrown.apoli.power.PowerResources
@@ -13,8 +10,6 @@ import java.util.HashMap
 import java.util.HashSet
 import java.util.Set as JavaSet
 import java.util.UUID
-import java.util.function.BiConsumer
-import java.util.function.Consumer
 import java.util.function.Predicate
 import kotlin.math.abs
 import kotlin.math.max
@@ -23,22 +18,21 @@ import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.core.particles.SimpleParticleType
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
-import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.RelativeMovement
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Abilities
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 
 
- /**
+/**
  * Server-authoritative Veil Step state.
  *
  *
@@ -56,8 +50,14 @@ object VeilStepManager {
     const val MANUAL_EXIT_LOCK_TICKS: Int = 4 // Prevent the activating key edge from immediately toggling back out.
 
      // Vanilla flightSpeed 0.05 is approximately 10.92 blocks/sec. Calibrate the vanilla flight
- // controller to approximately 15 blocks/sec. Sprinting is suppressed while Veil Step is active.
+    // controller to approximately 15 blocks/sec. Sprinting is suppressed while Veil Step is active.
     val VEIL_FLY_SPEED: Float = (0.05 * (VeilStepManager.SPEED_BLOCKS_PER_SECOND / 10.92)).toFloat()
+
+    private const val ANCHOR_RETURN_TICKS = 200
+    private val championFlySpeed = (0.05 * (24.0 / 10.92)).toFloat()
+
+    fun flightSpeed(player: Player): Float =
+        if (ChampionVeilborn.enabled(player)) championFlySpeed else VEIL_FLY_SPEED
 
     val PRIMARY: ResourceLocation = VeilStepManager.id("veilborn/primary")
     val VEIL_STEP_MARKER: ResourceLocation = VeilStepManager.id("veilborn/helper/veilstep")
@@ -74,59 +74,73 @@ object VeilStepManager {
 
     private val ACTIVE: MutableMap<UUID, VeilStepManager.State> = HashMap<UUID, VeilStepManager.State>()
     private val RESTORING: MutableMap<UUID, RestoreState> = HashMap<UUID, RestoreState>()
+    private val returnAnchors = mutableMapOf<UUID, ReturnAnchor>()
     private const val POST_EXIT_RESTORE_TICKS: Int = 10
 
      // Entity command tags persist with player NBT, unlike ACTIVE/RESTORING. Keeping a tiny snapshot
- // here lets a player who was inside Veil Step during a hard server stop recover their exact
- // pre-Veil flight permissions/state on the next join instead of retaining temporary Veil flight.
+    // here lets a player who was inside Veil Step during a hard server stop recover their exact
+    // pre-Veil flight permissions/state on the next join instead of retaining temporary Veil flight.
     private const val FLIGHT_SNAPSHOT_PREFIX: String = "andromeda_origins.veilstep.flight."
     val FLIGHT_SNAPSHOT_MAYFLY: String = VeilStepManager.FLIGHT_SNAPSHOT_PREFIX + "mayfly"
     val FLIGHT_SNAPSHOT_FLYING: String = VeilStepManager.FLIGHT_SNAPSHOT_PREFIX + "flying"
     val FLIGHT_SNAPSHOT_SPEED_PREFIX: String = VeilStepManager.FLIGHT_SNAPSHOT_PREFIX + "speed."
 
     fun register() {
-        Platform.serverTick(Consumer callback@ { server: MinecraftServer -> if (!VeilStepManager.ACTIVE.isEmpty()) {
-            for (uuid in JavaSet.copyOf<UUID>(VeilStepManager.ACTIVE.keys)) {
-                val player: ServerPlayer? = server.getPlayerList().getPlayer(uuid)
+        Platform.serverStopped {
+            returnAnchors.clear()
+            ACTIVE.clear()
+            RESTORING.clear()
+        }
+        Platform.respawn { old, new, _ ->
+            returnAnchors.remove(old.uuid)
+            clearReturnTimer(new)
+        }
+        Platform.serverTick { server ->
+            val anchors = returnAnchors.iterator()
+            while (anchors.hasNext()) {
+                val (uuid, pending) = anchors.next()
+                val player = server.playerList.getPlayer(uuid)
+                if (player == null || !player.isAlive || player.serverLevel() !== pending.anchor.level ||
+                    server.overworld().gameTime >= pending.expiresAt || !ChampionVeilborn.enabled(player)
+                ) {
+                    anchors.remove()
+                    if (player != null) clearReturnTimer(player)
+                } else if (server.tickCount % 12 == 0) {
+                    ChampionVeilborn.anchor(player, pending.anchor.feet, pending.anchor.yaw)
+                }
+            }
+
+            for (uuid in ACTIVE.keys.toList()) {
+                val player = server.playerList.getPlayer(uuid)
+                if (player == null) ACTIVE.remove(uuid) else tick(player)
+            }
+
+            // Reassert pre-Veil flight briefly to close the vanilla double-tap window after exit.
+            val restores = RESTORING.iterator()
+            while (restores.hasNext()) {
+                val (uuid, restore) = restores.next()
+                val player = server.playerList.getPlayer(uuid)
                 if (player == null) {
-                    VeilStepManager.ACTIVE.remove(uuid)
+                    restores.remove()
                     continue
                 }
-                VeilStepManager.tick(player)
+                enforceRestoredAbilities(player, restore)
+                if (--restore.ticksRemaining <= 0) restores.remove()
             }
         }
 
-                    // Re-assert the pre-Veil flight state briefly after exit. This closes the vanilla
-            // double-tap-Space window where the client can otherwise keep a stale mayfly/flying
-            // state for a few ticks after the Veil marker disappears.
-        if (!VeilStepManager.RESTORING.isEmpty()) {
-            for (uuid in JavaSet.copyOf<UUID>(VeilStepManager.RESTORING.keys)) {
-                val player: ServerPlayer? = server.getPlayerList().getPlayer(uuid)
-                val restore: RestoreState? = VeilStepManager.RESTORING.get(uuid)
-                if (player == null || restore == null) {
-                    VeilStepManager.RESTORING.remove(uuid)
-                    continue
-                }
-                VeilStepManager.enforceRestoredAbilities(player, restore)
-                if (--restore.ticksRemaining <= 0) VeilStepManager.RESTORING.remove(uuid)
+        Platform.join { handler, _, _ -> clearStaleState(handler.player) }
+        Platform.disconnect { handler, _ ->
+            val player = handler.player
+            returnAnchors.remove(player.uuid)
+            RESTORING.remove(player.uuid)
+            val state = ACTIVE.remove(player.uuid)
+            if (state != null) {
+                restoreAbilities(player, state, false)
+                removeVeilPowers(player)
             }
+            clearPersistentFlightSnapshot(player)
         }
-
-        })
-
-        Platform.join(JoinCallback callback@ { handler: ServerGamePacketListenerImpl, sender: Any?, server: MinecraftServer -> VeilStepManager.clearStaleState(handler.player)})
-        Platform.disconnect(BiConsumer { handler: ServerGamePacketListenerImpl, server: MinecraftServer -> VeilStepManager.RESTORING.remove(handler.player.getUUID())
-        val state: VeilStepManager.State? = VeilStepManager.ACTIVE.remove(handler.player.getUUID())
-        if (state != null) {
-            VeilStepManager.restoreAbilities(handler.player, state, false)
-            VeilStepManager.clearPersistentFlightSnapshot(handler.player)
-            VeilStepManager.removeVeilPowers(handler.player)
-        } else {
-                // A clean disconnect should never leave a stale crash-recovery snapshot behind.
-            VeilStepManager.clearPersistentFlightSnapshot(handler.player)
-        }
-
-        })
     }
 
     fun isActive(player: ServerPlayer?): Boolean {
@@ -152,24 +166,30 @@ object VeilStepManager {
     }
 
     fun returnToAnchor(player: ServerPlayer) {
-        val state = ACTIVE[player.uuid] ?: return
-        val anchor = state.anchor ?: return
-        if (state.ticks < MANUAL_EXIT_LOCK_TICKS || !ChampionVeilborn.enabled(player) || player.isPassenger) return
+        val pending = returnAnchors[player.uuid] ?: return
+        val anchor = pending.anchor
+        if (isActive(player) || !player.isAlive || !ChampionVeilborn.enabled(player) || player.isPassenger ||
+            player.server.overworld().gameTime >= pending.expiresAt) return
         val level = player.serverLevel()
         val primary = PowerContainer.of(player) ?: return
         if (!hasUnsuppressed(primary, PRIMARY) || level !== anchor.level) return
         val destination = player.boundingBox.move(anchor.feet.subtract(player.position()))
-        if (!level.hasChunkAt(BlockPos.containing(anchor.feet)) ||
+        val anchorBlock = BlockPos.containing(anchor.feet)
+        if (!level.chunkSource.hasChunk(anchorBlock.x shr 4, anchorBlock.z shr 4) ||
             !level.worldBorder.isWithinBounds(destination) || !level.noCollision(player, destination)) {
             player.displayClientMessage(Component.literal("The Veil Anchor is obstructed."), true)
             return
         }
         val departure = player.position()
         if (!player.teleportTo(level, anchor.feet.x, anchor.feet.y, anchor.feet.z,
-                mutableSetOf<RelativeMovement>(), player.yRot, player.xRot)) return
-        // The native key dispatch may evaluate Transposition after this action removes the Veil marker.
-        PowerResources.write(primary, ChampionVeilborn.returnLock, 3.0)
-        exit(player, state, ExitReason.MANUAL)
+                mutableSetOf<RelativeMovement>(), player.yRot, player.xRot)
+        ) return
+        returnAnchors.remove(player.uuid)
+        // Keep Transposition blocked for the remainder of this input dispatch.
+        ChampionVeilborn.lockSneakingInput(primary)
+        clearReturnTimer(player)
+        player.deltaMovement = Vec3.ZERO
+        player.resetFallDistance()
         ChampionVeilborn.returnFlash(player, departure)
         ChampionVeilborn.returnFlash(player, anchor.feet)
         ChampionVeilborn.armGuard(player)
@@ -181,6 +201,8 @@ object VeilStepManager {
         val container: PowerContainer? = PowerContainer.of(player)
         if (container == null || !container.hasPower(VeilStepManager.PRIMARY) || container.isSuppressed(VeilStepManager.PRIMARY)) return
 
+        returnAnchors.remove(player.uuid)
+        clearReturnTimer(player)
         if (player.isPassenger()) player.stopRiding()
         val abilities: Abilities = player.getAbilities()
         val state: VeilStepManager.State = VeilStepManager.State(
@@ -188,13 +210,14 @@ object VeilStepManager {
         abilities.mayfly,
         abilities.flying,
         abilities.getFlyingSpeed(),
+        player.serverLevel(),
         if (ChampionVeilborn.enabled(player)) Anchor(player.serverLevel(), player.position(), player.yRot) else null
         )
         VeilStepManager.storePersistentFlightSnapshot(player, abilities)
         VeilStepManager.ACTIVE.put(player.getUUID(), state)
 
         container.addPower(VeilStepManager.VEIL_STEP_MARKER, VeilStepManager.VEIL_STEP_SOURCE)
-                // Veil Step itself must remain visible even if Auroral Mirage was already active. Suppress
+        // Veil Step itself must remain visible even if Auroral Mirage was already active. Suppress
         // only the shared Undetectable presentation for this source; ownership/state is preserved
         // and resumes automatically when Veil Step ends.
         if (container.hasPower(VeilStepManager.UNDETECTABLE)) {
@@ -213,12 +236,12 @@ object VeilStepManager {
         if (state == null) return
 
         val container: PowerContainer? = PowerContainer.of(player)
-        if (!player.isAlive() || container == null || !container.hasPower(VeilStepManager.PRIMARY) || container.isSuppressed(VeilStepManager.PRIMARY)) {
+        if (player.serverLevel() !== state.level || !player.isAlive() || container == null || !container.hasPower(VeilStepManager.PRIMARY) || container.isSuppressed(VeilStepManager.PRIMARY)) {
             VeilStepManager.exit(player, state, ExitReason.INVALID_STATE)
             return
         }
 
-                // Keep vanilla spectator-like free-flight controls active. Do not teleport/correct player
+        // Keep vanilla spectator-like free-flight controls active. Do not teleport/correct player
         // position: those corrections caused visible rubber-banding in .19.
         VeilStepManager.forceFlight(player)
 
@@ -229,10 +252,6 @@ object VeilStepManager {
         }
 
         state.anchor?.let { anchor ->
-            if (player.serverLevel() !== anchor.level) {
-                exit(player, state, ExitReason.INVALID_STATE)
-                return
-            }
             if (state.ticks % 12 == 0 && ChampionVeilborn.enabled(player)) {
                 ChampionVeilborn.anchor(player, anchor.feet, anchor.yaw)
             }
@@ -249,12 +268,13 @@ object VeilStepManager {
 
     private fun forceFlight(player: ServerPlayer) {
         val abilities: Abilities = player.getAbilities()
-        val changed: Boolean = !abilities.mayfly || !abilities.flying || abs(abilities.getFlyingSpeed() - VeilStepManager.VEIL_FLY_SPEED) > 1.0E-5f
+        val speed = flightSpeed(player)
+        val changed: Boolean = !abilities.mayfly || !abilities.flying || abs(abilities.getFlyingSpeed() - speed) > 1.0E-5f
         if (!VeilFlightCompat.grant(player)) {
             abilities.mayfly = true
             abilities.flying = true
         }
-        abilities.setFlyingSpeed(VeilStepManager.VEIL_FLY_SPEED)
+        abilities.setFlyingSpeed(speed)
         player.setSprinting(false)
         if (changed) player.onUpdateAbilities()
     }
@@ -314,13 +334,18 @@ object VeilStepManager {
         ))
         VeilStepManager.removeVeilPowers(player)
 
-                // Drop all residual Veil traversal velocity on emergence. Besides making the endpoint
+        // Drop all residual Veil traversal velocity on emergence. Besides making the endpoint
         // precise, this prevents high-speed collision/kinetic damage from carrying out of Veil Step.
         player.setDeltaMovement(Vec3.ZERO)
         player.resetFallDistance()
 
         val container: PowerContainer? = PowerContainer.of(player)
         if (reason != ExitReason.INVALID_STATE) {
+            val anchor = state.anchor
+            if (anchor != null && player.serverLevel() === anchor.level && ChampionVeilborn.enabled(player) && container != null) {
+                returnAnchors[player.uuid] = ReturnAnchor(anchor, player.server.overworld().gameTime + ANCHOR_RETURN_TICKS)
+                PowerResources.write(container, ChampionVeilborn.returnLock, ANCHOR_RETURN_TICKS.toDouble())
+            }
             if (container != null && container.hasPower(VeilStepManager.COOLDOWN)) {
                 PowerResources.write(container, VeilStepManager.COOLDOWN, VeilStepManager.COOLDOWN_TICKS.toDouble())
             }
@@ -329,7 +354,7 @@ object VeilStepManager {
             VeilStepManager.playSound(player, VeilStepManager.SOUND_CLOSE, 1.05f, 1.0f, player.position())
             VeilStepManager.tear(player, center, "veilborn.veil_step_exit", false)
 
-                        // Champion Veilborn intentionally retain their established no-self-debuff rule.
+            // Champion Veilborn intentionally retain their established no-self-debuff rule.
             if (container != null && !AndromedaOriginTags.hasChosenTag(player, AndromedaOriginTags.CHAMPION)) {
                 VeilStepManager.applyRealityShatter(player, 5)
             }
@@ -353,7 +378,7 @@ object VeilStepManager {
             abilities.flying = state.flying
         }
         abilities.setFlyingSpeed(state.flyingSpeed)
-                // Re-send the authoritative pre-Veil state during the short restore window. This prevents
+        // Re-send the authoritative pre-Veil state during the short restore window. This prevents
         // stale client double-tap flight without incorrectly forcing legitimate Creative/modded
         // flight off on the client.
         player.onUpdateAbilities()
@@ -366,7 +391,14 @@ object VeilStepManager {
         container.unsuppressPower(VeilStepManager.UNDETECTABLE, VeilStepManager.VEIL_STEP_SOURCE)
     }
 
+    private fun clearReturnTimer(player: ServerPlayer) {
+        val container = PowerContainer.of(player) ?: return
+        if (container.hasPower(ChampionVeilborn.returnLock)) PowerResources.write(container, ChampionVeilborn.returnLock, 0.0)
+    }
+
     private fun clearStaleState(player: ServerPlayer) {
+        returnAnchors.remove(player.uuid)
+        clearReturnTimer(player)
         VeilStepManager.ACTIVE.remove(player.getUUID())
         VeilStepManager.RESTORING.remove(player.getUUID())
 
@@ -375,7 +407,7 @@ object VeilStepManager {
         val managedFlight = VeilFlightCompat.release(player)
         val restoredSnapshot: Boolean = VeilStepManager.restorePersistentFlightSnapshot(player)
 
-                // Upgrade/recovery fallback for a player saved inside Veil Step by an older build that did
+        // Upgrade/recovery fallback for a player saved inside Veil Step by an older build that did
         // not yet persist a pre-Veil snapshot. Only touch non-Creative/non-Spectator flight and only
         // when Andromeda's own stale Veil marker proves the temporary flight state was active.
         if (staleVeilMarker && !restoredSnapshot && !managedFlight && !player.isCreative() && !player.isSpectator()) {
@@ -421,7 +453,7 @@ object VeilStepManager {
                     flyingSpeed = decoded
                 }
             }catch (ignored: NumberFormatException) {
-                // Corrupt/stale snapshot data falls back to vanilla's normal flight speed.
+                // Corrupt or stale snapshot data falls back to vanilla's normal flight speed.
             }
         }
 
@@ -507,7 +539,9 @@ object VeilStepManager {
 
     private data class Anchor(val level: ServerLevel, val feet: Vec3, val yaw: Float)
 
-    private class State (lastPosition: Vec3, previousMayfly: Boolean, previousFlying: Boolean, previousFlyingSpeed: Float, val anchor: Anchor?) {
+    private data class ReturnAnchor(val anchor: Anchor, val expiresAt: Long)
+
+    private class State (lastPosition: Vec3, previousMayfly: Boolean, previousFlying: Boolean, previousFlyingSpeed: Float, val level: ServerLevel, val anchor: Anchor?) {
         var lastPosition: Vec3
         var ticks: Int = 0
         val previousMayfly: Boolean
