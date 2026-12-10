@@ -2,6 +2,7 @@ package andromeda.origins.compat
 
 import andromeda.origins.compat.MortalResolveEffects
 import andromeda.origins.compat.MortalResolveManager
+import dev.overgrown.origins.storage.OriginStorage
 import andromeda.origins.platform.Platform
 import java.lang.Boolean as JavaBoolean
 import java.lang.reflect.Field
@@ -293,18 +294,45 @@ object IncapacitatedCompat {
  * combat effects without arming Mortal Resolve's forced-death/finality manager.
  */
     fun beginChampionMortalResolve(player: ServerPlayer): Boolean {
-        if (MortalResolveManager.isActive(player)
-        || MortalResolveManager.isChampionActive(player)
-        || !IncapacitatedCompat.safeRevive(player)) {
-            return false
-        }
+        if (MortalResolveManager.isActive(player) || !isDowned(player)) return false
+        val stage = ChampionHumanOath.stage(player)
+        if (!ChampionHumanOath.canRevive(player, stage) || !safeRevive(player)) return false
 
         MortalResolveManager.startChampion(player)
-
-        IncapacitatedCompat.applyMortalResolveCombatEffects(player)
-
-        MortalResolveEffects.playActivation(player)
+        player.addEffect(MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 3, false, false, true))
+        player.addEffect(MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 3, false, false, true))
+        player.addEffect(MobEffectInstance(MobEffects.SATURATION, 1, 0, false, false, false))
+        ChampionHumanOath.recordRevive(player, stage)
+        if (stage < 4) allowChampionFollowUpDown(player)
         return true
+    }
+
+    // A stock Incapacitated installation only grants three downs. Lend one down
+    // at a time after a successful Stand Again, so its remaining charges can be used.
+    fun allowChampionFollowUpDown(player: ServerPlayer) = updateChampionDownAllowance(player, 0, 1)
+
+    fun clearChampionDownAllowance(player: ServerPlayer) = updateChampionDownAllowance(player, 1, 0)
+
+    private fun updateChampionDownAllowance(player: ServerPlayer, expected: Int, next: Int) {
+        if (!isLoaded() || isDowned(player)) return
+        val loan = "andromeda_stand_again_down_allowance"
+        if (next == 0 && OriginStorage.value(player, loan) != "1") return
+        try {
+            val platform = getPlatform()
+            val data = getPlayerData(platform, player) ?: return
+            val current = (method(data.javaClass, "getDownsUntilDeath").invoke(data) as Number).toInt()
+            if (current == expected) {
+                method(data.javaClass, "setDownsUntilDeath", Int::class.javaPrimitiveType).invoke(data, next)
+                writePlayerData(platform, player, data)
+                if (next == 1) OriginStorage.storeValue(player, loan, "1")
+            }
+            if (next == 0 || current != expected) OriginStorage.clear(player, loan)
+        } catch (exception: ReflectiveOperationException) {
+            if (!reflectionWarningLogged) {
+                reflectionWarningLogged = true
+                LOGGER.warn("Could not update the Champion Human down allowance.", exception)
+            }
+        }
     }
 
     private fun applyMortalResolveCombatEffects(player: ServerPlayer) {

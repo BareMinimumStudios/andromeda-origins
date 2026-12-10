@@ -15,6 +15,7 @@
     "FaerieJumpInputMixin",
     "FaerieJumpPacketMixin",
     "DawnbreakerRenderMixin",
+    "StandAgainPlayerRendererMixin",
     "DawnbreakerHudMixin",
     "DawnquiverHudTimerMixin"
   ],

@@ -4,6 +4,14 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 ## [Unreleased]
 
+## [1.4.88] - 2026-12-06
+
+### Added
+
+- Champion Human gains 10% stature, a restrained healing oath and rare hand enchantments. Stand Again offers five revivals per last-stand recovery window, with progressive glowing fractures, a short crackle, and a brief flicker that intensifies with each revival.
+
+- Champion Veilborn gains Veil Anchor, Shimmer Guard, and Fractured Reflection, with layered violet silhouettes and short return and impact cues. Returning to the anchor consumes the input without also triggering Transposition.
+
 ## [1.4.87] - 2026-12-03
 
 ### Changed
@@ -46,7 +54,8 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 - Fix `/andromedaorigins_visuals` closing immediately after typed chat submission. The client-only Fzzy menu now opens after chat closes and retains local contour, Afterimages and impact-frame preferences.
 - Restore core ability sound signatures outside the optional-layer limiter. Give Dawnbreaker Transference and Sovereign Gaze clearer cast cues plus target-position impacts that remain audible to distant victims. Preserve sound opt-out independently of particles, including resource-pack sound support.
 
-[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.87%2B1.21.1...overgrown-1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.88%2B1.21.1...overgrown-1.21.1
+[1.4.88]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.87%2B1.21.1...v1.4.88%2B1.21.1
 [1.4.87]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.86%2B1.21.1...v1.4.87%2B1.21.1
 [1.4.86]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.85%2B1.21.1...v1.4.86%2B1.21.1
 [1.4.85]: https://github.com/BareMinimumStudios/andromeda-origins/releases/tag/v1.4.85%2B1.21.1

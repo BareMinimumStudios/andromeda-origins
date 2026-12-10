@@ -38,6 +38,8 @@ object VeilbornShimmer {
             return@callback true
         }
 
+        if (ChampionVeilborn.absorb(player, source, amount)) return@callback false
+
         val container: PowerContainer? = PowerContainer.of(entity)
         if (container == null || !container.hasPower(VeilbornShimmer.SHIMMER) || container.isSuppressed(VeilbornShimmer.SHIMMER)) {
             return@callback true

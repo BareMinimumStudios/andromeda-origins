@@ -7,6 +7,8 @@ import andromeda.origins.compat.HelperSpawner
 import andromeda.origins.compat.IncapacitatedCompat
 import andromeda.origins.compat.ManticoreTether
 import andromeda.origins.compat.MortalResolveManager
+import andromeda.origins.compat.ChampionVeilborn
+import andromeda.origins.compat.ChampionHumanOath
 import andromeda.origins.compat.OriginStateCleanup
 import andromeda.origins.compat.ParticleSpheres
 import andromeda.origins.compat.RefinedCosmeticActions
@@ -32,6 +34,7 @@ import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LightningBolt
 import net.minecraft.world.entity.ai.attributes.AttributeInstance
@@ -60,8 +63,12 @@ object AndromedaActions {
         AndromedaActions.register<FxCfg>("enhanced_fx_hit", EnhancedFxHitAction())
         AndromedaActions.registerBi<NoConfig>("veil_transposition", VeilTranspositionAction())
         AndromedaActions.register<NoConfig>("veil_step_toggle", VeilStepToggleAction())
+        AndromedaActions.register<NoConfig>("veil_anchor_return", VeilAnchorReturnAction())
+        AndromedaActions.registerBi<NoConfig>("fractured_reflection", FracturedReflectionAction())
         AndromedaActions.register<NoConfig>("mortal_resolve", MortalResolveAction())
         AndromedaActions.register<NoConfig>("champion_mortal_resolve", ChampionMortalResolveAction())
+        AndromedaActions.register<NoConfig>("oath_heal", OathHealAction())
+        AndromedaActions.register<NoConfig>("oath_enchant", OathEnchantAction())
         AndromedaActions.register<NoConfig>("stop_champion_mortal_resolve", StopChampionMortalResolveAction())
         AndromedaActions.register<TagCfg>("tag", AndromedaActions.TagAction())
         AndromedaActions.register<ActionbarCfg>("actionbar", ActionbarAction())
@@ -252,6 +259,22 @@ object AndromedaActions {
         }
     }
 
+    private class VeilAnchorReturnAction : NoConfigAction() {
+        override fun run(cfg: NoConfig, ctx: EntityCtx) {
+            (ctx.raw() as? ServerPlayer)?.let(VeilStepManager::returnToAnchor)
+        }
+    }
+
+    private class FracturedReflectionAction : ActionType<BiEntityCtx, NoConfig> {
+        override fun codec(): MapCodec<NoConfig> = MapCodec.unit(NoConfig.INSTANCE)
+
+        override fun run(cfg: NoConfig, ctx: BiEntityCtx) {
+            val actor = ctx.actor() as? ServerPlayer ?: return
+            val target = ctx.target() as? LivingEntity ?: return
+            ChampionVeilborn.reflect(actor, target)
+        }
+    }
+
     private class VeilTranspositionAction : ActionType<BiEntityCtx, NoConfig> {
         override fun codec(): MapCodec<NoConfig>? {
             return MapCodec.unit<NoConfig>(NoConfig.INSTANCE)
@@ -277,6 +300,18 @@ object AndromedaActions {
             if (player != null) {
                 IncapacitatedCompat.beginChampionMortalResolve(player)
             }
+        }
+    }
+
+    private class OathHealAction : NoConfigAction() {
+        override fun run(cfg: NoConfig, ctx: EntityCtx) {
+            (ctx.raw() as? ServerPlayer)?.let(ChampionHumanOath::heal)
+        }
+    }
+
+    private class OathEnchantAction : NoConfigAction() {
+        override fun run(cfg: NoConfig, ctx: EntityCtx) {
+            (ctx.raw() as? ServerPlayer)?.let(ChampionHumanOath::enchant)
         }
     }
 

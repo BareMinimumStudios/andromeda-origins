@@ -1,6 +1,8 @@
 package andromeda.origins.compat
 
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.RelativeMovement
 import net.minecraft.world.phys.Vec3
@@ -44,6 +46,7 @@ object VeilbornTransposition {
             VeilbornTransposition.restoreRide(target, targetVehicle)
             return false
         }
+        if (actor is ServerPlayer && target is LivingEntity) ChampionVeilborn.mark(actor, target, 4)
         return true
     }
 

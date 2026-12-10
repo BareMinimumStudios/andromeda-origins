@@ -25,6 +25,9 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.core.BlockPos
+import net.minecraft.network.chat.Component
+import net.minecraft.world.entity.RelativeMovement
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.sounds.SoundEvent
@@ -148,6 +151,30 @@ object VeilStepManager {
         VeilStepManager.start(player)
     }
 
+    fun returnToAnchor(player: ServerPlayer) {
+        val state = ACTIVE[player.uuid] ?: return
+        val anchor = state.anchor ?: return
+        if (state.ticks < MANUAL_EXIT_LOCK_TICKS || !ChampionVeilborn.enabled(player) || player.isPassenger) return
+        val level = player.serverLevel()
+        val primary = PowerContainer.of(player) ?: return
+        if (!hasUnsuppressed(primary, PRIMARY) || level !== anchor.level) return
+        val destination = player.boundingBox.move(anchor.feet.subtract(player.position()))
+        if (!level.hasChunkAt(BlockPos.containing(anchor.feet)) ||
+            !level.worldBorder.isWithinBounds(destination) || !level.noCollision(player, destination)) {
+            player.displayClientMessage(Component.literal("The Veil Anchor is obstructed."), true)
+            return
+        }
+        val departure = player.position()
+        if (!player.teleportTo(level, anchor.feet.x, anchor.feet.y, anchor.feet.z,
+                mutableSetOf<RelativeMovement>(), player.yRot, player.xRot)) return
+        // The native key dispatch may evaluate Transposition after this action removes the Veil marker.
+        PowerResources.write(primary, ChampionVeilborn.returnLock, 3.0)
+        exit(player, state, ExitReason.MANUAL)
+        ChampionVeilborn.returnFlash(player, departure)
+        ChampionVeilborn.returnFlash(player, anchor.feet)
+        ChampionVeilborn.armGuard(player)
+    }
+
     private fun start(player: ServerPlayer) {
         if (!player.isAlive()) return
         VeilStepManager.RESTORING.remove(player.getUUID())
@@ -160,7 +187,8 @@ object VeilStepManager {
         player.position(),
         abilities.mayfly,
         abilities.flying,
-        abilities.getFlyingSpeed()
+        abilities.getFlyingSpeed(),
+        if (ChampionVeilborn.enabled(player)) Anchor(player.serverLevel(), player.position(), player.yRot) else null
         )
         VeilStepManager.storePersistentFlightSnapshot(player, abilities)
         VeilStepManager.ACTIVE.put(player.getUUID(), state)
@@ -200,6 +228,15 @@ object VeilStepManager {
             state.lastPosition = current
         }
 
+        state.anchor?.let { anchor ->
+            if (player.serverLevel() !== anchor.level) {
+                exit(player, state, ExitReason.INVALID_STATE)
+                return
+            }
+            if (state.ticks % 12 == 0 && ChampionVeilborn.enabled(player)) {
+                ChampionVeilborn.anchor(player, anchor.feet, anchor.yaw)
+            }
+        }
         // Maintain the cloud while hovering as well as while moving.
         if ((state.ticks and 1) == 0) VeilStepManager.emitVisibleVeilTrail(player)
         state.ticks++
@@ -262,6 +299,7 @@ object VeilStepManager {
 
             state.shattered.add(target.getUUID())
             VeilStepManager.applyRealityShatter(target, 5)
+            ChampionVeilborn.mark(player, target, 5)
             VeilStepManager.tear(player, hit, "veilborn.veil_tear", true)
             VeilStepManager.playSound(player, VeilStepManager.SOUND_FRACTURE, 0.85f, 1.1f, hit)
         }
@@ -467,7 +505,9 @@ object VeilStepManager {
         }
     }
 
-    private class State (lastPosition: Vec3, previousMayfly: Boolean, previousFlying: Boolean, previousFlyingSpeed: Float) {
+    private data class Anchor(val level: ServerLevel, val feet: Vec3, val yaw: Float)
+
+    private class State (lastPosition: Vec3, previousMayfly: Boolean, previousFlying: Boolean, previousFlyingSpeed: Float, val anchor: Anchor?) {
         var lastPosition: Vec3
         var ticks: Int = 0
         val previousMayfly: Boolean

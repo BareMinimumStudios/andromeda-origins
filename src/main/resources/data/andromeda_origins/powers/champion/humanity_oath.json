@@ -1,0 +1,43 @@
+{
+  "type": "origins:multiple",
+  "name": "Invoke the Oath",
+  "description": "Hold Invoke the Oath while looking at an ally within five blocks to heal three hearts and clear Poison, Weakness, and Nausea. Recovers after one minute. Hold Bind an Enchantment with one item in your main hand to improve a compatible enchantment by one level. Combat enchantments respect vanilla caps. Unbreaking, Efficiency, Fortune, Feather Falling, and Respiration can go one level higher. The binding recovers after twenty minutes.",
+  "heal": {
+    "type": "origins:active_self",
+    "cooldown": 1,
+    "hud_render": {
+      "should_render": false
+    },
+    "key": {
+      "key": "key.andromeda_origins.human_oath",
+      "continuous": true
+    },
+    "entity_action": {
+      "type": "andromeda_origins:oath_heal"
+    },
+    "condition": {
+      "type": "origins:power",
+      "power": "andromeda_origins:common/silenced",
+      "inverted": true
+    }
+  },
+  "enchant": {
+    "type": "origins:active_self",
+    "cooldown": 1,
+    "hud_render": {
+      "should_render": false
+    },
+    "key": {
+      "key": "key.andromeda_origins.human_bind",
+      "continuous": true
+    },
+    "entity_action": {
+      "type": "andromeda_origins:oath_enchant"
+    },
+    "condition": {
+      "type": "origins:power",
+      "power": "andromeda_origins:common/silenced",
+      "inverted": true
+    }
+  }
+}

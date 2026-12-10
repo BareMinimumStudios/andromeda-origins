@@ -11,6 +11,7 @@ import andromeda.origins.compat.FiguraCompatManager
 import andromeda.origins.compat.FoodBalanceCompat
 import andromeda.origins.compat.LichlingSunlight
 import andromeda.origins.compat.MortalResolveManager
+import andromeda.origins.compat.ChampionVeilborn
 import andromeda.origins.compat.OriginsWorldConfigWarning
 import andromeda.origins.compat.PlayerOriginRepair
 import andromeda.origins.compat.RestraintCleanup
@@ -54,6 +55,7 @@ object AndromedaOrigins {
         OriginsWorldConfigWarning.register()
         VeilStepManager.register()
         VeilbornShimmer.register()
+        ChampionVeilborn.register()
 
         PlayerOriginRepair.register()
         FiguraCompatManager.register()

@@ -63,6 +63,7 @@ object MortalResolveManager {
             ACTIVE.remove(handler.player.uuid)
             CHAMPION_ACTIVE.remove(handler.player.uuid)
             FINAL_DEATH_PENDING.remove(handler.player.uuid)
+            handler.player.server.execute { ChampionHumanOath.clearChannel(handler.player) }
         }
         Platform.serverTick(Consumer callback@ { server: MinecraftServer ->
             // Only active final-stand entries are visited here. Restart recovery is handled by the
@@ -134,49 +135,22 @@ object MortalResolveManager {
             }
         }
 
-        val championIterator: MutableIterator<MutableMap.MutableEntry<UUID, Int>> = MortalResolveManager.CHAMPION_ACTIVE.entries.iterator()
+        val championIterator = CHAMPION_ACTIVE.entries.iterator()
         while (championIterator.hasNext()) {
-            val entry: MutableMap.MutableEntry<UUID, Int> = championIterator.next()
-            val player: ServerPlayer? = server.getPlayerList().getPlayer(entry.key)
-            val remaining: Int = entry.value
-
+            val entry = championIterator.next()
+            val player = server.playerList.getPlayer(entry.key)
             if (player == null) {
                 championIterator.remove()
                 continue
             }
-
-            if (!player.isAlive() || !player.getTags().contains(MortalResolveManager.CHAMPION_ACTIVE_TAG)) {
-                OriginStorage.clear(player, CHAMPION_DEADLINE_KEY)
-                player.removeTag(MortalResolveManager.CHAMPION_ACTIVE_TAG)
-                MortalResolveEffects.stopHeartbeat(player)
-                FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
+            if (!player.isAlive || CHAMPION_ACTIVE_TAG !in player.tags || entry.value <= 1) {
                 championIterator.remove()
-                continue
-            }
-
-            val elapsed: Int = MortalResolveManager.DURATION_TICKS - remaining
-            if (elapsed >= 5 && elapsed <= 30 && elapsed % 5 == 0) {
-                MortalResolveEffects.playAfterglow(player)
-            }
-            if (elapsed > 0 && elapsed % 30 == 0) {
-                MortalResolveEffects.playHeartbeatPulse(player)
-            }
-            if (remaining == 800) {
-                EnhancedFxCompat.play(player, "humanity.mortal_resolve_stage_1")
-            } else if (remaining == 400) {
-                EnhancedFxCompat.play(player, "humanity.mortal_resolve_stage_2")
-            } else if (remaining == 200) {
-                EnhancedFxCompat.play(player, "humanity.mortal_resolve_stage_3")
-            }
-
-            if (remaining <= 1) {
-                championIterator.remove()
-                OriginStorage.clear(player, CHAMPION_DEADLINE_KEY)
-                player.removeTag(MortalResolveManager.CHAMPION_ACTIVE_TAG)
-                MortalResolveEffects.stopHeartbeat(player)
-                FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
+                clearChampionPresentation(player)
+                if (entry.value <= 1 && player.isAlive && !IncapacitatedCompat.isDowned(player)) {
+                    IncapacitatedCompat.allowChampionFollowUpDown(player)
+                }
             } else {
-                entry.setValue(remaining - 1)
+                entry.setValue(entry.value - 1)
             }
         }
 
@@ -238,6 +212,7 @@ object MortalResolveManager {
             MortalResolveManager.CHAMPION_ACTIVE.put(player.getUUID(), MortalResolveManager.remaining(player, MortalResolveManager.CHAMPION_DEADLINE_KEY))
         }
 
+        ChampionHumanOath.showStage(player, if (isChampionActive(player)) ChampionHumanOath.stage(player) else 0)
         if (!MortalResolveManager.isActive(player)) {
             IncapacitatedCompat.repairUnlimitedDownCounter(player)
             if (!MortalResolveManager.isChampionActive(player)) {
@@ -272,14 +247,16 @@ object MortalResolveManager {
     }
 
     fun stopChampion(player: ServerPlayer) {
-        if (MortalResolveManager.CHAMPION_ACTIVE.containsKey(player.getUUID())
-        || player.getTags().contains(MortalResolveManager.CHAMPION_ACTIVE_TAG)) {
-            MortalResolveEffects.stopHeartbeat(player)
-        }
-        OriginStorage.clear(player, MortalResolveManager.CHAMPION_DEADLINE_KEY)
-        MortalResolveManager.CHAMPION_ACTIVE.remove(player.getUUID())
-        player.removeTag(MortalResolveManager.CHAMPION_ACTIVE_TAG)
-        FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
+        CHAMPION_ACTIVE.remove(player.uuid)
+        IncapacitatedCompat.clearChampionDownAllowance(player)
+        clearChampionPresentation(player)
+    }
+
+    private fun clearChampionPresentation(player: ServerPlayer) {
+        OriginStorage.clear(player, CHAMPION_DEADLINE_KEY)
+        player.removeTag(CHAMPION_ACTIVE_TAG)
+        ChampionHumanOath.showStage(player, 0)
+        if (!isActive(player)) FiguraCompatManager.setResource(player, FiguraCompatManager.MORTAL_RESOLVE_RESOURCE, 0)
     }
 
     fun stop(player: ServerPlayer) {

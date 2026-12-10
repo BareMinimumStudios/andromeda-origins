@@ -396,6 +396,8 @@ class AndromedaGameplayConfig : Config(ResourceLocation.fromNamespaceAndPath(And
         var indomitable: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
         @Comment("Enable or disable Mortal Triumph for Champion Human. Applies immediately and preserves live power resource/cooldown state.")
         var mortalTriumph: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
+        @Comment("Enable Invoke the Oath and Bind an Enchantment.")
+        var oath: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
     }
 
     class ChampionLichlingSection : OriginToggleSection() {
@@ -459,6 +461,9 @@ class AndromedaGameplayConfig : Config(ResourceLocation.fromNamespaceAndPath(And
     }
 
     class ChampionVeilbornSection : OriginToggleSection() {
+        @Comment("Enable Veil Anchor, Shimmer Guard, and Fractured Reflection.")
+        var veilMastery: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
+
         @Comment("Enable or disable Champion Passive Features for Champion Veilborn. Applies immediately and preserves live power resource/cooldown state.")
         var passiveFeatures: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
         @Comment("Enable or disable Shimmer for Champion Veilborn. Applies immediately and preserves live power resource/cooldown state.")

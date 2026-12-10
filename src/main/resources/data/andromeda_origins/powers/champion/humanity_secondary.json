@@ -28,6 +28,15 @@
       "fallback": "andromeda_origins:textures/gui/badge/fallback.png"
     }
   ],
-  "name": "Mortal Triumph",
-  "description": "While Incapacitated, press your Secondary Ability key to rise with Resistance IV and Strength IV for 1 minute. Unlike ordinary Mortal Resolve, a Champion Human does not die when the minute ends and can be Incapacitated normally afterward."
+  "name": "Stand Again",
+  "description": "Press Secondary while downed to stand again, up to five times before Mortal Triumph recovers. Each stand grants immediate Saturation I and refreshes Resistance IV and Strength IV for one minute. Each revival deepens the fractures. The reserve recovers one minute after the last successful stand.",
+  "fractures": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 5,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": false
+    }
+  }
 }

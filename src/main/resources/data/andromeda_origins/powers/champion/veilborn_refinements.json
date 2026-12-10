@@ -1,0 +1,70 @@
+{
+  "type": "origins:multiple",
+  "name": "Mastery of the Veil",
+  "description": "Veil Step leaves a visible Veil Anchor at your starting point. Sneak + Primary during the Step to return to it and emerge, if the space is clear. Shimmer Guard evades one enemy hit within one second of a return and recovers after 20 seconds. Fractured Reflection restores one heart on your first melee hit against a target you personally applied Reality Shatter to, at most once every 10 seconds.",
+  "return": {
+    "type": "origins:active_self",
+    "cooldown": 1,
+    "hud_render": {
+      "should_render": false
+    },
+    "key": {
+      "key": "key.origins.primary_active",
+      "continuous": false
+    },
+    "condition": {
+      "type": "origins:and",
+      "conditions": [
+        {
+          "type": "origins:sneaking"
+        },
+        {
+          "type": "origins:power",
+          "power": "andromeda_origins:veilborn/helper/veilstep"
+        },
+        {
+          "type": "origins:power",
+          "power": "andromeda_origins:common/silenced",
+          "inverted": true
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "andromeda_origins:veil_anchor_return"
+    }
+  },
+  "reflection": {
+    "type": "origins:action_on_hit",
+    "damage_condition": {
+      "type": "origins:type",
+      "damage_type": "minecraft:player_attack"
+    },
+    "bientity_action": {
+      "type": "andromeda_origins:fractured_reflection"
+    }
+  },
+  "return_lock": {
+    "type": "origins:resource",
+    "min": 0,
+    "max": 3,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": false
+    }
+  },
+  "clear_return_lock": {
+    "type": "origins:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "origins:resource",
+      "resource": "andromeda_origins:champion/veilborn_refinements_return_lock",
+      "comparison": ">",
+      "compare_to": 0
+    },
+    "entity_action": {
+      "type": "origins:change_resource",
+      "resource": "andromeda_origins:champion/veilborn_refinements_return_lock",
+      "change": -1
+    }
+  }
+}

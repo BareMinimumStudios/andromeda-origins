@@ -1,5 +1,7 @@
 {
   "category.andromeda_origins": "Andromeda Origins",
+  "key.andromeda_origins.human_oath": "Invoke the Oath",
+  "key.andromeda_origins.human_bind": "Bind an Enchantment",
   "key.andromeda_origins.toggle": "Origin Toggle",
   "andromeda_origins.gameplay": "Andromeda Origins",
   "andromeda_origins.gameplay.desc": "Server-authoritative Origin and power configuration. Changes apply live unless a setting explicitly says otherwise.",
@@ -255,7 +257,7 @@
   "andromeda_origins.gameplay.championOrigins.champion_humanity.passiveFeatures.desc": "Enable or disable Champion Passive Features for Champion Human. Applies immediately and preserves resource/cooldown state.",
   "andromeda_origins.gameplay.championOrigins.champion_humanity.indomitable": "Indomitable",
   "andromeda_origins.gameplay.championOrigins.champion_humanity.indomitable.desc": "Enable or disable Indomitable for Champion Human. Applies immediately and preserves resource/cooldown state.",
-  "andromeda_origins.gameplay.championOrigins.champion_humanity.mortalTriumph": "Mortal Triumph",
+  "andromeda_origins.gameplay.championOrigins.champion_humanity.mortalTriumph": "Stand Again",
   "andromeda_origins.gameplay.championOrigins.champion_humanity.mortalTriumph.desc": "Enable or disable Mortal Triumph for Champion Human. Applies immediately and preserves resource/cooldown state.",
   "andromeda_origins.gameplay.championOrigins.champion_lichling": "Champion Lichling",
   "andromeda_origins.gameplay.championOrigins.champion_lichling.desc": "Configure Champion Lichling availability and gameplay powers.",

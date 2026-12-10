@@ -38,5 +38,14 @@
     "execute_chosen_when_orb": true
   },
   "name": "Champion Passive Features",
-  "description": "§e§lChampion Features:§r\n- Champion Humanity has normal health and hunger efficiency.\n- Mortal Resolve becomes a victorious final effort rather than a forced death.\n- Player-facing ability cooldowns recover at 2× rate (50% shorter); charge times, resource costs, and internal ability cadence are unchanged."
+  "description": "§e§lChampion Features:§r\n- Champion Humanity has normal health and hunger efficiency, and is 10% taller.\n- Stand Again can raise you five times during one last stand.\n- Player-facing ability cooldowns recover at 2× rate (50% shorter); charge times, resource costs, and internal ability cadence are unchanged.",
+  "stature": {
+    "type": "origins:attribute",
+    "modifier": {
+      "id": "andromeda_origins:champion_human_stature",
+      "attribute": "minecraft:generic.scale",
+      "operation": "multiply_total_multiplicative",
+      "amount": 0.1
+    }
+  }
 }
