@@ -4,7 +4,7 @@
 
 Build a village beneath unfamiliar stars. Carry a letter across a rival's border. Open a shop, swear an oath, or uncover something your character was never meant to find.
 
-Andromeda is a **17+ roleplay and civilization modpack** built for the Andromeda community. Mythology, celestial themes, and hidden lore set the scene; your characters, settlements, and choices give it a history.
+Andromeda is a **17+ medieval fantasy roleplay and civilization modpack** for multiplayer. Found a settlement, make your name as a courier, or follow rumors into the wild. Mythology and hidden lore shape the world, and the players decide what happens next.
 
 ## Find your place
 
