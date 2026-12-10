@@ -21,7 +21,7 @@ Weave traps as an Arachne, track prey as a Fenrkin, or slip through the Veil. Bu
 | <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/manticore.png" alt="" width="32" height="32" align="absmiddle"> Manticore | Pouncing melee predator and blood-fueled combat |
 | <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/nereid.png" alt="" width="32" height="32" align="absmiddle"> Nereid | Heal allies, mark targets with kelp and pull foes under with Submersion |
 | <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/satyr.png" alt="" width="32" height="32" align="absmiddle"> Satyr | Momentum, leaps, and wind movement |
-| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/selkie.png" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of land hydration and protective tides |
+| <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/selkie.png" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of underwater breath and protective tides |
 | <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/siren.png" alt="" width="32" height="32" align="absmiddle"> Siren | Sonic control, pacification, and Silence |
 | <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/veilborn.png" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
 | <img src="src/main/resources/assets/andromeda_origins/textures/item/origin_icon/wyverian.png" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |

@@ -14,19 +14,15 @@ object NereidGills {
 
     private val wet = ResourceLocation.parse("andromeda_origins:common/wet")
     private val debuff = ResourceLocation.parse("minecraft:debuff")
-    private val hydration = listOf("nereid/helper/nereidwet", "selkie/helper/selkiewet").map {
-        ResourceLocation.parse("andromeda_origins:$it")
-    }
+    private val hydration = ResourceLocation.parse("andromeda_origins:nereid/helper/nereidwet")
 
     /** A leftover shared Wet grant must not outlive the actual hydration helpers. */
     fun clearOrphanWet(player: ServerPlayer) {
         val container = PowerContainer.of(player) ?: return
         if (!container.sourcesOf(wet).contains(debuff)) return
-        if (hydration.any { helper ->
-            container.hasPower(helper) && !container.isSuppressed(helper) &&
-                ResourcePower.readValue(container, ResourceLocation.fromNamespaceAndPath(
-                    helper.namespace, helper.path + "_remove")).orElse(0.0) > 0
-        }) return
+        if (container.hasPower(hydration) && !container.isSuppressed(hydration) &&
+            ResourcePower.readValue(container, ResourceLocation.parse("andromeda_origins:nereid/helper/nereidwet_remove"))
+                .orElse(0.0) > 0) return
         // Only the source owned by our hydration callbacks; preserve unrelated grants.
         for (id in container.allPowers().toList()) {
             if (id == wet || (id.namespace == wet.namespace && id.path.startsWith(wet.path + "_"))) {

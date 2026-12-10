@@ -7,12 +7,6 @@
       "actions": [
         {
           "type": "origins:change_resource",
-          "resource": "andromeda_origins:selkie/passives_recharge_shawl",
-          "change": 0,
-          "operation": "set"
-        },
-        {
-          "type": "origins:change_resource",
           "resource": "andromeda_origins:selkie/primary_active",
           "change": 0,
           "operation": "set"
@@ -28,11 +22,6 @@
           "resource": "andromeda_origins:selkie/secondary_active",
           "change": 0,
           "operation": "set"
-        },
-        {
-          "type": "origins:grant_power",
-          "power": "*:selkie/helper/selkiewet",
-          "source": "minecraft:debuff"
         },
         {
           "type": "andromeda_origins:tag",
@@ -55,16 +44,6 @@
           "operation": "remove"
         },
         {
-          "type": "origins:revoke_power",
-          "power": "*:selkie/helper/selkiewet",
-          "source": "minecraft:debuff"
-        },
-        {
-          "type": "origins:revoke_power",
-          "power": "*:selkie/helper/groundweak",
-          "source": "minecraft:state"
-        },
-        {
           "type": "origins:grant_power",
           "power": "*:selkie/helper/merlingminus",
           "source": "minecraft:state"
@@ -76,143 +55,6 @@
       ]
     },
     "execute_chosen_when_orb": true
-  },
-  "recharge_shawl": {
-    "type": "origins:resource",
-    "min": 0,
-    "max": 30,
-    "start_value": 0,
-    "hud_render": {
-      "sprite_location": "andromeda_origins:textures/gui/resource_bars_1.png",
-      "bar_index": 1,
-      "condition": {
-        "type": "origins:power",
-        "power": "*:selkie/helper/groundweak"
-      },
-      "fallback": {
-        "sprite_location": "apoli:textures/gui/resource_bar.png",
-        "bar_index": 0,
-        "icon_index": 0
-      }
-    },
-    "max_action": {
-      "type": "origins:and",
-      "actions": [
-        {
-          "type": "origins:grant_power",
-          "power": "*:selkie/helper/selkiewet",
-          "source": "minecraft:debuff"
-        },
-        {
-          "type": "origins:revoke_power",
-          "power": "*:selkie/helper/groundweak",
-          "source": "minecraft:state"
-        }
-      ]
-    }
-  },
-  "heart": {
-    "type": "origins:action_over_time",
-    "interval": 20,
-    "entity_action": {
-      "type": "origins:if_else_list",
-      "actions": [
-        {
-          "condition": {
-            "type": "origins:and",
-            "conditions": [
-              {
-                "type": "origins:power",
-                "power": "*:selkie/helper/groundweak"
-              },
-              {
-                "type": "origins:resource",
-                "resource": "*:*_recharge_shawl",
-                "comparison": "<",
-                "compare_to": 30
-              },
-              {
-                "type": "origins:or",
-                "conditions": [
-                  {
-                    "type": "origins:fluid_height",
-                    "fluid": "minecraft:water",
-                    "comparison": ">=",
-                    "compare_to": 1.5
-                  },
-                  {
-                    "type": "origins:submerged_in",
-                    "fluid": "minecraft:water"
-                  }
-                ]
-              }
-            ]
-          },
-          "action": {
-            "type": "origins:change_resource",
-            "resource": "*:*_recharge_shawl",
-            "change": 1
-          }
-        },
-        {
-          "condition": {
-            "type": "origins:and",
-            "conditions": [
-              {
-                "type": "origins:power",
-                "power": "*:selkie/helper/groundweak"
-              },
-              {
-                "type": "origins:resource",
-                "resource": "*:*_recharge_shawl",
-                "comparison": ">",
-                "compare_to": 0
-              },
-              {
-                "type": "origins:fluid_height",
-                "fluid": "minecraft:water",
-                "comparison": "<",
-                "compare_to": 1.5
-              },
-              {
-                "type": "origins:submerged_in",
-                "fluid": "minecraft:water",
-                "inverted": true
-              }
-            ]
-          },
-          "action": {
-            "type": "origins:change_resource",
-            "resource": "*:*_recharge_shawl",
-            "change": -1
-          }
-        },
-        {
-          "condition": {
-            "type": "origins:and",
-            "conditions": [
-              {
-                "type": "origins:power",
-                "power": "*:selkie/helper/groundweak",
-                "inverted": true
-              },
-              {
-                "type": "origins:resource",
-                "resource": "*:*_recharge_shawl",
-                "comparison": ">",
-                "compare_to": 0
-              }
-            ]
-          },
-          "action": {
-            "type": "origins:change_resource",
-            "resource": "*:*_recharge_shawl",
-            "change": 0,
-            "operation": "set"
-          }
-        }
-      ]
-    }
   },
   "creature_type": {
     "type": "origins:modify_type_tag",
@@ -299,5 +141,5 @@
     }
   ],
   "name": "Passive Features",
-  "description": "§e§lStats:§r\n+45% Swim Speed\n-15% Damage Dealt\n \n§e§lFeatures:§r\n- Your creature type is Aquatic, and you can act in water as though you were on land.\n- Creatures that strike you deal 20% less damage and swim 15% slower for 5 seconds.\n- Underwater, you have perfect vision and see 75% better in darkness. Toggleable.\n- While not Silenced by your negative passives, you can breathe on land.\n- You suffer -10% movement speed while out of water.\n- Your stored wetness refills by 2 seconds per second while submerged or in rain and falls by 1 second per second while dry. After 5 minutes fully dry, you become §c§l[Silenced]§r. Recover by remaining in deep water or fully submerged/swimming for 30 seconds; leaving qualifying water causes the recovery timer to count back down.\n- Being struck by a player while downed can also Silence you. That player is highlighted to affected Selkies, and striking a player who Silenced a downed Selkie can remove the condition."
+  "description": "§e§lStats:§r\n+45% Swim Speed\n-15% Damage Dealt\n \n§e§lFeatures:§r\n- Your creature type is Aquatic, and you can act in water as though you were on land.\n- Creatures that strike you deal 20% less damage and swim 15% slower for 5 seconds.\n- Underwater, you have perfect vision and see 75% better in darkness. Toggleable.\n- Breathe normally on land and hold your breath for five minutes underwater. Surfacing refills your breath.\n- Being struck by a player while downed can also Silence you. That player is highlighted to affected Selkies, and striking a player who Silenced a downed Selkie can remove the condition."
 }

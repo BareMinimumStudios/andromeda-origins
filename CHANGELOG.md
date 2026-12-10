@@ -12,6 +12,10 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Champion Veilborn gains Veil Anchor, Shimmer Guard, and Fractured Reflection, with layered violet silhouettes and short return and impact cues. Returning to the anchor consumes the input without also triggering Transposition.
 
+### Changed
+
+- Selkies breathe normally on land and hold up to five minutes of breath underwater. Surfacing refills the reserve. Swim speed and combat abilities are unchanged. Nereid support replenishes a portion of the new breath reserve.
+
 ## [1.4.87] - 2026-12-03
 
 ### Changed

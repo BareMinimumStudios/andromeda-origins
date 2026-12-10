@@ -72,8 +72,8 @@
                     "power": "*:nereid/helper/seafriend"
                   },
                   {
-                    "type": "origins:power",
-                    "power": "*:selkie/passives"
+                    "type": "origins:origin_tag",
+                    "tag": "andromeda_origins:selkie"
                   }
                 ]
               },
@@ -99,33 +99,8 @@
                     }
                   },
                   {
-                    "type": "origins:if_else_list",
-                    "actions": [
-                      {
-                        "condition": {
-                          "type": "origins:power",
-                          "power": "*:selkie/helper/selkiewet"
-                        },
-                        "action": {
-                          "type": "origins:change_resource",
-                          "resource": "*:selkie/helper/selkiewet_remove",
-                          "change": 5,
-                          "operation": "add"
-                        }
-                      },
-                      {
-                        "condition": {
-                          "type": "origins:power",
-                          "power": "*:selkie/helper/groundweak"
-                        },
-                        "action": {
-                          "type": "origins:change_resource",
-                          "resource": "*:selkie/passives_recharge_shawl",
-                          "change": 5,
-                          "operation": "add"
-                        }
-                      }
-                    ]
+                    "type": "origins:gain_air",
+                    "value": 100
                   }
                 ]
               }
@@ -333,8 +308,8 @@
               "power": "*:nereid/helper/seafriend"
             },
             {
-              "type": "origins:power",
-              "power": "*:selkie/passives"
+              "type": "origins:origin_tag",
+              "tag": "andromeda_origins:selkie"
             }
           ]
         },

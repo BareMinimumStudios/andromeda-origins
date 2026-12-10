@@ -44,16 +44,6 @@
           "operation": "remove"
         },
         {
-          "type": "origins:revoke_power",
-          "power": "*:selkie/helper/selkiewet",
-          "source": "minecraft:debuff"
-        },
-        {
-          "type": "origins:revoke_power",
-          "power": "*:selkie/helper/groundweak",
-          "source": "minecraft:state"
-        },
-        {
           "type": "origins:grant_power",
           "power": "*:selkie/helper/merlingminus",
           "source": "minecraft:state"
@@ -124,5 +114,5 @@
     }
   },
   "name": "Champion Passive Features",
-  "description": "§e§lChampion Features:§r\n+45% Swim Speed\n \n- Retains aquatic movement, retaliation, underwater vision and land breathing.\n- No dry-out, Silenced, land-speed, damage or dietary penalties.\n- Player-facing ability cooldowns recover at 2× rate (50% shorter); charge times, resource costs, and internal ability cadence are unchanged."
+  "description": "§e§lChampion Features:§r\n+45% Swim Speed\n \n- Retains aquatic movement, retaliation, underwater vision and five minutes of breath underwater. Surfacing refills your breath.\n- No Selkie-specific Silenced, land-speed, damage or dietary penalties.\n- Player-facing ability cooldowns recover at 2× rate (50% shorter); charge times, resource costs, and internal ability cadence are unchanged."
 }

@@ -25,7 +25,7 @@ object CrowdControlLifecycle {
     private val shared = listOf(
         Shared(petrified, listOf(ophidianed, sovereign)),
         Shared(id("common/restrained"), listOf(petrified, webbed, constricted)),
-        Shared(id("common/silenced"), listOf(id("selkie/helper/groundweak"), petrified, infatuated)),
+        Shared(id("common/silenced"), listOf(petrified, infatuated)),
         Shared(id("common/pacified"), listOf(petrified, infatuated))
     )
 

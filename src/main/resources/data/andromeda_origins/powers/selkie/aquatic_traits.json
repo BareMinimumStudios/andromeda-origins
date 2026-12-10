@@ -1,18 +1,6 @@
 {
   "type": "origins:multiple",
   "hidden": true,
-  "water_breathing": {
-    "type": "apoli:water_breathing",
-    "suffocate_outside_water": false
-  },
-  "dry_gills": {
-    "type": "apoli:water_breathing",
-    "suffocate_outside_water": true,
-    "condition": {
-      "type": "origins:power",
-      "power": "andromeda_origins:selkie/helper/groundweak"
-    }
-  },
   "aqua_underwater": {
     "type": "origins:conditioned_attribute",
     "modifier": {

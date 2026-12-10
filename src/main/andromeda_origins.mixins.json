@@ -38,6 +38,8 @@
     "FoodBalanceEffectMixin",
     "FoodBalanceFoodDataMixin",
     "NereidGillsPowerMixin",
+    "SelkieMaxAirMixin",
+    "SelkieAirRefillMixin",
     "NonPlayerRestraintMixin",
     "DawnbreakerArrowMixin",
     "StillwaterThrowableMixin"

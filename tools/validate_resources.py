@@ -26,7 +26,7 @@ for path in RES.rglob('*.json'):
 powers_dir = RES / 'data/andromeda_origins/powers'
 powers = {f'andromeda_origins:{p.relative_to(powers_dir).as_posix()[:-5]}':v for p,v in data.items() if p.is_relative_to(powers_dir)}
 origins = [(p,v) for p,v in data.items() if p.is_relative_to(RES/'data/andromeda_origins/origins')]
-check(len(powers)==218, f'Expected 218 active root powers, found {len(powers)}')
+check(len(powers)==216, f'Expected 216 active root powers, found {len(powers)}')
 check(len(origins)==27, f'Expected 27 Origins, found {len(origins)}')
 human_hp = powers.get('andromeda_origins:humanity/passives', {}).get('hp', {}).get('modifier', {})
 check(human_hp.get('attribute') == 'minecraft:generic.max_health' and
@@ -112,20 +112,14 @@ for path,origin in origins:
                   f'{path.stem}: wall climbing found in {root}')
             if isinstance(node.get('power'), str): pending.append(node['power'])
 
-# The native Selkie reserve is measured in seconds, not ticks: 300 units,
-# losing one unit every 20 ticks while outside water and rain.
-wet = powers['andromeda_origins:selkie/helper/selkiewet']
-check(wet['remove']['max'] == 300 and wet['remove']['start_value'] == 300,
-      'Selkie hydration must start full and cap at five minutes')
-check(wet['timer']['interval'] == 20, 'Selkie hydration must update once per second')
-dry = wet['timer']['entity_action']['actions'][0]['actions'][1]
-check(dry['action']['change'] == -1 and dry['action']['resource'] == '*:*_remove',
-      'Selkie dry-land hydration must drain one second per second')
-conditions = dry['condition']['conditions']
-check(any(c.get('type') == 'origins:fluid_height' and c.get('compare_to') == 0
-          and c.get('comparison') == '==' for c in conditions)
-      and any(c.get('type') == 'origins:in_rain' and c.get('inverted') for c in conditions),
-      'Selkie hydration must drain only outside water and rain')
+# Selkies use Minecraft's air supply and underwater HUD.
+traits = powers['andromeda_origins:selkie/aquatic_traits']
+check(not any(node.get('type') == 'apoli:water_breathing' for node in walk(traits)),
+      'Selkie aquatic traits must not override the air supply')
+for path, origin in origins:
+    if path.stem in ('selkie', 'champion_selkie'):
+        check('andromeda_origins:selkie/aquatic_traits' in origin['powers'],
+              f'{path.name}: shared aquatic traits missing')
 
 # Lichling shares the same primary across standard and Champion Origins. Downed state
 # must win over sneak targeting, or the cooldown can be consumed without self-revival.
