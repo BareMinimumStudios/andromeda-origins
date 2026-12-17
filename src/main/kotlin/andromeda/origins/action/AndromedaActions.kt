@@ -8,7 +8,6 @@ import andromeda.origins.compat.IncapacitatedCompat
 import andromeda.origins.compat.ManticoreTether
 import andromeda.origins.compat.MortalResolveManager
 import andromeda.origins.compat.ChampionVeilborn
-import andromeda.origins.compat.ChampionHumanOath
 import andromeda.origins.compat.OriginStateCleanup
 import andromeda.origins.compat.ParticleSpheres
 import andromeda.origins.compat.RefinedCosmeticActions
@@ -67,8 +66,6 @@ object AndromedaActions {
         AndromedaActions.registerBi<NoConfig>("fractured_reflection", FracturedReflectionAction())
         AndromedaActions.register<NoConfig>("mortal_resolve", MortalResolveAction())
         AndromedaActions.register<NoConfig>("champion_mortal_resolve", ChampionMortalResolveAction())
-        AndromedaActions.register<NoConfig>("oath_heal", OathHealAction())
-        AndromedaActions.register<NoConfig>("oath_enchant", OathEnchantAction())
         AndromedaActions.register<NoConfig>("stop_champion_mortal_resolve", StopChampionMortalResolveAction())
         AndromedaActions.register<TagCfg>("tag", AndromedaActions.TagAction())
         AndromedaActions.register<ActionbarCfg>("actionbar", ActionbarAction())
@@ -300,18 +297,6 @@ object AndromedaActions {
             if (player != null) {
                 IncapacitatedCompat.beginChampionMortalResolve(player)
             }
-        }
-    }
-
-    private class OathHealAction : NoConfigAction() {
-        override fun run(cfg: NoConfig, ctx: EntityCtx) {
-            (ctx.raw() as? ServerPlayer)?.let(ChampionHumanOath::heal)
-        }
-    }
-
-    private class OathEnchantAction : NoConfigAction() {
-        override fun run(cfg: NoConfig, ctx: EntityCtx) {
-            (ctx.raw() as? ServerPlayer)?.let(ChampionHumanOath::enchant)
         }
     }
 

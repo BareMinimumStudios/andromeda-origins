@@ -128,7 +128,7 @@ object OriginConfigCatalog {
     OriginConfigCatalog.toggle<DawnbreakerSection>("dawnbreaker/stone_appearance", Function { s: DawnbreakerSection -> s.stoneAppearance})),
     OriginConfigCatalog.entry<ChampionHumanitySection>("champion_humanity", true, Function { c: AndromedaGameplayConfig -> c.championOrigins.champion_humanity},
     OriginConfigCatalog.toggle<ChampionHumanitySection>("champion/humanity_passives", Function { s: ChampionHumanitySection -> s.passiveFeatures}), OriginConfigCatalog.toggle<ChampionHumanitySection>("humanity/primary", Function { s: ChampionHumanitySection -> s.indomitable}),
-    OriginConfigCatalog.toggle<ChampionHumanitySection>("champion/humanity_secondary", Function { s: ChampionHumanitySection -> s.mortalTriumph}), OriginConfigCatalog.toggle<ChampionHumanitySection>("champion/humanity_oath", Function { s: ChampionHumanitySection -> s.oath})),
+    OriginConfigCatalog.toggle<ChampionHumanitySection>("champion/humanity_secondary", Function { s: ChampionHumanitySection -> s.mortalTriumph})),
     OriginConfigCatalog.entry<ChampionLichlingSection>("champion_lichling", true, Function { c: AndromedaGameplayConfig -> c.championOrigins.champion_lichling},
     OriginConfigCatalog.toggle<ChampionLichlingSection>("champion/lichling_passives", Function { s: ChampionLichlingSection -> s.passiveFeatures}), OriginConfigCatalog.toggle<ChampionLichlingSection>("lichling/primary", Function { s: ChampionLichlingSection -> s.deathsDefiance}),
     OriginConfigCatalog.toggle<ChampionLichlingSection>("lichling/secondary", Function { s: ChampionLichlingSection -> s.chimesOfNecros})),

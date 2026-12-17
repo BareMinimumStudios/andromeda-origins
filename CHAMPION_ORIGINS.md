@@ -60,12 +60,6 @@ Champions generally remove:
 | Champion Veilborn | `andromeda_origins:champion_veilborn` | No health, armor-weight, shield, water-weakness, or Veil Step self-Reality-Shatter penalties. Entering/leaving Auroral Mirage applies a 5-second Darkness burst to nearby entities within 8 blocks; Auroral Mirage itself has a fixed 5-second cooldown. |
 | Champion Wyverian | `andromeda_origins:champion_wyverian` | No movement, Wet/cramped, propulsion, diet, or underwater breath lockout penalties. Gusts of Freedom retains the normal projectile-damage reduction. Champion-only exception: Ember Ray / Ember Pyroclast are replaced by **Dragon's Breath / Dragon Charge**, using draconic presentation and magic damage while retaining the same core range, charge, resource, and impact structure. |
 
-## Champion Veilborn
-
-Champion Veilborn travel at approximately 24 blocks per second while in the Veil and remain immune to Veil Step’s exit self-debuff.
-
-Their entry point stays marked for 10 seconds after emerging. Sneak + Primary returns them there once if the destination is clear, and a successful return arms Shimmer Guard. The next eligible hit within one second is evaded if Guard is ready. Looking at a valid target gives Veil Transposition priority. Look away from targets to use the entry mark.
-
 ## AoE self-hit protection
 
 Damaging shared ability implementations that could include their own caster explicitly exclude distance `0` targets. The current safeguards cover:

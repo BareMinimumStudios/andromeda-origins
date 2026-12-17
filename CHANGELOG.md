@@ -15,11 +15,14 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
 
-## [1.4.89] - 2026-12-10
+## [1.4.90] - 2026-12-17
 
 ### Changed
 
-- Champion Veilborn travel at approximately 24 blocks per second in Veil Step. Their entry mark remains for 10 seconds after emerging. Sneak + Primary prioritizes Veil Transposition when aimed at a valid target. Otherwise it recalls them to the mark once and arms Shimmer Guard.
+- Update Overgrown Origins to the 1.56.0 release and Overgrown Apoli to 1.150.1 on Fabric and NeoForge. Both Origins files display 1.55.0 in-game.
+- Restore Champion Humanity’s earlier Mortal Triumph ability.
+
+## [1.4.89] - 2026-12-10
 
 ### Fixed
 
@@ -30,8 +33,6 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 ### Added
 
 - Champion Human gains 10% stature, a restrained healing oath and rare hand enchantments. Stand Again offers five revivals per last-stand recovery window, with progressive glowing fractures, a short crackle, and a brief flicker that intensifies with each revival.
-
-- Champion Veilborn gains Veil Anchor, Shimmer Guard, and Fractured Reflection, with layered violet silhouettes and short return and impact cues. Returning to the anchor consumes the input without also triggering Transposition.
 
 ### Changed
 

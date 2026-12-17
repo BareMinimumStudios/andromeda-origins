@@ -396,8 +396,6 @@ class AndromedaGameplayConfig : Config(ResourceLocation.fromNamespaceAndPath(And
         var indomitable: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
         @Comment("Enable or disable Mortal Triumph for Champion Human. Applies immediately and preserves live power resource/cooldown state.")
         var mortalTriumph: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
-        @Comment("Enable Invoke the Oath and Bind an Enchantment.")
-        var oath: ValidatedBoolean = AndromedaGameplayConfig.Companion.enabled()
     }
 
     class ChampionLichlingSection : OriginToggleSection() {

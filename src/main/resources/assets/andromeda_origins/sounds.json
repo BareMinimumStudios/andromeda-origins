@@ -248,8 +248,5 @@
         "name": "andromeda_origins:abilities/humanity/mortal_resolve_heartbeat"
       }
     ]
-  },
-  "ability.humanity.stand_again_crackle": {
-    "sounds": ["andromeda_origins:abilities/humanity/stand_again_crackle"]
   }
 }
