@@ -5,6 +5,8 @@
     {
       "id": "herbalbrews:flask",
       "required": false
-    }
+    },
+    "#andromeda_origins:food/compat/meat",
+    "#andromeda_origins:food/compat/seafood"
   ]
 }

@@ -1,5 +1,6 @@
 package andromeda.origins.platform
 
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper
 import andromeda.origins.client.AndromedaOriginsClient
 import andromeda.origins.client.DawnbreakerAudio
 import andromeda.origins.client.DawnbreakerFxClient
@@ -21,6 +22,7 @@ import net.minecraft.client.Minecraft
 
 class FabricClientEntrypoint : ClientModInitializer {
     override fun onInitializeClient() {
+        AndromedaOriginsClient.registerKeys { KeyBindingHelper.registerKeyBinding(it) }
         ClientPlatform.install(FabricClientPlatform())
         AndromedaOriginsClient.initialize()
     }

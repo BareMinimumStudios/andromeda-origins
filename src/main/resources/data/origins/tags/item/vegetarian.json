@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#dietary_delights:vegetarian"
+    "#dietary_delights:vegetarian",
+    "#andromeda_origins:food/compat/vegetarian"
   ]
 }

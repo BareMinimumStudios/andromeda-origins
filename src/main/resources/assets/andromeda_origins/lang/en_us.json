@@ -1,6 +1,12 @@
 {
   "category.andromeda_origins": "Andromeda Origins",
   "key.andromeda_origins.toggle": "Origin Toggle",
+  "key.andromeda_origins.begone": "Begone",
+  "key.andromeda_origins.dawnbreaker": "Dawnbreaker’s Presence",
+  "key.andromeda_origins.kneel": "Kneel",
+  "key.andromeda_origins.measured_step": "Measured Step",
+  "key.andromeda_origins.seraphs_draw": "Seraph\u2019s Draw (Hold)",
+  "key.andromeda_origins.stillwater": "Stillwater Guard (Hold)",
   "andromeda_origins.gameplay": "Andromeda Origins",
   "andromeda_origins.gameplay.desc": "Server-authoritative Origin and power configuration. Changes apply live unless a setting explicitly says otherwise.",
   "andromeda_origins.gameplay.standardOrigins": "Standard Origins",

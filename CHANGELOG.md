@@ -15,6 +15,21 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
 
+## [1.4.91] - 2026-12-27
+
+### Added
+
+- Recognize additional raw foods, meat, seafood, vegetarian meals and drinks from optional food mods, including Tide, Cultural Delights, Fruits Delight, Sunflower Delight and Brewin’ and Chewin’. Off-diet foods still restore 25% nutrition and saturation.
+
+### Changed
+
+- Update Overgrown Origins to 1.60.1 and Apoli to 1.168.1 on Fabric and NeoForge.
+
+### Fixed
+
+- Support Apoli's new sound lists and volume expressions while retaining the ability volume limit.
+- Register custom key bindings at startup so Controls can show them before joining a world and after disconnecting.
+
 ## [1.4.90] - 2026-12-17
 
 ### Changed

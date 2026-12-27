@@ -1,10 +1,8 @@
 package andromeda.origins.client
 
-import andromeda.origins.client.VersionHandshakeClient
 import andromeda.origins.client.config.AndromedaFzzyConfigClient
-import andromeda.origins.client.VeilStepClient
-import andromeda.origins.client.VeilStepVisuals
-
+import net.minecraft.client.KeyMapping
+import org.lwjgl.glfw.GLFW
 
 object AndromedaOriginsClient {
     fun initialize() {
@@ -15,7 +13,20 @@ object AndromedaOriginsClient {
         DawnquiverClientCompat.register()
         DawnbreakerFxClient.register()
         OriginFxRenderer.register()
-            // Origin Toggle is data-driven at data/andromeda_origins/keybinds/toggle.json.
-        // Opoli registers it as key.andromeda_origins.toggle and preserves saved rebinds.
+    }
+
+    // Apoli reuses existing mapping IDs. Register once before options load so
+    // Controls and saved bindings also work outside a server session.
+    fun registerKeys(register: (KeyMapping) -> Unit) {
+        fun bind(id: String, defaultKey: Int = GLFW.GLFW_KEY_UNKNOWN) {
+            register(KeyMapping("key.andromeda_origins.$id", defaultKey, "category.andromeda_origins"))
+        }
+        bind("toggle", GLFW.GLFW_KEY_C)
+        bind("begone")
+        bind("dawnbreaker")
+        bind("kneel")
+        bind("measured_step")
+        bind("seraphs_draw")
+        bind("stillwater")
     }
 }

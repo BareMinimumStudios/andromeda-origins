@@ -199,6 +199,21 @@ for path, definition in data.items():
             check(node.get('fallback') == 'andromeda_origins:textures/gui/badge/fallback.png',
                   f'{path.relative_to(RES)}: missing bundled badge fallback')
 
+# Both loaders register the same controls before Apoli receives session data.
+bindings = RES/'data/andromeda_origins/keybinds'
+labels = data.get(RES/'assets/andromeda_origins/lang/en_us.json', {})
+client = (ROOT/'src/main/kotlin/andromeda/origins/client/AndromedaOriginsClient.kt').read_text(encoding='utf-8')
+registered = re.findall(r'bind\("([a-z_]+)"', client)
+check(sorted(registered) == sorted(p.stem for p in bindings.glob('*.json')),
+      'Client key registrations must match the packaged bindings exactly once')
+for path in bindings.glob('*.json'):
+    check(labels.get('key.andromeda_origins.' + path.stem) == data.get(path, {}).get('name'),
+          f'Missing or inconsistent key label for {path.stem}')
+for path in (RES/'data/andromeda_origins/tags/item/food/compat').glob('*.json'):
+    entries = data.get(path, {}).get('values', [])
+    check(entries and all(isinstance(v, dict) and v.get('required') is False for v in entries),
+          f'{path.name} must use optional item IDs')
+
 # Direct overlay textures must resolve to packaged files, not shorthand sprite IDs.
 for path, definition in data.items():
     for node in walk(definition):

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#origins:exclude_diet"
+    "#origins:exclude_diet",
+    "#andromeda_origins:food/compat/drinks"
   ]
 }

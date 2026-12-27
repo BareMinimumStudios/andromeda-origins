@@ -26,7 +26,8 @@ object RefinedCosmeticActions {
             override fun run(c: PlaySoundAction.Cfg, ctx: EntityCtx) {
                 // Core ability cues already have power-specific timers. Do not let optional FX
                 // consume their slots or collapse intentional multi-sound signatures.
-                sound.run(PlaySoundAction.Cfg(c.sound(), c.category(), c.volume().coerceIn(0f, 1.5f), c.pitch(), c.followEntity(), c.global(), c.internal(), c.index()), ctx)
+                val volume = Expression.constant(c.volume().eval(ctx.raw()).coerceIn(0.0, 1.5))
+                sound.run(PlaySoundAction.Cfg(c.sounds(), c.category(), volume, c.pitch(), c.followEntity(), c.global(), c.internal(), c.index()), ctx)
             }
         })
     }

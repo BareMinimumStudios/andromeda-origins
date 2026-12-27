@@ -1,5 +1,6 @@
 package andromeda.origins.platform
 
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import andromeda.origins.client.AndromedaOriginsClient
 import andromeda.origins.client.DawnbreakerFxClient
 import andromeda.origins.config.AndromedaGameplayConfig
@@ -18,6 +19,9 @@ import net.neoforged.neoforge.common.NeoForge
 class NeoForgeClientPlatform : ClientPlatformBackend {
     companion object {
         fun install(bus: IEventBus) {
+            bus.addListener(Consumer<RegisterKeyMappingsEvent> { event ->
+                AndromedaOriginsClient.registerKeys { event.register(it) }
+            })
             bus.addListener(Consumer<FMLClientSetupEvent> { event ->
                 event.enqueueWork {
                     ClientPlatform.install(NeoForgeClientPlatform())

@@ -693,6 +693,7 @@
     {
       "id": "wildernature:venison",
       "required": false
-    }
+    },
+    "#andromeda_origins:food/compat/raw"
   ]
 }
