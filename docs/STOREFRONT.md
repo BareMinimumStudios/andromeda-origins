@@ -1,41 +1,44 @@
 <p align="center" style="text-align: center;">
-<img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/andromeda-banner.webp" alt="Andromeda Origins for Fabric and NeoForge" width="1080">
+<img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/andromeda-banner.webp" alt="Andromeda Origins for Fabric and NeoForge" width="100%">
 </p>
 
-<p align="center" style="text-align: center;">
-<a href="https://modrinth.com/mod/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/modrinth.webp" alt="Modrinth" height="28"></a>
-<a href="https://www.curseforge.com/minecraft/mc-mods/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/curseforge.webp" alt="CurseForge" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/source.webp" alt="GitHub source" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins/issues"><img src="https://img.shields.io/github/issues/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Report an issue" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins/forks"><img src="https://img.shields.io/github/forks/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Forks" height="28"></a>
-<a href="https://github.com/BareMinimumStudios/andromeda-origins/stargazers"><img src="https://img.shields.io/github/stars/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Stars" height="28"></a>
-</p>
+<div align="center" style="display: block; width: 100%; text-align: center;">
+<a style="display: inline-block; float: none;" href="https://modrinth.com/mod/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/modrinth.webp" width="120" alt="Modrinth" height="30"></a>
+<a style="display: inline-block; float: none;" href="https://www.curseforge.com/minecraft/mc-mods/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/curseforge.webp" width="120" alt="CurseForge" height="30"></a>
+<a style="display: inline-block; float: none;" href="https://github.com/BareMinimumStudios/andromeda-origins"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/buttons/source.webp" width="120" alt="GitHub source" height="30"></a>
+<a style="display: inline-block; float: none;" href="https://github.com/BareMinimumStudios/andromeda-origins/issues"><img src="https://img.shields.io/github/issues/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Report an issue" height="30"></a>
+<a style="display: inline-block; float: none;" href="https://github.com/BareMinimumStudios/andromeda-origins/forks"><img src="https://img.shields.io/github/forks/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Forks" height="30"></a>
+<a style="display: inline-block; float: none;" href="https://github.com/BareMinimumStudios/andromeda-origins/stargazers"><img src="https://img.shields.io/github/stars/BareMinimumStudios/andromeda-origins?style=for-the-badge&amp;labelColor=05121F&amp;color=1F4B75" alt="Stars" height="30"></a>
+</div>
 
-# Andromeda Origins
+<p align="center" style="text-align: center;"><strong>Minecraft 1.21.1 · Fabric &amp; NeoForge · Client &amp; Server</strong></p>
 
-**Minecraft 1.21.1 · Fabric & NeoForge · Client and server**
-
-Weave traps as an Arachne, track prey as a Fenrkin, or slip through the Veil. Built for Andromeda MC, Andromeda Origins adds **13 playable Origins**, each with its own abilities and weaknesses. The in-game Origin reader explains your kit, and custom HUD bars track resources, cooldowns and status.
+In **Andromeda Origins**, weave traps as an Arachne, track prey as a Fenrkin, or slip through the Veil. Built for Andromeda MC, Andromeda Origins adds **13 playable Origins**, each with its own abilities and weaknesses. The in-game Origin reader explains your kit, and custom HUD bars track resources, cooldowns and status.
 
 [Join the Andromeda community](https://discord.gg/pcRw79hwey)
 
 ## Origin roster
 
-| Origin | Playstyle |
-| --- | --- |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/arachne.webp" alt="" width="32" height="32" align="absmiddle"> Arachne | Climb walls, weave traps and move freely through vanilla and Chipped cobwebs |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/faerie.webp" alt="" width="32" height="32" align="absmiddle"> Faerie | Small fae mobility, illusions, and concealment |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/fenrkin.webp" alt="" width="32" height="32" align="absmiddle"> Fenrkin | Predator tracking, pursuit, and stamina |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/gorgon_eye_2.webp" alt="" width="32" height="32" align="absmiddle"> Gorgon | Petrification and speed transference |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/humanity.webp" alt="" width="32" height="32" align="absmiddle"> Humanity | Determination and a powerful final stand |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/lichling.webp" alt="" width="32" height="32" align="absmiddle"> Lichling | Undead sustain, revival, and withering magic |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/manticore.webp" alt="" width="32" height="32" align="absmiddle"> Manticore | Pouncing melee predator and blood-fueled combat |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/nereid.webp" alt="" width="32" height="32" align="absmiddle"> Nereid | Heal allies, mark targets with kelp and pull foes under with Submersion |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/satyr.webp" alt="" width="32" height="32" align="absmiddle"> Satyr | Momentum, leaps, and wind movement |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/selkie.webp" alt="" width="32" height="32" align="absmiddle"> Selkie | Fast swimming, five minutes of underwater breath and protective tides |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/siren.webp" alt="" width="32" height="32" align="absmiddle"> Siren | Sonic control, pacification, and Silence |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/veilborn.webp" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
-| <img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/wyverian.webp" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |
+<table style="display: table; width: 100%; margin-left: 0; margin-right: 0;">
+<thead>
+<tr><th width="228" align="center" style="width: 31%; text-align: center;">Origin</th><th width="506" align="center" style="width: 69%; text-align: center;">Playstyle</th></tr>
+</thead>
+<tbody>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/arachne.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Arachne</td><td align="center" style="text-align: center;">Climb walls, weave traps and move freely through vanilla and Chipped cobwebs</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/faerie.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Faerie</td><td align="center" style="text-align: center;">Small fae mobility, illusions, and concealment</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/fenrkin.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Fenrkin</td><td align="center" style="text-align: center;">Predator tracking, pursuit, and stamina</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/gorgon_eye_2.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Gorgon</td><td align="center" style="text-align: center;">Petrification and speed transference</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/humanity.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Humanity</td><td align="center" style="text-align: center;">Determination and a powerful final stand</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/lichling.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Lichling</td><td align="center" style="text-align: center;">Undead sustain, revival, and withering magic</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/manticore.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Manticore</td><td align="center" style="text-align: center;">Pouncing melee predator and blood-fueled combat</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/nereid.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Nereid</td><td align="center" style="text-align: center;">Heal allies, mark targets with kelp and pull foes under with Submersion</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/satyr.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Satyr</td><td align="center" style="text-align: center;">Momentum, leaps, and wind movement</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/selkie.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Selkie</td><td align="center" style="text-align: center;">Fast swimming, five minutes of underwater breath and protective tides</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/siren.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Siren</td><td align="center" style="text-align: center;">Sonic control, pacification, and Silence</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/veilborn.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Veilborn</td><td align="center" style="text-align: center;">Veil movement, transposition, and concealment</td></tr>
+<tr><td align="center" style="text-align: center;"><img src="https://raw.githubusercontent.com/BareMinimumStudios/andromeda-origins/overgrown-1.21.1/docs/assets/origins/wyverian.webp" alt="" width="32" height="32" style="vertical-align: middle;"> Wyverian</td><td align="center" style="text-align: center;">Breathe fire and use Wind Burst while gliding</td></tr>
+</tbody>
+</table>
 
 Dietary Origins can eat any food. Off-diet food restores **25% of its normal hunger and saturation**, with hunger rounded down. Diet-exempt foods and drinks keep their exemptions.
 
@@ -43,13 +46,18 @@ Dietary Origins can eat any food. Off-diet food restores **25% of its normal hun
 
 For **Minecraft 1.21.1 / Java 21**, install the same Andromeda version on the client and server. Choose the download for your loader and install the matching dependencies:
 
-| Fabric | NeoForge |
-| --- | --- |
-| [Overgrown's Origins](https://modrinth.com/mod/overgrowns-origins/versions) | [Overgrown's Origins](https://modrinth.com/mod/overgrowns-origins/versions) |
-| [Opoli](https://modrinth.com/mod/opoli/versions) | [Opoli](https://modrinth.com/mod/opoli/versions) |
-| [Fzzy Config](https://modrinth.com/mod/fzzy-config/versions) | [Fzzy Config](https://modrinth.com/mod/fzzy-config/versions) |
-| [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin/versions) | [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge/versions) (complete distribution) |
-| [Fabric API](https://modrinth.com/mod/fabric-api/versions) | — |
+<table style="display: table; width: 100%; margin-left: 0; margin-right: 0;">
+<thead>
+<tr><th width="367" align="center" style="width: 50%; text-align: center;">Fabric</th><th width="367" align="center" style="width: 50%; text-align: center;">NeoForge</th></tr>
+</thead>
+<tbody>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/overgrowns-origins/versions">Overgrown's Origins</a></td><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/overgrowns-origins/versions">Overgrown's Origins</a></td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/opoli/versions">Opoli</a></td><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/opoli/versions">Opoli</a></td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/fzzy-config/versions">Fzzy Config</a></td><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/fzzy-config/versions">Fzzy Config</a></td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/fabric-language-kotlin/versions">Fabric Language Kotlin</a></td><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/kotlin-for-forge/versions">Kotlin for Forge</a> (complete distribution)</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/fabric-api/versions">Fabric API</a></td><td align="center" style="text-align: center;">—</td></tr>
+</tbody>
+</table>
 
 Additional Entity Attributes is bundled with Andromeda.
 
@@ -82,18 +90,23 @@ Dawnbreaker's abilities have separate keybinds and server switches. See [Champio
 
 Andromeda includes its own sounds and visual effects. Compatible optional mods can add textures, particles and audio. Supported sound events and effect palettes can also be customized with packs.
 
-| Optional mod | What it adds or connects |
-| --- | --- |
-| [Spell Engine](https://modrinth.com/mod/spell-engine) + [More RPG Library](https://modrinth.com/mod/more-rpg-library) | Additional ability particles and sound layers. |
-| [Incapacitated](https://modrinth.com/mod/incapacitated) | Downed-player revival abilities and the configurable golden-food bypass restriction. |
-| [Afterimages](https://modrinth.com/mod/afterimages) (client) | Optional gold departure silhouettes for Measured Step; not required on the server. |
-| [Figura](https://modrinth.com/mod/figura) | Avatar ability-state hooks and armor visibility support; an avatar must use these hooks to show custom animations. |
-| [Iris Shaders](https://modrinth.com/mod/iris) | Renders custom night vision through Apoli’s native shader support. Appearance depends on the shader pack. |
-| [Simply Swords](https://modrinth.com/mod/simply-swords) / [Simply More](https://modrinth.com/mod/simplymore) | Configurable weapon implicit effects and matching tooltips. Simply Swords also supplies optional Dawnquiver visuals and audio for Dawnbreaker. |
-| [Farm & Charm](https://modrinth.com/mod/lets-do-farm-charm), [Candlelight](https://modrinth.com/mod/lets-do-candlelight-farmcharm-compat), [Brewery](https://modrinth.com/mod/lets-do-brewery-farmcharm-compat) | Optional food nutrition and blessing-effect balance. |
-| [Mod Menu](https://modrinth.com/mod/modmenu) (Fabric) | An entry point to the configuration screen. |
-| [PlayerAbilityLib](https://modrinth.com/mod/pal) (Fabric) | Coordinates Veil Step with other mods’ flight grants when present. |
-| [Chipped](https://modrinth.com/mod/chipped) | Arachne treats its cobweb variants like vanilla webs for movement, climbing, sensing and attacking through them. |
+<table style="display: table; width: 100%; margin-left: 0; margin-right: 0;">
+<thead>
+<tr><th width="279" align="center" style="width: 38%; text-align: center;">Optional mod</th><th width="455" align="center" style="width: 62%; text-align: center;">What it adds or connects</th></tr>
+</thead>
+<tbody>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/spell-engine">Spell Engine</a> + <a href="https://modrinth.com/mod/more-rpg-library">More RPG Library</a></td><td align="center" style="text-align: center;">Additional ability particles and sound layers.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/incapacitated">Incapacitated</a></td><td align="center" style="text-align: center;">Downed-player revival abilities and the configurable golden-food bypass restriction.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/afterimages">Afterimages</a> (client)</td><td align="center" style="text-align: center;">Optional gold departure silhouettes for Measured Step; not required on the server.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/figura">Figura</a></td><td align="center" style="text-align: center;">Avatar ability-state hooks and armor visibility support; an avatar must use these hooks to show custom animations.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/iris">Iris Shaders</a></td><td align="center" style="text-align: center;">Renders custom night vision through Apoli’s native shader support. Appearance depends on the shader pack.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/simply-swords">Simply Swords</a> / <a href="https://modrinth.com/mod/simplymore">Simply More</a></td><td align="center" style="text-align: center;">Configurable weapon implicit effects and matching tooltips. Simply Swords also supplies optional Dawnquiver visuals and audio for Dawnbreaker.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/lets-do-farm-charm">Farm &amp; Charm</a>, <a href="https://modrinth.com/mod/lets-do-candlelight-farmcharm-compat">Candlelight</a>, <a href="https://modrinth.com/mod/lets-do-brewery-farmcharm-compat">Brewery</a></td><td align="center" style="text-align: center;">Optional food nutrition and blessing-effect balance.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/modmenu">Mod Menu</a> (Fabric)</td><td align="center" style="text-align: center;">An entry point to the configuration screen.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/pal">PlayerAbilityLib</a> (Fabric)</td><td align="center" style="text-align: center;">Coordinates Veil Step with other mods’ flight grants when present.</td></tr>
+<tr><td align="center" style="text-align: center;"><a href="https://modrinth.com/mod/chipped">Chipped</a></td><td align="center" style="text-align: center;">Arachne treats its cobweb variants like vanilla webs for movement, climbing, sensing and attacking through them.</td></tr>
+</tbody>
+</table>
 
 Choose versions for your loader. Install gameplay integrations and shared effect libraries on both client and server. Afterimages, Figura's avatar integration, Iris and Mod Menu affect the client experience.
 
@@ -104,11 +117,12 @@ Choose versions for your loader. Install gameplay integrations and shared effect
 
 Andromeda's code and artwork use [The Bare Minimum License v1.1](https://github.com/BareMinimumStudios/andromeda-origins/blob/overgrown-1.21.1/LICENSE). Bundled third-party components retain their own licenses.
 
-
 Artwork typography uses Alagard by Hewett Tsoi and Cairopixel by GGBotNet. [Font credits](https://github.com/BareMinimumStudios/andromeda-origins/blob/overgrown-1.21.1/docs/ARTWORK.md).
 
 ## Sponsor
 
-[![Sponsor Banner](https://www.bisecthosting.com/partners/custom-banners/db76a74a-a111-4660-98b7-5a75c15a5951.png)](https://bisecthosting.com/bareminimum)
+<p align="center" style="text-align: center;">
+<a href="https://bisecthosting.com/bareminimum"><img src="https://www.bisecthosting.com/partners/custom-banners/db76a74a-a111-4660-98b7-5a75c15a5951.png" alt="BisectHosting sponsor banner" width="100%"></a>
+</p>
 
-Use code **`bareminimum`** to get **25% off your first month**!
+<p align="center" style="text-align: center;">Use code <strong><code>bareminimum</code></strong> to get <strong>25% off your first month</strong>!</p>
