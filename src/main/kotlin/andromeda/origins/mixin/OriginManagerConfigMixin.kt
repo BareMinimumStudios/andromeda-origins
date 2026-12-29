@@ -1,5 +1,6 @@
 package andromeda.origins.mixin
 
+import andromeda.origins.compat.FiguraCompatManager
 import andromeda.origins.config.AndromedaConfigApplier
 import andromeda.origins.config.AndromedaConfigPolicy
 import andromeda.origins.config.AndromedaConfigRuntime
@@ -32,6 +33,7 @@ object OriginManagerConfigMixin {
     ci: CallbackInfo?) {
         if (AndromedaConfigPolicy.ORIGIN_LAYER == layerId) {
             AndromedaConfigApplier.applyPowerSuppression(player)
+            FiguraCompatManager.syncTags(player)
         }
     }
 }

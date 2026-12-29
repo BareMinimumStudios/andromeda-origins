@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player
  /** IDs and grouping rules for safe, player-facing configuration.  */
 object AndromedaConfigPolicy {
     val ORIGIN_LAYER: ResourceLocation = ResourceLocation.fromNamespaceAndPath("origins", "origin")
-    private val LAVATURA = ResourceLocation.fromNamespaceAndPath("origins", "lavatura")
     val CONFIG_SUPPRESSION_SOURCE: ResourceLocation = ResourceLocation.fromNamespaceAndPath(AndromedaOrigins.MOD_ID, "config_disabled")
 
     val STANDARD_ORIGINS: MutableList<ResourceLocation> = OriginConfigCatalog.standardIds()
@@ -33,17 +32,17 @@ object AndromedaConfigPolicy {
     }
 
     fun isOriginEnabled(id: ResourceLocation, state: AndromedaConfigState): Boolean {
-        if (id == LAVATURA) return false
         if (isAndromedaOrigin(id)) return !state.disabledAndromedaOrigins.contains(id)
         if (isStockOrigin(id)) {
             return state.enableStockOvergrownOrigins && !state.disabledStockOrigins.contains(id)
         }
-        return true // Do not interfere with third-party Origin addons/layers.
+        // Only reviewed IDs may enter the primary chooser, even with stock Origins enabled.
+        return false
     }
 
     fun filterPrimaryLayer(input: MutableList<ResourceLocation>, state: AndromedaConfigState): MutableList<ResourceLocation> {
         if (input.isEmpty()) return input
-        return input.stream().filter { id: ResourceLocation -> isOriginEnabled(id, state)} .toList()
+        return input.filterTo(ArrayList(input.size)) { isOriginEnabled(it, state) }
     }
 
      /** Maps implementation companions back to their single admin-facing weakness control.  */

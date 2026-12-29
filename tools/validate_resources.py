@@ -207,6 +207,12 @@ registered = re.findall(r'bind\("([a-z_]+)"', client)
 check(sorted(registered) == sorted(p.stem for p in bindings.glob('*.json')),
       'Client key registrations must match the packaged bindings exactly once')
 for path in bindings.glob('*.json'):
+    binding = data.get(path, {})
+    category = binding.get('category')
+    check(category == 'category.andromeda_origins' and labels.get(category),
+          f'Missing or inconsistent Controls category for {path.stem}')
+    default = 'key.keyboard.c' if path.stem == 'toggle' else 'key.keyboard.unknown'
+    check(binding.get('key') == default, f'Unexpected default key for {path.stem}')
     check(labels.get('key.andromeda_origins.' + path.stem) == data.get(path, {}).get('name'),
           f'Missing or inconsistent key label for {path.stem}')
 for path in (RES/'data/andromeda_origins/tags/item/food/compat').glob('*.json'):

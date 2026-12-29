@@ -15,6 +15,17 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
 
+## [1.4.92] - 2026-12-29
+
+### Fixed
+
+- Keep Stride and future unlisted Origins out of the primary chooser and server selection. Existing stock switches still work for reviewed Origins.
+- Synchronize Figura animation tags on login and primary Origin selection, and skip redundant resource resets on respawn.
+
+### Changed
+
+- Validate the Controls category and default keys for all seven custom bindings during resource checks.
+
 ## [1.4.91] - 2026-12-27
 
 ### Added
@@ -95,7 +106,11 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 - Fix `/andromedaorigins_visuals` closing immediately after typed chat submission. The client-only Fzzy menu now opens after chat closes and retains local contour, Afterimages and impact-frame preferences.
 - Restore core ability sound signatures outside the optional-layer limiter. Give Dawnbreaker Transference and Sovereign Gaze clearer cast cues plus target-position impacts that remain audible to distant victims. Preserve sound opt-out independently of particles, including resource-pack sound support.
 
-[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.88%2B1.21.1...overgrown-1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.92%2B1.21.1...overgrown-1.21.1
+[1.4.92]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.91%2B1.21.1...v1.4.92%2B1.21.1
+[1.4.91]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.90%2B1.21.1...v1.4.91%2B1.21.1
+[1.4.90]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.89%2B1.21.1...v1.4.90%2B1.21.1
+[1.4.89]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.88%2B1.21.1...v1.4.89%2B1.21.1
 [1.4.88]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.87%2B1.21.1...v1.4.88%2B1.21.1
 [1.4.87]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.86%2B1.21.1...v1.4.87%2B1.21.1
 [1.4.86]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.85%2B1.21.1...v1.4.86%2B1.21.1

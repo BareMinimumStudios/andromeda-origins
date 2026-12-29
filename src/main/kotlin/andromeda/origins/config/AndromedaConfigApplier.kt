@@ -44,6 +44,10 @@ object AndromedaConfigApplier {
         val held: ResourceLocation? = state.getOrigin(AndromedaConfigPolicy.ORIGIN_LAYER)
         if (held == null || AndromedaConfigRuntime.originEnabled(held)) return
 
+        // Keep existing custom assignments from other packs when tightening the chooser.
+        if (held.namespace !in setOf("origins", "apoli", "andromeda_origins") &&
+            !AndromedaConfigPolicy.isStockOrigin(held)) return
+
         OriginManager.removeOrigin(player, AndromedaConfigPolicy.ORIGIN_LAYER)
         val refreshed: PlayerOriginsImpl = PlayerOriginsAttachment.getOrCreate(player)
         val layer: OriginLayer? = OriginLayers.get(AndromedaConfigPolicy.ORIGIN_LAYER)
