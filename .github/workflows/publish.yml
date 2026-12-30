@@ -1,409 +1,144 @@
-name: publish
+name: Prepare or publish
+run-name: ${{ inputs.target || 'publish' }} | ${{ github.ref_name }} | ${{ inputs.loader || 'all' }} | ${{ inputs.channel || 'release' }}
 
 on:
   push:
-    tags:
-      - "v*"
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       target:
-        description: "Destination to publish (use a specific target to recover a partial release)"
-        required: true
-        default: all
+        description: Destination (prepare only builds and stages the jars)
         type: choice
-        options:
-          - all
-          - fabric-modrinth
-          - neoforge-modrinth
-          - fabric-curseforge
-          - neoforge-curseforge
-          - github
+        options: [prepare, github, modrinth, curseforge, all]
+        default: prepare
+        required: true
+      loader:
+        description: Storefront loader (GitHub always includes both)
+        type: choice
+        options: [all, fabric, neoforge]
+        default: all
+        required: true
+      channel:
+        description: Release channel for uploaded files
+        type: choice
+        options: [alpha, beta, release]
+        default: release
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: publish-${{ github.ref }}
-  cancel-in-progress: false
-
-env:
-  JAVA_VERSION: "21"
-  MINECRAFT_VERSION: "1.21.1"
-  MODRINTH_PROJECT_ID: "8rLKf3xm"
-  CURSEFORGE_PROJECT_ID: "1778081"
-  RELEASE_ARTIFACT: "andromeda-origins-release-jars"
+  group: andromeda-origins-publish-1.21.1
+  queue: max
 
 jobs:
   build:
-    name: Build and validate release
+    uses: ./.github/workflows/build.yml
+
+  publish:
+    if: inputs.target == 'modrinth' || inputs.target == 'curseforge' || inputs.target == 'all' || github.event_name == 'push'
+    needs: build
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.meta.outputs.version }}
-      tag: ${{ steps.meta.outputs.tag }}
-      release_version: ${{ steps.meta.outputs.release_version }}
-
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: ${{ fromJSON(inputs.loader == 'fabric' && '["fabric"]' || inputs.loader == 'neoforge' && '["neoforge"]' || '["fabric","neoforge"]') }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
-          fetch-depth: 0
-
-      - name: Set up Java 21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
-        with:
-          distribution: temurin
-          java-version: ${{ env.JAVA_VERSION }}
-          cache: gradle
-
-      - name: Make Gradle wrapper executable
-        run: chmod +x ./gradlew
-
-      - name: Read and validate version
-        id: meta
-        shell: bash
+          name: andromeda-origins-1.21.1
+          path: build/release/1.21.1
+      - name: Check credentials and prepared artifact
+        env:
+          TARGET: ${{ inputs.target }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          LOADER: ${{ matrix.loader }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
-          set -euo pipefail
-          version="$(sed -n 's/^mod_version=//p' gradle.properties | head -n 1 | tr -d '\r')"
-          if [[ -z "$version" ]]; then
-            echo "mod_version is missing from gradle.properties" >&2
+          if [[ "$TARGET" != curseforge && -z "$MODRINTH_TOKEN" ]]; then
+            echo "::error::Set the MODRINTH_TOKEN repository secret."
             exit 1
           fi
-
-          release_version="${version}+${MINECRAFT_VERSION}"
-
-          # Modrinth version_number is limited to 32 characters.
-          # Include the mod version, Minecraft version, and loader in each upload.
-          for loader in fabric neoforge; do
-            modrinth_version="${release_version}-${loader}"
-            if (( ${#modrinth_version} > 32 )); then
-              echo "Modrinth version '$modrinth_version' exceeds 32 characters." >&2
-              exit 1
-            fi
-          done
-
-          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
-            tag_version="${GITHUB_REF_NAME#v}"
-            if [[ "$tag_version" != "$release_version" ]]; then
-              echo "Tag version '$tag_version' does not match expected release version '$release_version'." >&2
-              echo "mod_version remains '$version'; Minecraft '$MINECRAFT_VERSION' is appended only to the public release name/tag." >&2
-              exit 1
-            fi
+          if [[ "$TARGET" != modrinth && -z "$CURSEFORGE_TOKEN" ]]; then
+            echo "::error::Set the CURSEFORGE_TOKEN repository secret."
+            exit 1
           fi
-
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "release_version=$release_version" >> "$GITHUB_OUTPUT"
-          echo "tag=v$release_version" >> "$GITHUB_OUTPUT"
-
-      - name: Build release artifacts
-        run: |
-          python3 tools/release_notes.py
-          python3 tools/validate_resources.py
-          ./gradlew clean build --stacktrace
-
-      - name: Stage and verify release files
-        shell: bash
-        env:
-          MOD_VERSION: ${{ steps.meta.outputs.version }}
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          import os, shutil, zipfile, json
-          version = os.environ['MOD_VERSION']
-          mc = os.environ['MINECRAFT_VERSION']
-          dest = Path('build/release')
-          dest.mkdir(parents=True, exist_ok=True)
-          for loader in ('fabric', 'neoforge'):
-              matches = []
-              for jar in Path('build/libs').glob('*.jar'):
-                  with zipfile.ZipFile(jar) as z:
-                      if loader == 'fabric' and 'fabric.mod.json' in z.namelist():
-                          metadata = json.loads(z.read('fabric.mod.json'))
-                          if metadata.get('id') == 'andromeda_origins' and metadata.get('version') == version:
-                              matches.append(jar)
-                      elif loader == 'neoforge' and 'META-INF/neoforge.mods.toml' in z.namelist():
-                          import tomllib
-                          metadata = tomllib.loads(z.read('META-INF/neoforge.mods.toml').decode())
-                          if any(m.get('modId') == 'andromeda_origins' and m.get('version') == version for m in metadata.get('mods', [])):
-                              matches.append(jar)
-              if len(matches) != 1:
-                  raise SystemExit(f'Expected one verified {loader} release JAR; found {matches}')
-              target = dest / f'andromeda-origins-{version}+{mc}-{loader}.jar'
-              shutil.copy2(matches[0], target)
-              print(f'{matches[0]} -> {target}')
-          PY
-          python3 tools/package_source.py
-
-      - name: Upload release files
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+          cd build/release/1.21.1
+          sha256sum --check SHA256SUMS.txt
+          test -s CHANGELOG.md
+          test -s "andromeda-origins-$VERSION+1.21.1-$LOADER.jar"
+      - name: Publish ${{ matrix.loader }} for Minecraft 1.21.1
+        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075
         with:
-          name: ${{ env.RELEASE_ARTIFACT }}
-          path: build/release/*
-          if-no-files-found: error
-          retention-days: 14
-
-  fabric-modrinth:
-    name: Fabric â†’ Modrinth
-    needs: build
-    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'fabric-modrinth'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download release jars
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ env.RELEASE_ARTIFACT }}
-          path: build/release
-
-      - name: Validate Modrinth token
-        shell: bash
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-        run: '[[ -n "$MODRINTH_TOKEN" ]] || { echo "Missing MODRINTH_TOKEN Actions secret (repository or organization)." >&2; exit 1; }'
-
-      - name: Publish Fabric to Modrinth
-        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
-        with:
-          modrinth-id: ${{ env.MODRINTH_PROJECT_ID }}
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: build/release/*-fabric.jar
-          name: ${{ needs.build.outputs.release_version }}-fabric
-          version: ${{ needs.build.outputs.release_version }}-fabric
-          version-type: release
-          changelog-file: build/release/RELEASE-NOTES.md
-          loaders: fabric
+          modrinth-id: ${{ inputs.target != 'curseforge' && '8rLKf3xm' || '' }}
+          modrinth-token: ${{ inputs.target != 'curseforge' && secrets.MODRINTH_TOKEN || '' }}
+          curseforge-id: ${{ inputs.target != 'modrinth' && '1778081' || '' }}
+          curseforge-token: ${{ inputs.target != 'modrinth' && secrets.CURSEFORGE_TOKEN || '' }}
+          name: ${{ needs.build.outputs.version }}+1.21.1-${{ matrix.loader }}
+          version: ${{ needs.build.outputs.version }}+1.21.1-${{ matrix.loader }}
+          version-type: ${{ inputs.channel || 'release' }}
+          files: build/release/1.21.1/andromeda-origins-${{ needs.build.outputs.version }}+1.21.1-${{ matrix.loader }}.jar
+          changelog-file: build/release/1.21.1/CHANGELOG.md
+          loaders: ${{ matrix.loader }}
           environment: client | server
-          game-versions: ${{ env.MINECRAFT_VERSION }}
+          game-versions: '1.21.1'
+          java: '21'
           dependencies: |
-            overgrowns-origins(required){modrinth:tYolxBPN}
-            opoli(required){modrinth:i2NQbLvK}
-            fzzy-config(required){modrinth:fzzy-config}
-            additionalentityattributes(embedded){modrinth:additionalentityattributes}
-            fabric-api(required){modrinth:fabric-api}
-            fabric-language-kotlin(required){modrinth:fabric-language-kotlin}
-            spell_engine(optional){modrinth:XvoWJaA2}
-            mrpg_lib(optional){modrinth:Wkc3lwHo}
-            incapacitated(optional){modrinth:CmDgNtOI}
-            figura(optional){modrinth:s9gIPDom}
-            afterimages(optional){modrinth:W7xRcWxh}
-            iris(optional){modrinth:YL57xq9U}
-            simplyswords(optional){modrinth:bK3Ubu9p}
-            simplymore(optional){modrinth:zhpyD8Y0}
-            farm_and_charm(optional){modrinth:HJetCzWo}
-            candlelight(optional){modrinth:qwbArkQk}
-            brewery(optional){modrinth:b7NV2plI}
-            modmenu(optional){modrinth:mOgUt4GM}
-            playerabilitylib(optional){modrinth:DHQA06r4}
-          java: ${{ env.JAVA_VERSION }}
-          retry-attempts: 3
+            overgrowns-origins(required){modrinth:tYolxBPN}{curseforge:1636345}
+            opoli(required){modrinth:i2NQbLvK}{curseforge:1631826}
+            fzzy-config(required){modrinth:fzzy-config}{curseforge:1005914}
+            ${{ inputs.target != 'curseforge' && 'additionalentityattributes(embedded){modrinth:additionalentityattributes}' || '' }}
+            ${{ matrix.loader == 'fabric' && 'fabric-api(required){modrinth:fabric-api}{curseforge:306612}' || '' }}
+            ${{ matrix.loader == 'fabric' && 'fabric-language-kotlin(required){modrinth:fabric-language-kotlin}{curseforge:308769}' || '' }}
+            spell_engine(optional){modrinth:XvoWJaA2}{curseforge:807653}
+            mrpg_lib(optional){modrinth:Wkc3lwHo}{curseforge:923030}
+            incapacitated(optional){modrinth:CmDgNtOI}{curseforge:528135}
+            figura(optional){modrinth:s9gIPDom}{curseforge:901503}
+            ${{ inputs.target != 'curseforge' && 'afterimages(optional){modrinth:W7xRcWxh}' || '' }}
+            iris(optional){modrinth:YL57xq9U}{curseforge:455508}
+            simplyswords(optional){modrinth:bK3Ubu9p}{curseforge:659887}
+            simplymore(optional){modrinth:zhpyD8Y0}{curseforge:1095252}
+            farm_and_charm(optional){modrinth:HJetCzWo}{curseforge:1038103}
+            candlelight(optional){modrinth:qwbArkQk}{curseforge:846962}
+            brewery(optional){modrinth:b7NV2plI}{curseforge:971636}
+            ${{ matrix.loader == 'fabric' && 'modmenu(optional){modrinth:mOgUt4GM}{curseforge:308702}' || '' }}
+            ${{ matrix.loader == 'fabric' && 'playerabilitylib(optional){modrinth:DHQA06r4}{curseforge:359522}' || '' }}
+            ${{ matrix.loader == 'neoforge' && 'kotlinforforge(required){modrinth:kotlin-for-forge}{curseforge:351264}' || '' }}
           fail-mode: fail
 
-  neoforge-modrinth:
-    name: NeoForge â†’ Modrinth
+  github:
+    if: inputs.target == 'github' || inputs.target == 'all' || github.event_name == 'push'
     needs: build
-    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'neoforge-modrinth'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download release jars
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ env.RELEASE_ARTIFACT }}
-          path: build/release
-
-      - name: Validate Modrinth token
-        shell: bash
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-        run: '[[ -n "$MODRINTH_TOKEN" ]] || { echo "Missing MODRINTH_TOKEN Actions secret (repository or organization)." >&2; exit 1; }'
-
-      - name: Publish NeoForge to Modrinth
-        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
-        with:
-          modrinth-id: ${{ env.MODRINTH_PROJECT_ID }}
-          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: build/release/*-neoforge.jar
-          name: ${{ needs.build.outputs.release_version }}-neoforge
-          version: ${{ needs.build.outputs.release_version }}-neoforge
-          version-type: release
-          changelog-file: build/release/RELEASE-NOTES.md
-          loaders: neoforge
-          environment: client | server
-          game-versions: ${{ env.MINECRAFT_VERSION }}
-          dependencies: |
-            overgrowns-origins(required){modrinth:tYolxBPN}
-            opoli(required){modrinth:i2NQbLvK}
-            fzzy-config(required){modrinth:fzzy-config}
-            additionalentityattributes(embedded){modrinth:additionalentityattributes}
-            kotlinforforge(required){modrinth:kotlin-for-forge}
-            spell_engine(optional){modrinth:XvoWJaA2}
-            mrpg_lib(optional){modrinth:Wkc3lwHo}
-            incapacitated(optional){modrinth:CmDgNtOI}
-            figura(optional){modrinth:s9gIPDom}
-            afterimages(optional){modrinth:W7xRcWxh}
-            iris(optional){modrinth:YL57xq9U}
-            simplyswords(optional){modrinth:bK3Ubu9p}
-            simplymore(optional){modrinth:zhpyD8Y0}
-            farm_and_charm(optional){modrinth:HJetCzWo}
-            candlelight(optional){modrinth:qwbArkQk}
-            brewery(optional){modrinth:b7NV2plI}
-          java: ${{ env.JAVA_VERSION }}
-          retry-attempts: 3
-          fail-mode: fail
-
-  fabric-curseforge:
-    name: Fabric â†’ CurseForge
-    needs: build
-    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'fabric-curseforge'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download release jars
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ env.RELEASE_ARTIFACT }}
-          path: build/release
-
-      - name: Validate CurseForge token
-        shell: bash
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: '[[ -n "$CURSEFORGE_TOKEN" ]] || { echo "Missing CURSEFORGE_TOKEN Actions secret (repository or organization)." >&2; exit 1; }'
-
-      - name: Publish Fabric to CurseForge
-        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
-        with:
-          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: build/release/*-fabric.jar
-          name: ${{ needs.build.outputs.release_version }}-fabric
-          version: ${{ needs.build.outputs.release_version }}-fabric
-          version-type: release
-          changelog-file: build/release/RELEASE-NOTES.md
-          loaders: fabric
-          environment: client | server
-          game-versions: ${{ env.MINECRAFT_VERSION }}
-          dependencies: |
-            overgrowns-origins(required){curseforge:1636345}
-            opoli(required){curseforge:1631826}
-            fzzy-config(required){curseforge:1005914}
-            fabric-api(required){curseforge:306612}
-            fabric-language-kotlin(required){curseforge:308769}
-            spell_engine(optional){curseforge:807653}
-            mrpg_lib(optional){curseforge:923030}
-            incapacitated(optional){curseforge:528135}
-            figura(optional){curseforge:901503}
-            iris(optional){curseforge:455508}
-            simplyswords(optional){curseforge:659887}
-            simplymore(optional){curseforge:1095252}
-            farm_and_charm(optional){curseforge:1038103}
-            candlelight(optional){curseforge:846962}
-            brewery(optional){curseforge:971636}
-            modmenu(optional){curseforge:308702}
-            playerabilitylib(optional){curseforge:359522}
-          java: ${{ env.JAVA_VERSION }}
-          retry-attempts: 3
-          fail-mode: fail
-
-  neoforge-curseforge:
-    name: NeoForge â†’ CurseForge
-    needs: build
-    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'neoforge-curseforge'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Download release jars
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ env.RELEASE_ARTIFACT }}
-          path: build/release
-
-      - name: Validate CurseForge token
-        shell: bash
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: '[[ -n "$CURSEFORGE_TOKEN" ]] || { echo "Missing CURSEFORGE_TOKEN Actions secret (repository or organization)." >&2; exit 1; }'
-
-      - name: Publish NeoForge to CurseForge
-        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
-        with:
-          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
-          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: build/release/*-neoforge.jar
-          name: ${{ needs.build.outputs.release_version }}-neoforge
-          version: ${{ needs.build.outputs.release_version }}-neoforge
-          version-type: release
-          changelog-file: build/release/RELEASE-NOTES.md
-          loaders: neoforge
-          environment: client | server
-          game-versions: ${{ env.MINECRAFT_VERSION }}
-          dependencies: |
-            overgrowns-origins(required){curseforge:1636345}
-            opoli(required){curseforge:1631826}
-            fzzy-config(required){curseforge:1005914}
-            kotlinforforge(required){curseforge:351264}
-            spell_engine(optional){curseforge:807653}
-            mrpg_lib(optional){curseforge:923030}
-            incapacitated(optional){curseforge:528135}
-            figura(optional){curseforge:901503}
-            iris(optional){curseforge:455508}
-            simplyswords(optional){curseforge:659887}
-            simplymore(optional){curseforge:1095252}
-            farm_and_charm(optional){curseforge:1038103}
-            candlelight(optional){curseforge:846962}
-            brewery(optional){curseforge:971636}
-          java: ${{ env.JAVA_VERSION }}
-          retry-attempts: 3
-          fail-mode: fail
-
-  github-release:
-    name: GitHub release
-    needs: build
-    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'github'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
         with:
-          fetch-depth: 0
-
-      - name: Download release jars
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: ${{ env.RELEASE_ARTIFACT }}
-          path: build/release
-
+          name: andromeda-origins-1.21.1
+          path: build/release/1.21.1
+      - name: Verify release files
+        working-directory: build/release/1.21.1
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          test -s CHANGELOG.md
       - name: Publish GitHub release
-        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
+        uses: Kira-NT/mc-publish@52307b03863581dec6b652b83e597aec02ebb075
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          github-tag: ${{ needs.build.outputs.tag }}
+          github-token: ${{ github.token }}
+          github-tag: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}+1.21.1', needs.build.outputs.version) }}
           github-commitish: ${{ github.sha }}
-          github-prerelease: false
+          github-prerelease: ${{ inputs.channel == 'alpha' || inputs.channel == 'beta' }}
+          name: Andromeda Origins ${{ needs.build.outputs.version }} for Minecraft 1.21.1
+          version: ${{ needs.build.outputs.version }}
+          version-type: ${{ inputs.channel || 'release' }}
           files: |
-            build/release/*-fabric.jar
-            build/release/*-neoforge.jar
-            build/release/*-source.zip
-            build/release/SHA256SUMS.txt
-          name: Andromeda Origins ${{ needs.build.outputs.release_version }}
-          version: ${{ needs.build.outputs.release_version }}
-          version-type: release
-          changelog-file: build/release/RELEASE-NOTES.md
-          java: ${{ env.JAVA_VERSION }}
-          retry-attempts: 3
+            build/release/1.21.1/*-fabric.jar
+            build/release/1.21.1/*-neoforge.jar
+            build/release/1.21.1/*-source.zip
+            build/release/1.21.1/SHA256SUMS.txt
+            build/release/1.21.1/CHANGELOG.md
+          changelog-file: build/release/1.21.1/CHANGELOG.md
           fail-mode: fail

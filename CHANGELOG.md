@@ -15,6 +15,16 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
 
+## [1.4.93] - 2026-12-30
+
+### Fixed
+
+- Clear lingering Crippled and matching infinite Weakness and Regeneration when Fenrkin Adrenaline or another ability prevents death at bleed-out. Login and `/andromedaorigins repair <player>` also clear these effects from players who have already recovered. Players still downed keep their effects.
+
+### Changed
+
+- Share one verified build between preparation and publishing. Manual runs default to preparation and support loader, destination and release channel selection.
+
 ## [1.4.92] - 2026-12-29
 
 ### Fixed
@@ -106,7 +116,8 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 - Fix `/andromedaorigins_visuals` closing immediately after typed chat submission. The client-only Fzzy menu now opens after chat closes and retains local contour, Afterimages and impact-frame preferences.
 - Restore core ability sound signatures outside the optional-layer limiter. Give Dawnbreaker Transference and Sovereign Gaze clearer cast cues plus target-position impacts that remain audible to distant victims. Preserve sound opt-out independently of particles, including resource-pack sound support.
 
-[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.92%2B1.21.1...overgrown-1.21.1
+[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.93%2B1.21.1...main
+[1.4.93]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.92%2B1.21.1...v1.4.93%2B1.21.1
 [1.4.92]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.91%2B1.21.1...v1.4.92%2B1.21.1
 [1.4.91]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.90%2B1.21.1...v1.4.91%2B1.21.1
 [1.4.90]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.89%2B1.21.1...v1.4.90%2B1.21.1

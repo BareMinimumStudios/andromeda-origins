@@ -1,16 +1,9 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-call gradlew.bat --version
-if errorlevel 1 goto :error
-call gradlew.bat build
-if errorlevel 1 goto :error
-echo.
-echo Build complete. Check build\libs\
-pause
-exit /b 0
-:error
-echo.
-echo Build failed. Make sure IntelliJ/Gradle is using Java 21.
-pause
-exit /b 1
+python tools\package_source.py --check || exit /b 1
+python tools\validate_resources.py || exit /b 1
+call gradlew.bat check build --console=plain %*
+if errorlevel 1 exit /b 1
+python tools\package_source.py
+exit /b %errorlevel%

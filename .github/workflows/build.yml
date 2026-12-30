@@ -1,53 +1,43 @@
-name: build
-
+name: Build and verify
 on:
-  pull_request:
   push:
-    branches:
-      - main
-      - overgrown-1.21.1
-      - "1.21.1"
-      - "1.21.1/**"
+    branches: ['**']
+  pull_request:
   workflow_dispatch:
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.build.outputs.version }}
 
 permissions:
   contents: read
 
-concurrency:
-  group: build-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
-    name: Java 21 / Minecraft 1.21.1
     runs-on: ubuntu-latest
-
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Java 21
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
         with:
           distribution: temurin
-          java-version: 21
-          cache: gradle
-
-      - name: Make Gradle wrapper executable
-        run: chmod +x ./gradlew
-
-      - name: Build and validate Fabric and NeoForge jars
-        run: |
-          python3 tools/release_notes.py
-          python3 tools/validate_resources.py
-          ./gradlew clean build --stacktrace
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+          java-version: '21'
+      - uses: actions/setup-python@v5
         with:
-          name: andromeda-origins-1.21.1-build
+          python-version: '3.11'
+      - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c
+      - name: Build, test and stage both loaders
+        id: version
+        run: |
+          chmod +x gradlew build.sh
+          ./build.sh --stacktrace
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: andromeda-origins-1.21.1
           path: |
-            build/libs/**/*.jar
-            !build/libs/**/*-dev.jar
+            build/release/1.21.1/andromeda-origins-${{ steps.version.outputs.version }}+1.21.1-*.jar
+            build/release/1.21.1/andromeda-origins-${{ steps.version.outputs.version }}+1.21.1-source.zip
+            build/release/1.21.1/CHANGELOG.md
+            build/release/1.21.1/SHA256SUMS.txt
           if-no-files-found: error
-          retention-days: 14

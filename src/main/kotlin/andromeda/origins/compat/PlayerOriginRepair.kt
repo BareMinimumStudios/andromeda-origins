@@ -102,6 +102,7 @@ object PlayerOriginRepair {
         if (selected.isEmpty()) return null
         val container = PowerContainerAttachment.get(player) ?: return null
         if (resetBases) CrowdControlLifecycle.clearTemporary(player)
+        IncapacitatedCompat.clearExpiredDownEffects(player)
         val medievalActive = selected.any { it.namespace == "medievalorigins" }
         var pixie = container.allSources().any { it.toString() == "medievalorigins:pixie" } ||
             container.allPowers().any { it.namespace == "medievalorigins" && it.path.startsWith("pixie/") }

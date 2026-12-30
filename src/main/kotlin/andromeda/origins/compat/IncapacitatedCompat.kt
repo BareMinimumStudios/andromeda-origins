@@ -10,6 +10,8 @@ import java.util.Arrays
 import java.util.HashMap
 import java.util.function.Supplier
 import kotlin.math.max
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.effect.MobEffectInstance
 import net.minecraft.world.effect.MobEffects
@@ -69,32 +71,69 @@ object IncapacitatedCompat {
      /**
  * @return true only when Incapacitated is loaded and its own component reports the player downed.
  */
-    fun isDowned(player: ServerPlayer?): Boolean {
+    fun isDowned(player: ServerPlayer?): Boolean = readDowned(player) == true
+
+    // A failed lookup must never be treated as proof that a player is standing.
+    private fun readDowned(player: ServerPlayer?): Boolean? {
         if (!IncapacitatedCompat.isLoaded()) {
-            return false
+            return null
         }
 
         try {
             val platform: Any = IncapacitatedCompat.getPlatform()
             val playerData: Any? = IncapacitatedCompat.getPlayerData(platform, player)
             if (playerData == null) {
-                return false
+                return null
             }
 
             val isIncapacitated: Method = IncapacitatedCompat.method(playerData.javaClass, "isIncapacitated")
-            return JavaBoolean.TRUE == isIncapacitated.invoke(playerData)
+            return isIncapacitated.invoke(playerData) as? Boolean
         }catch (exception: ReflectiveOperationException) {
             if (!IncapacitatedCompat.reflectionWarningLogged) {
                 IncapacitatedCompat.reflectionWarningLogged = true
                 IncapacitatedCompat.LOGGER.warn("Could not read Incapacitated player state. Safe revive will no-op rather than forcing a revive.", exception)
             }
-            return false
+            return null
         }catch (exception: RuntimeException) {
             if (!IncapacitatedCompat.reflectionWarningLogged) {
                 IncapacitatedCompat.reflectionWarningLogged = true
                 IncapacitatedCompat.LOGGER.warn("Could not read Incapacitated player state. Safe revive will no-op rather than forcing a revive.", exception)
             }
-            return false
+            return null
+        }
+    }
+
+    private val crippledId = ResourceLocation.fromNamespaceAndPath("incapacitated", "incap_slow")
+
+    // Incapacitated 2.0.1 clears the downed flag after timeout damage, even when
+    // prevent_death saves the player. A normal revive would also clear the effects.
+    fun clearExpiredDownEffects(player: ServerPlayer) {
+        if (!isLoaded() || !player.isAlive) return
+        val crippled = BuiltInRegistries.MOB_EFFECT.getHolder(crippledId).orElse(null) ?: return
+        val slow = player.getEffect(crippled) ?: return
+        if (slow.duration != -1 || slow.amplifier != 6 || readDowned(player) != false) return
+
+        player.removeEffect(crippled)
+        try {
+            val config = getConfigData()
+            val effects = method(config.javaClass, "getIncapEffectData").invoke(config) as? Iterable<*> ?: return
+            for (entry in effects) {
+                if (entry == null) continue
+                val type = entry.javaClass
+                if (method(type, "isInfinite").invoke(entry) != true) continue
+                val id = method(type, "getEffectID").invoke(entry) as? String ?: continue
+                val holder = when (id) {
+                    "minecraft:weakness" -> MobEffects.WEAKNESS
+                    "minecraft:regeneration" -> MobEffects.REGENERATION
+                    else -> continue
+                }
+                val active = player.getEffect(holder) ?: continue
+                if (active.duration == -1 && active.amplifier == method(type, "getAmplifier").invoke(entry)) {
+                    player.removeEffect(holder)
+                }
+            }
+        } catch (exception: ReflectiveOperationException) {
+            LOGGER.warn("Could not read configured downed effects for recovery.", exception)
         }
     }
 

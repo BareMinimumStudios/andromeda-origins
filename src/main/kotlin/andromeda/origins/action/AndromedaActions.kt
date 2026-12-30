@@ -158,6 +158,7 @@ object AndromedaActions {
         override fun run(cfg: NoConfig, ctx: EntityCtx) {
             val player = ctx.raw() as? ServerPlayer
             if (player != null) {
+                IncapacitatedCompat.clearExpiredDownEffects(player)
                 player.setHealth(min(8.0f, player.getMaxHealth()))
             }
         }
