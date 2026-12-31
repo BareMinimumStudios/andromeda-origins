@@ -15,6 +15,13 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 
 - Remove three unused configuration sanitizers and an unused documentation copy of the fallback badge.
 
+## [1.4.94] - 2026-12-31
+
+### Fixed
+
+- Fix a compatibility error with Incapacitated 2.0.1 that could leave Crippled and other downed effects active after Fenrkin Adrenaline or another ability prevented death at bleed-out.
+- Keep the configured restrictions on golden apples, enchanted golden apples and golden carrots working independently of the recovery hook.
+
 ## [1.4.93] - 2026-12-30
 
 ### Fixed
@@ -116,7 +123,8 @@ Notable changes are recorded here using [Keep a Changelog 1.1.0](https://keepach
 - Fix `/andromedaorigins_visuals` closing immediately after typed chat submission. The client-only Fzzy menu now opens after chat closes and retains local contour, Afterimages and impact-frame preferences.
 - Restore core ability sound signatures outside the optional-layer limiter. Give Dawnbreaker Transference and Sovereign Gaze clearer cast cues plus target-position impacts that remain audible to distant victims. Preserve sound opt-out independently of particles, including resource-pack sound support.
 
-[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.93%2B1.21.1...main
+[Unreleased]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.94%2B1.21.1...main
+[1.4.94]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.93%2B1.21.1...v1.4.94%2B1.21.1
 [1.4.93]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.92%2B1.21.1...v1.4.93%2B1.21.1
 [1.4.92]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.91%2B1.21.1...v1.4.92%2B1.21.1
 [1.4.91]: https://github.com/BareMinimumStudios/andromeda-origins/compare/v1.4.90%2B1.21.1...v1.4.91%2B1.21.1

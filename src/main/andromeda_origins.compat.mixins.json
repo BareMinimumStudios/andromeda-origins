@@ -10,6 +10,7 @@
   },
   "mixins": [
     "compat.IncapacitatedFoodMixin",
+    "compat.IncapacitatedRecoveryMixin",
     "compat.FoodBalancePlacedDishMixin",
     "compat.SimplySwordsImplicitMixin",
     "compat.SimplyMoreImplicitMixin"

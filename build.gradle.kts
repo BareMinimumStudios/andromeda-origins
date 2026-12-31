@@ -207,6 +207,7 @@ val staticMixinObjects = setOf(
     "andromeda/origins/mixin/OriginManagerConfigMixin.class",
     "andromeda/origins/mixin/compat/ArmorModelApiRenderMixin.class",
     "andromeda/origins/mixin/compat/IncapacitatedFoodMixin.class",
+    "andromeda/origins/mixin/compat/IncapacitatedRecoveryMixin.class",
     "andromeda/origins/mixin/compat/SimplySwordsImplicitMixin.class",
     "andromeda/origins/mixin/compat/SimplyMoreImplicitMixin.class"
 )
