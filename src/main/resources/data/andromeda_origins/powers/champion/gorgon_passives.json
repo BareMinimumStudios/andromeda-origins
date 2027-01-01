@@ -353,17 +353,6 @@
       ]
     }
   },
-  "good_digestion": {
-    "type": "origins:modify_food",
-    "food_modifier": {
-      "operation": "multiply_total_multiplicative",
-      "amount": 3
-    },
-    "saturation_modifier": {
-      "operation": "multiply_total_multiplicative",
-      "amount": 3
-    }
-  },
   "name": "Champion Passive Features",
-  "description": "§e§lChampion Features:§r\n+15% Movement Speed\n-10% Damage Taken from all sources\n-15% additional Damage Taken reduction from most ordinary sources\n \n- Retains venom, toggleable perfect darkvision, scales and 4× food effectiveness without the raw-only restriction.\n- No iron sensitivity, falling slowdown or dietary restriction.\n- Player-facing ability cooldowns recover at 2× rate (50% shorter); charge times, resource costs, and internal ability cadence are unchanged."
+  "description": "§e§lChampion Features:§r\n+15% Movement Speed\n-10% Damage Taken from all sources\n-15% additional Damage Taken reduction from most ordinary sources\n \n- Retains venom, toggleable perfect darkvision and scales.\n- No iron sensitivity, falling slowdown or dietary restriction.\n- Player-facing ability cooldowns recover at 2× rate (50% shorter); charge times, resource costs, and internal ability cadence are unchanged."
 }

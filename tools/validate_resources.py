@@ -59,14 +59,24 @@ check(clock['type'] in ('origins:resource', 'apoli:resource') and
       abs(clock['max'] * clock_tick['interval'] / abs(clock_tick['entity_action']['change']) / 20 - 1) < 0.001,
       'Champion Fenrkin stamina drain must use an independent one-second clock')
 # Diets retain stable power IDs but must never block ordinary food consumption.
-for diet in ('common/diet_carnivore','common/diet_pescatarian','common/diet_vegetarian','common/diet_raw','siren/diet_carnivore'):
+diets = ('common/diet_carnivore','common/diet_pescatarian','common/diet_vegetarian','common/diet_raw','siren/diet_carnivore')
+for diet in diets:
     definition = powers['andromeda_origins:' + diet]
     check(not any(n.get('type') in ('origins:prevent_item_use','apoli:prevent_item_use') for n in walk(definition)), f'{diet}: hard food restriction remains')
     penalty = definition['restriction']
-    check(penalty.get('type') == 'origins:modify_food' and all(penalty.get(key, {}).get('amount') == -0.75 for key in ('food_modifier','saturation_modifier')), f'{diet}: incorrect off-diet nourishment')
+    check(penalty.get('type') == 'origins:modify_food' and penalty.get('food_modifier') == {'operation': 'multiply_total_multiplicative', 'amount': -0.75}, f'{diet}: incorrect off-diet nourishment')
     check(penalty['item_condition'] == definition['tooltip']['item_condition'], f'{diet}: tooltip differs from applied diet')
-for raw_origin in ('gorgon','lichling'):
-    check('item_condition' in powers['andromeda_origins:' + raw_origin + '/passives']['good_digestion'], f'{raw_origin}: off-diet foods must not receive 4x digestion')
+    # Apoli calculates saturation using the modified whole-point nutrition.
+    check(not {'saturation_modifier', 'saturation_modifiers', 'food_modifiers'}.intersection(penalty),
+          f'{diet}: extra modifiers would compound the dietary penalty')
+    check({'type': 'origins:ingredient', 'ingredient': {'tag': 'origins:ignore_diet'}, 'inverted': True}
+          in penalty['item_condition']['conditions'], f'{diet}: diet exemptions missing')
+
+for power_id, definition in powers.items():
+    for node in walk(definition):
+        if node.get('type') in ('origins:modify_food', 'apoli:modify_food'):
+            check(power_id.removeprefix('andromeda_origins:') in diets and node is definition.get('restriction'),
+                  f'{power_id}: food values must only change through the off-diet restriction')
 
 known = set(powers)
 for identifier, definition in powers.items():

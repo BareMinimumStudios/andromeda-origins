@@ -34,10 +34,6 @@
     "food_modifier": {
       "operation": "multiply_total_multiplicative",
       "amount": -0.75
-    },
-    "saturation_modifier": {
-      "operation": "multiply_total_multiplicative",
-      "amount": -0.75
     }
   },
   "tooltip": {
@@ -72,10 +68,10 @@
       ]
     },
     "text": {
-      "text": "Carnivorous Diet: off-diet food restores only 25% hunger and saturation.",
+      "text": "Carnivorous Diet: off-diet food restores 25% hunger, rounded down. Saturation scales with hunger.",
       "color": "red"
     }
   },
   "name": "Carnivorous Diet",
-  "description": "You can eat any food. Foods outside your meat diet restore only 25% hunger and saturation (hunger rounds down). Siren drinks and diet-exempt items are unaffected."
+  "description": "You can eat any food. Foods outside your meat diet restore 25% hunger, rounded down. Saturation scales with the hunger restored. Siren drinks and diet-exempt items are unaffected."
 }

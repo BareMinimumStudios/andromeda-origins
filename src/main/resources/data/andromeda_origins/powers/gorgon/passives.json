@@ -382,42 +382,6 @@
       "compare_to": 6
     }
   },
-  "good_digestion": {
-    "type": "origins:modify_food",
-    "food_modifier": {
-      "operation": "multiply_total_multiplicative",
-      "amount": 3
-    },
-    "saturation_modifier": {
-      "operation": "multiply_total_multiplicative",
-      "amount": 3
-    },
-    "item_condition": {
-      "type": "origins:any_of",
-      "conditions": [
-        {
-          "type": "origins:ingredient",
-          "ingredient": {
-            "tag": "andromeda_origins:food/allraw"
-          }
-        },
-        {
-          "type": "origins:ingredient",
-          "ingredient": {
-            "tag": "origins:ignore_diet"
-          }
-        },
-        {
-          "type": "origins:holder",
-          "entity_condition": {
-            "type": "origins:power_active",
-            "power": "andromeda_origins:common/diet_raw",
-            "inverted": true
-          }
-        }
-      ]
-    }
-  },
   "badges": [
     {
       "type": "origins:tooltip",
@@ -433,5 +397,5 @@
     }
   ],
   "name": "Passive Features",
-  "description": "§e§lStats:§r\n+15% Movement Speed\n-10% Damage Taken from all sources\n \n§e§lFeatures:§r\n- Melee hits inflict Poison I and Slowness I for 2 seconds. Hitting a Slowed target refreshes the duration and increases Slowness by one level. Striking a target at Slowness V applies §c§lStone Venom§r for 5 seconds.\n- You take an additional 15% less damage from most ordinary sources; fire, freezing, magic, suffocation, void, wither, drowning, and dry-out damage are excluded from this second reduction.\n- You can toggle perfect vision in darkness.\n- Fire extinguishes after no more than 3 fire-damage ticks.\n- Carrying or wearing any iron-tagged item anywhere in your inventory applies Wither I. Iron weapons also deal 20% more damage to you and apply Wither I on hit.\n- Valid raw foods are four times as effective.\n- Falling more than 6 blocks reduces your movement speed by 30% for 10 seconds.\n- Creatures wearing pumpkins are immune to Ophidian Gaze and Transference."
+  "description": "§e§lStats:§r\n+15% Movement Speed\n-10% Damage Taken from all sources\n \n§e§lFeatures:§r\n- Melee hits inflict Poison I and Slowness I for 2 seconds. Hitting a Slowed target refreshes the duration and increases Slowness by one level. Striking a target at Slowness V applies §c§lStone Venom§r for 5 seconds.\n- You take an additional 15% less damage from most ordinary sources; fire, freezing, magic, suffocation, void, wither, drowning, and dry-out damage are excluded from this second reduction.\n- You can toggle perfect vision in darkness.\n- Fire extinguishes after no more than 3 fire-damage ticks.\n- Carrying or wearing any iron-tagged item anywhere in your inventory applies Wither I. Iron weapons also deal 20% more damage to you and apply Wither I on hit.\n- Falling more than 6 blocks reduces your movement speed by 30% for 10 seconds.\n- Creatures wearing pumpkins are immune to Ophidian Gaze and Transference."
 }

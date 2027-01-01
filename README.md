@@ -26,7 +26,7 @@ Weave traps as an Arachne, track prey as a Fenrkin, or slip through the Veil. Bu
 | <img src="docs/assets/origins/veilborn.webp" alt="" width="32" height="32" align="absmiddle"> Veilborn | Veil movement, transposition, and concealment |
 | <img src="docs/assets/origins/wyverian.webp" alt="" width="32" height="32" align="absmiddle"> Wyverian | Breathe fire and use Wind Burst while gliding |
 
-Dietary Origins can eat any food. Off-diet food restores **25% of its normal hunger and saturation**, with hunger rounded down. Diet-exempt foods and drinks keep their exemptions.
+Dietary Origins can eat any food. Preferred foods keep their normal values. Off-diet food restores **25% of normal hunger**, rounded down. Saturation scales with that amount. Diet-exempt foods and drinks keep their exemptions.
 
 ## Installation
 

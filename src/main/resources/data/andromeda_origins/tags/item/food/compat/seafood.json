@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     {"id": "brewinandchewin:cheesy_pasta", "required": false},
+    {"id": "brewinandchewin:kippers", "required": false},
     {"id": "culturaldelights:calamari_roll", "required": false},
     {"id": "culturaldelights:cooked_calamari", "required": false},
     {"id": "culturaldelights:cooked_squid", "required": false},

@@ -11,7 +11,6 @@
     {"id": "brewinandchewin:flaxen_cheese_wedge", "required": false},
     {"id": "brewinandchewin:glow_berry_marmalade", "required": false},
     {"id": "brewinandchewin:kimchi", "required": false},
-    {"id": "brewinandchewin:kippers", "required": false},
     {"id": "brewinandchewin:pickled_pickles", "required": false},
     {"id": "brewinandchewin:pizza_slice", "required": false},
     {"id": "brewinandchewin:quiche_slice", "required": false},

@@ -34,7 +34,7 @@ Ordinary Fzzy Config changes apply live; a full game/server restart is normally 
 
 ## Dietary preferences
 
-Every Andromeda Origin can eat any ordinary food item. Dietary preferences reduce **off-diet hunger and saturation to 25%**, rather than preventing eating. Hunger uses whole points and rounds down, so small off-diet snacks may restore no hunger. Preferred food retains existing Origin benefits and independent food-balance settings.
+Every Andromeda Origin can eat any ordinary food item. Preferred and exempt foods keep their normal values. Off-diet foods restore **25% of normal hunger**, rounded down. Saturation scales with that rounded value. For example, an off-diet meal worth 8 hunger and 12 saturation gives 2 hunger and 3 saturation. An off-diet snack worth 3 hunger gives neither.
 
 | Preference | Standard Origins |
 | --- | --- |
@@ -44,7 +44,7 @@ Every Andromeda Origin can eat any ordinary food item. Dietary preferences reduc
 | Vegetarian | Satyr |
 | Unrestricted | Faerie, Humanity, Veilborn; Champion variants |
 
-Diet tags still determine which modded foods are preferred. `origins:ignore_diet` items and Siren drink exemptions are unchanged. Gorgon/Lichling raw and exempt foods retain 4× digestion; off-diet foods do not receive that bonus. Manticore's independent food-efficiency penalty still applies. Disabling an Origin's diet in Fzzy Config removes its dietary penalty; disabling raw diets restores unrestricted digestion. Ordinary food effects and containers, golden-food revival protection, and existing food-balance switches are unchanged. These preferences apply to food-item consumption; direct world-block feeding mechanics are owned by their respective mods.
+Diet tags still determine which modded foods are preferred. `origins:ignore_diet` items and Siren drink exemptions are unchanged. Disabling a diet in Fzzy Config restores normal food values. Ordinary food effects and containers, golden-food revival protection, and existing food-balance switches are unchanged. These preferences apply to food-item consumption; direct world-block feeding mechanics are owned by their respective mods.
 
 ## Origin roster
 
